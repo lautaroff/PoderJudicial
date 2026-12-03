@@ -6,7 +6,7 @@ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const normStr=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/\s+/g,' ');
 const read=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key));return value===null?fallback:value}catch{return fallback}};
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{if($('bankStatus'))$('bankStatus').textContent='El navegador no permite guardar avances; descargá tus resultados al terminar.'}};
-const allowed=url=>/^(https?:\/\/|biblioteca\/|estudio-2026\/|historico(?:-prepublicacion)?\/|contenido\/|validaciones\/|videos\/|(?:index|memoria|taller|CUADERNO-DE-EJERCICIOS)\.html(?:[?#].*)?$|validacion-[a-z0-9-]+\.json$|[A-Z][A-Z0-9-]+\.md(?:#.*)?$|#)/i.test(url);
+const allowed=url=>/^(https?:\/\/|biblioteca\/|estudio-2026\/|historico(?:-prepublicacion)?\/|contenido\/|validaciones\/|videos\/|(?:index|memoria|taller|hoja-de-oro|CUADERNO-DE-EJERCICIOS)\.html(?:[?#].*)?$|validacion-[a-z0-9-]+\.json$|[A-Z][A-Z0-9-]+\.md(?:#.*)?$|#)/i.test(url);
 
 const TOPIC_MAP={
   '1.1':'estado','1.2':'m1-organos-funciones','1.3':'m1-estructura-judicial','1.4':'m1-corte-organizacion','1.5':'administracion','1.6':'m1-empleo',

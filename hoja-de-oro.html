@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c354a">
+  <title>Hoja de Oro · Concurso Ingreso SCJM 2026</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%239a6e14'/%3E%3Ctext x='20' y='28' text-anchor='middle' fill='white' font-size='24'%3E★%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="hoja-de-oro.css?v=20261203">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="home-link" href="index.html">← Volver al cuaderno</a>
+    <span class="edition">Hoja de Oro · SCJM 2026</span>
+  </div>
+  <div class="topbar-right">
+    <button id="quizToggle" class="tool-btn" type="button" aria-pressed="false" title="Oculta cifras, plazos y términos clave para autoevaluarte">🧠 Modo memoria</button>
+    <button id="revealAll" class="tool-btn hide" type="button">Destapar todo</button>
+    <button id="printBtn" class="tool-btn" type="button">🖨️ Imprimir / PDF</button>
+    <a class="tool-btn primary" href="index.html#practica">Ir a practicar ↗</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-eyebrow">★ Compendio maestro verificado · 5 módulos oficiales</p>
+      <h1>Hoja de Oro · Ingreso Judicial 2026</h1>
+      <p class="lead">Todo lo evaluable de las 217 páginas oficiales (Módulos 1 a 5, incluidos gráficos y anexos) condensado para repasar en 15 minutos diarios. Activá <strong>Modo memoria</strong> para tapar plazos, números y etiquetas clave y comprobar qué recordás sin mirar.</p>
+    </div>
+    <aside class="hero-stats" aria-label="Control de repaso diario">
+      <h2>Checklist de repaso rápido</h2>
+      <div class="daily-checks" id="dailyChecks">
+        <label><input type="checkbox" data-k="m1"> M1</label>
+        <label><input type="checkbox" data-k="m2"> M2</label>
+        <label><input type="checkbox" data-k="m3"> M3</label>
+        <label><input type="checkbox" data-k="m4"> M4</label>
+        <label><input type="checkbox" data-k="m5"> M5</label>
+        <label><input type="checkbox" data-k="radar"> Radar</label>
+      </div>
+      <p class="hero-note" id="checkStatus">0 de 6 bloques repasados hoy · guardado en este navegador.</p>
+    </aside>
+  </div>
+</section>
+
+<div class="control-strip">
+  <div class="control-box">
+    <div class="filter-pills" role="tablist" aria-label="Filtrar por módulo">
+      <button class="pill active" data-filter="all" type="button">Todos</button>
+      <button class="pill" data-filter="m1" type="button">M1 · Estado</button>
+      <button class="pill" data-filter="m2" type="button">M2 · Poder Judicial</button>
+      <button class="pill" data-filter="m3" type="button">M3 · DDHH</button>
+      <button class="pill" data-filter="m4" type="button">M4 · Género</button>
+      <button class="pill" data-filter="m5" type="button">M5 · Atención</button>
+      <button class="pill" data-filter="radar" type="button">⚡ Radar Anti-Trampas</button>
+    </div>
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Buscar plazo, ley, fallo, sistema…" aria-label="Buscar en la Hoja de Oro">
+      <span id="searchCount" class="search-count"></span>
+    </div>
+  </div>
+</div>
+
+<main id="content">
+
+<!-- ==================== MÓDULO 1 ==================== -->
+<section class="mod-section m1" data-mod="m1" id="mod1">
+  <div class="mod-head">
+    <div>
+      <span class="mod-tag">Módulo 1 · 39 páginas oficiales</span>
+      <h2>Organización del Estado, Ley 9423 y Ley 9003</h2>
+    </div>
+    <a class="mod-meta" href="biblioteca/2026/programa/Concurso-Ingreso-2026-SCJM-Modulo-1-Organizacion-del-Estado-Material-de-Estudio.pdf" target="_blank" rel="noopener">Abrir PDF M1 ↗</a>
+  </div>
+  <div class="mod-body">
+
+    <h3 class="sub-title">1.1 Estado, Supremacía Constitucional y Federalismo</h3>
+    <div class="cards-grid">
+      <article class="info-card">
+        <h4>Estado y sus 4 elementos <span class="page-ref">págs. 2–3</span></h4>
+        <ul>
+          <li><strong>Territorio:</strong> tierra, aguas y aire.</li>
+          <li><strong>Población:</strong> elemento humano permanente.</li>
+          <li><strong>Poder:</strong> integrado por 2 elementos: <span class="k">autoridad y coerción</span> (monopolio estatal).</li>
+          <li><strong>Gobierno:</strong> órganos que ejercen el poder (PE, PL, PJ).</li>
+          <li><strong>Poder Constituyente</strong> (Sampay) crea a los <strong>Poderes Constituidos</strong>.</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h4>Pirámide normativa post-1994 <span class="page-ref">págs. 4–5</span></h4>
+        <ol>
+          <li><strong>CN (<span class="k">art. 31</span>)</strong> + Tratados DDHH jerarquía constitucional (<span class="k">art. 75 inc. 22</span>).</li>
+          <li>Tratados de integración regional (<span class="k">art. 75 inc. 24</span>).</li>
+          <li>Otros tratados y Concordatos (<span class="k">arts. 27 y 75 inc. 22</span>).</li>
+          <li>Leyes Congreso (<span class="k">art. 28</span>), DNU (<span class="k">art. 99 inc. 3</span>) y Delegados (<span class="k">art. 76</span>).</li>
+          <li>Decretos reglamentarios (<span class="k">art. 99 inc. 2</span>). Debajo: derecho provincial (<span class="k">art. 5</span>) y municipal (<span class="k">art. 123</span>).</li>
+        </ol>
+      </article>
+      <article class="info-card">
+        <h4>Forma de gobierno (art. 1 CN) <span class="page-ref">págs. 5–10</span></h4>
+        <ul>
+          <li><strong>Representativa (<span class="k">art. 22</span>):</strong> semidirecta 1994: Iniciativa (<span class="k">art. 39</span>) y Consulta Popular (<span class="k">art. 40</span>).</li>
+          <li><strong>Republicana (7 notas):</strong> soberanía popular, igualdad, elección popular, periodicidad, responsabilidad, publicidad, separación de poderes.</li>
+          <li><strong>Federal:</strong> <span class="k">4 órdenes</span> (Nación, Provincias, CABA, Municipios). Unitario = solo <span class="k">autarquía</span>; Federal = <span class="k">autonomía</span>. Provincias: autónomas, <strong>no soberanas</strong>.</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="sub-title">1.2 Poder Legislativo y Poder Ejecutivo (Nación · Mendoza · Municipios)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Nivel</th><th>Poder Legislativo</th><th>Poder Ejecutivo y Reelección</th><th>Reglas clave de examen</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Nación</strong><br><span class="page-ref">págs. 11–19</span></td>
+            <td><strong>Bicameral</strong> (art. 44).<br><strong>Diputados (art. 45):</strong> 1 c/ <span class="k">33.000</span> hab. (fracc. ≥ <span class="k">16.500</span>), D'Hondt, <span class="k">25 años</span>, <span class="k">4 años</span> ciudadanía, nativo o <span class="k">2 años</span> resid., mandato <span class="k">4 años</span>.<br><strong>Senadores (art. 54):</strong> <span class="k">72</span> (3 por prov. + 3 CABA; 2 mayoría + 1 minoría), <span class="k">30 años</span>, <span class="k">6 años</span> ciudadanía, <span class="k">2 años</span> resid., renta 2000 pesos fuertes, mandato <span class="k">6 años</span>.</td>
+            <td>Mandato <span class="k">4 años</span> (antes de 1994: 6).<br><strong>Reelección:</strong> <span class="k">SÍ</span> (1 período; luego intervalo de <span class="k">4 años</span>).<br><strong>Vicepresidente:</strong> <span class="k">NO integra el PE</span>; integra el <strong>PL</strong> (Presidente del Senado).</td>
+            <td><strong>4 Jefaturas:</strong> Estado, Gobierno, Administración (ejerce <span class="k">Jefe de Gabinete</span>, art. 100 inc. 1), FFAA.<br><strong>DNU (art. 99 inc. 3):</strong> 4 materias prohibidas: <span class="k">penal, tributaria, electoral y partidos políticos</span>. Plazos: <span class="k">10 días</span> a Comisión Bicameral + <span class="k">10 días</span> a plenario.</td>
+          </tr>
+          <tr>
+            <td><strong>Mendoza</strong><br><span class="page-ref">págs. 13, 19</span></td>
+            <td><strong>Bicameral</strong> (art. 64 C.Prov.): Diputados + Senadores por secciones electorales.</td>
+            <td>Elección directa en distrito único por <span class="k">simple mayoría</span> (art. 120).<br><strong>Reelección inmediata:</strong> <span class="k">NO</span>.</td>
+            <td>Rigen <strong>PASO</strong> (<span class="k">Ley Prov. 8619</span> de 2013) para provincia y municipios.</td>
+          </tr>
+          <tr>
+            <td><strong>Municipios Mza.</strong><br><span class="page-ref">págs. 14, 19–20</span></td>
+            <td><span class="k">UNICAMERAL</span>: Concejo Deliberante (<span class="k">18 municipios</span>, Ley 1079/1934).</td>
+            <td><strong>Intendente:</strong> <span class="k">SÍ reelegible</span> (art. 198 C.Prov.).</td>
+            <td><span class="k">Extranjeros pueden votar</span> a nivel municipal (incluso Intendente) inscribiéndose en padrón de extranjeros.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Nombramientos del PEN (art. 99 CN, págs. 18–19):</strong> <strong>CON acuerdo del Senado:</strong> Jueces CSJN (<span class="k">2/3 presentes</span> en sesión pública), Jueces federales inferiores (terna Consejo de la Magistratura), <strong>Diplomáticos</strong> (acuerdo para <span class="k">nombrar Y remover</span>) y Oficiales FFAA. <strong>SIN acuerdo:</strong> Jefe de Gabinete, Ministros, agentes consulares y empleados públicos (estabilidad art. 14 bis).
+    </div>
+
+    <h3 class="sub-title">1.3 Poder Judicial (Nación vs. Mendoza) y SCJM (Ley 9423)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Aspecto</th><th>Nación (págs. 22–25)</th><th>Mendoza (págs. 25–30)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Garantías</strong></td>
+            <td colspan="2"><strong>2 pautas constitucionales:</strong> <span class="k">Inamovilidad</span> (mientras dure buena conducta) e <span class="k">Intangibilidad de remuneraciones</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>Corte Suprema</strong></td>
+            <td><strong>CSJN:</strong> CN no fija n.º; <span class="k">Ley 26.183 (2006) = 5 miembros</span>. Acuerdo Senado: <span class="k">2/3 presentes</span>.</td>
+            <td><strong>SCJM (art. 143):</strong> <span class="k">7 miembros por lo menos</span> (sin máximo) + <span class="k">1 Procurador</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>Remoción Corte</strong></td>
+            <td><strong>Juicio Político</strong> (<span class="k">3 causales</span>: mal desempeño, delito en función, crímenes comunes).</td>
+            <td><strong>Juicio Político</strong> (<span class="k">4 causales</span>: suma <span class="k">desorden de conducta</span>; <span class="k">cualquier habitante</span> puede acusar ante Diputados).</td>
+          </tr>
+          <tr>
+            <td><strong>Tribunales Inferiores</strong></td>
+            <td>Consejo de la Magistratura (<strong>terna vinculante de 3</strong>) → PEN → Senado. Remoción: <span class="k">Jurado de Enjuiciamiento</span>.</td>
+            <td>Consejo de la Magistratura (<strong>terna vinculante de 3</strong>) → PE Prov. → Senado. Remoción: <span class="k">Jury de Enjuiciamiento</span> (miembros SCJM + igual n.º senadores + igual n.º diputados).</td>
+          </tr>
+          <tr>
+            <td><strong>Ministerios Públicos</strong></td>
+            <td>MPF y MPD.</td>
+            <td><strong>MPF (<span class="k">Ley 8008</span>):</strong> Procurador General.<br><strong>MPD y Pupilar (<span class="k">Ley 8928</span>):</strong> Defensor/a General (dura <span class="k">5 años</span>, confirmable).</td>
+          </tr>
+          <tr>
+            <td><strong>3 Funciones SCJM (Ley 9423)</strong></td>
+            <td>—</td>
+            <td>1) <strong>Administrativa/Superintendencia</strong> (<span class="k">Sala Tercera</span> dicta acordadas reglamentarias; matrícula; jurisdicción voluntaria). 2) <strong>Jurisdiccional</strong> (contencioso-administrativo en única instancia; régimen interno de cárceles). 3) <strong>Dirimente</strong> (naturaleza <span class="k">prudencial</span>, buena fe).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">1.4 Ley 9003 (LPA Mendoza) y Estatuto del Empleado Público</h3>
+    <div class="cards-grid two">
+      <article class="info-card">
+        <h4>Jerarquía, Competencia y Acto Administrativo <span class="page-ref">págs. 31–37</span></h4>
+        <ul>
+          <li><strong>Competencia (arts. 2 y 33):</strong> regla = <span class="k">incompetencia</span>; excepción = competencia (inverso al derecho privado). 4 caracteres: expresa/implícita, indelegable (salvo delegación/avocación/sustitución), irrenunciable, del órgano institución.</li>
+          <li><strong>Acto Administrativo (art. 28):</strong> declaración unilateral en función administrativa con efectos <span class="k">individuales directos</span>. <strong>4 elementos:</strong> competencia, objeto, voluntad, forma (incluye <em>motivación</em>, art. 45).</li>
+          <li><strong>5 caracteres:</strong> presunción de legitimidad (<em>iuris tantum</em>), <strong>ejecutividad</strong> (obligatorio desde <span class="k">notificación</span>), <strong>ejecutoriedad</strong> (ejecutar por sí misma sin juez), impugnabilidad, <strong>estabilidad</strong> (si está viciado con estabilidad → <span class="k">acción de lesividad</span> judicial).</li>
+          <li><strong>Autorización</strong> (previa) vs. <strong>Aprobación</strong> (posterior).</li>
+          <li><strong>4 Vicios (arts. 49–50):</strong> <span class="k">Muy leves</span> (válido) · <span class="k">Leves</span> (anulable) · <span class="k">Graves</span> (nulo) · <span class="k">Groseros</span> (inexistente).</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h4>Simple Acto, Reglamento y Estatuto <span class="page-ref">págs. 37–39</span></h4>
+        <ul>
+          <li><strong>Simple acto / interno (arts. 107–109):</strong> dictámenes/informes; sin estabilidad ni impugnabilidad en principio; sin notificación.</li>
+          <li><strong>Reglamento (arts. 104–109):</strong> efectos <span class="k">generales</span>; ejecutividad por <span class="k">publicación en Boletín Oficial</span>. <strong>4 clases:</strong> subordinados/ejecución, autónomos/servicio, DNU, delegados.</li>
+          <li><strong>Estatuto Empleado Público:</strong> régimen propio autónomo (distinto a LCT). Normas obligatorias: Reglamento PJ (1953) arts. 3° y 13°; <strong>Acordada 15.422</strong> (residencia en lugar laboral o radio <span class="k">≤ 100 km</span>, no exigible al rendir); <strong>Dec. Ley 560/73</strong> Cap. III (modif. <span class="k">Ley 9665</span>).</li>
+        </ul>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== MÓDULO 2 ==================== -->
+<section class="mod-section m2" data-mod="m2" id="mod2">
+  <div class="mod-head">
+    <div>
+      <span class="mod-tag">Módulo 2 · 113 páginas oficiales</span>
+      <h2>El Poder Judicial de Mendoza: Fueros, Plazos y Sistemas</h2>
+    </div>
+    <a class="mod-meta" href="biblioteca/2026/programa/Concurso-Ingreso-2026-SCJM-Modulo-2-El-Poder-Judicial-de-Mendoza-Material-de-Estudio.pdf" target="_blank" rel="noopener">Abrir PDF M2 ↗</a>
+  </div>
+  <div class="mod-body">
+
+    <h3 class="sub-title">2.1 Circunscripciones, Horarios, Sistemas Informáticos y BLSG</h3>
+    <div class="cards-grid">
+      <article class="info-card">
+        <h4>4 Circunscripciones (18 deptos.) <span class="page-ref">pág. 75</span></h4>
+        <ul>
+          <li><strong>1ª (7):</strong> Capital, Lavalle, Godoy Cruz, Las Heras, Maipú, Guaymallén, Luján.</li>
+          <li><strong>2ª (3):</strong> San Rafael, Gral. Alvear, Malargüe.</li>
+          <li><strong>3ª (5):</strong> San Martín, Junín, Rivadavia, La Paz, Santa Rosa.</li>
+          <li><strong>4ª (3):</strong> Tunuyán, Tupungato, San Carlos.</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h4>Horas hábiles, Ferias y Archivo <span class="page-ref">págs. 6, 16–17</span></h4>
+        <ul>
+          <li><strong>Horas hábiles:</strong> <span class="k">7:00 a 21:00 hs</span>. Habilitación se pide en día y hora hábil.</li>
+          <li><strong>Ferias:</strong> <span class="k">todo enero</span> + <span class="k">10 días hábiles entre el 10 y 31 de julio</span>.</li>
+          <li><strong>Paralización:</strong> <span class="k">6 meses</span> sin movimiento con impulso imposible → archivo; 1ª providencia posterior se notifica en <span class="k">domicilio procesal</span> (art. 68 inc. 3 ap. i).</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h4>BLSG Automatizado (SINTyS) <span class="page-ref">págs. 17–20</span></h4>
+        <p>Art. 96 Ley 9001 + Ac. 32.299. <strong>5 parámetros exactos (pág. 20):</strong></p>
+        <ol>
+          <li>Supera <span class="k">8 salarios m.v.m.</span></li>
+          <li>Posee <span class="k">2 o más inmuebles</span></li>
+          <li>Posee <span class="k">3 o más automotores &lt; 7 años</span></li>
+          <li>Posee <span class="k">aeronaves</span> · 5. Posee <span class="k">embarcaciones</span></li>
+        </ol>
+      </article>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Fuero</th><th>Sistema Central (Ac. 30.171)</th><th>Oficinas y Herramientas</th><th>Publicidad</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Civil, Paz, Concursal</strong></td><td><span class="k">Iurix ADF</span></td><td>MEV (demandas), MeeD (escritos), Portal, SINEJ, Teams/Kenos, Bus Federal (<span class="k">Ac. 31.732</span>)</td><td>Público (salvo precautorias hasta traba y contravencional)</td></tr>
+          <tr><td><strong>Familia</strong></td><td><span class="k">Iurix Flex</span> <em>(único)</em></td><td>Agenda Electrónica, CAI, RPA, Mediadores (oblig. art. 23), Abogado del Niño, Personas de Apoyo</td><td>Reservado según materia</td></tr>
+          <tr><td><strong>Laboral</strong></td><td><span class="k">Iurix ADF</span></td><td><strong>MECLA</strong> (sorteo + poder <em>apud acta</em> gratuito), BNA Net, ReDAM</td><td>Lista y cédulas según acto</td></tr>
+          <tr><td><strong>Penal (FPC)</strong></td><td><span class="k">LeD</span> (Res. 55/2020)</td><td><strong>OGAP (<span class="k">Ley 9040</span>)</strong>, Agenda Electrónica, Teams/Kenos (<span class="k">Ac. 32.182</span>), Oficina Jurados</td><td>Reglas/actos propios</td></tr>
+          <tr><td><strong>Penal Juvenil</strong></td><td><span class="k">LeD Penal Juvenil</span> (Ac. 31.782)</td><td>Agenda Electrónica, Teams/Kenos (<span class="k">Ac. 32.182</span>), MeeD, SINEJ</td><td><span class="k">SIEMPRE PRIVADO</span> (pág. 108)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">2.2 Cuadro Maestro de Fueros, Topes JUS y Plazos Procesales</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Proceso / Fuero</th><th>Competencia y Reglas Clave</th><th>Plazos Exactos</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Civil y Comercial</strong><br><span class="page-ref">págs. 4–17, 25–34</span></td>
+            <td>Resp. civil y consumo <span class="k">&gt; 20 JUS</span> (JUS = <span class="k">1/10</span> salario Juez 1ª inst., fijado en diciembre, capital nominal); Amparo y Hábeas Data. <strong>Resoluciones (art. 86):</strong> Decretos <span class="k">2 d.</span> · Autos <span class="k">10 d.</span> · Sentencias <span class="k">30 d.</span></td>
+            <td>Contestación <span class="k">20 d.</span> → Aud. Inicial indelegable (<span class="k">20 d.</span>) → Aud. Final (anticip. mín. <span class="k">10 d.</span>; testigo <span class="k">&gt; 13 años</span>; alegatos orales <span class="k">20 min</span>) → Sentencia <span class="k">30 d.</span> Lista diaria notifica al <span class="k">día siguiente hábil</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>Justicia de Paz y Pequeñas Causas</strong><br><span class="page-ref">págs. 21–34, 39–40</span></td>
+            <td>Paz: desalojos, locaciones, monitorios, resp. civil y consumo <span class="k">≤ 20 JUS</span>. 3ª y 4ª Circ. apelan en <span class="k">Cámara Civil 1ª Circ.</span><br><strong>Pequeñas Causas (art. 218):</strong> gratuito, vecinos y consumo individual <span class="k">≤ 3 JUS</span>.<br><strong>Contravencional (Ley 9099):</strong> <span class="k">sin patrocinio obligatorio ni defensa gratuita</span>; excluido de lista pública.</td>
+            <td><strong>Pequeñas Causas:</strong> audiencia entre <span class="k">15 y 30 d.</span>; contestación, prueba y sentencia <strong>en la misma audiencia</strong>.<br><strong>Monitorio común:</strong> sent. <span class="k">5 d.</span> → opos. <span class="k">5 d.</span> → trasl. <span class="k">5 d.</span> → sent. <span class="k">10 d.</span><br><strong>Monitorio Desalojo:</strong> opos. <span class="k">15 d.</span> (excepción).<br><strong>Contravencional:</strong> si niega → <span class="k">5 d.</span> prueba → debate oral.</td>
+          </tr>
+          <tr>
+            <td><strong>Tributario / Apremio</strong><br><span class="page-ref">págs. 40–52</span></td>
+            <td>Boleta deuda: pago adm. <span class="k">≥ 5 d.</span> <strong>10 excepciones taxativas</strong> (prohibido plantear inconstitucionalidad del tributo). Recaudador: cobra solo al ejecutado, tope <span class="k">20%</span>; máx. <span class="k">2 Oficiales + 2 Receptores Ad-Hoc</span> (2 años).</td>
+            <td>Cautelar previa: resuelve <span class="k">2 d.</span>, caduca <span class="k">6 meses</span>. Oposición <span class="k">5 d.</span> → Traslado <span class="k">5 d.</span> → Prueba total <span class="k">30 d.</span> → Apelación <span class="k">3 d.</span> Emergencia prov.: <span class="k">1 año</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>Laboral (CPL)</strong><br><span class="page-ref">págs. 70–86</span></td>
+            <td><span class="k">12 Cámaras</span> (7/2/2/1) de 3 jueces (coleg. o unip.), <span class="k">INSTANCIA ÚNICA</span> (solo SCJM). Previas: Despido → <span class="k">OCL</span>; Accidente → <span class="k">Comisión Médica SRT</span> (CM 4 Capital / CM 27 S. Rafael). Empleo público → directo <span class="k">SCJM</span>. Servicio doméstico → OCL → Subsec. Trabajo → Cámara en apelación. Gratuidad: trabajador exento solo de <span class="k">Tasa de Justicia</span> en costas.</td>
+            <td>MECLA → Contestación <span class="k">8 días hábiles</span> → Traslado al actor <span class="k">3 días</span> → Aud. Inicial indelegable (en accidentes puede anticiparse pericia médica) → Prueba (impulso <span class="k">compartido</span>, art. 19 modif. 2018) → Vista de Causa → Sentencia.</td>
+          </tr>
+          <tr>
+            <td><strong>Penal y Juicio por Jurados</strong><br><span class="page-ref">págs. 86–101</span></td>
+            <td>4ª Circ. usa <span class="k">TPC de 1ª Circ.</span> <strong>Jurados (Ley 9106):</strong> delitos arts. <span class="k">79, 79+41 bis, 80, 124, 165, 166 inc. 1 CP</span>. <span class="k">12 titulares + 4 suplentes</span>, paridad género, <span class="k">18 a 75 años</span>.</td>
+            <td>Sorteo ≥ <span class="k">48</span> ciudadanos → Voir Dire (<span class="k">4 recusaciones sin causa</span>) → Debate (<strong>ni juez ni jurado preguntan</strong>) → Veredicto <span class="k">UNÁNIME</span>. <strong>2° estancamiento = <span class="k">ABSOLUCIÓN</span></strong>. Condena sin perpetua → cesura sin jurado.</td>
+          </tr>
+          <tr>
+            <td><strong>Penal Juvenil</strong><br><span class="page-ref">págs. 102–109</span></td>
+            <td><strong>Ley Nac. 27.801</strong> + <strong>Ley Prov. 9735</strong>. Punibles: <span class="k">14 a 18 años</span> (0 hs del día 18) por todos los delitos. <span class="k">7 Juzgados</span> (3/2/1/1 + Malargüe multifuero) y <span class="k">2 Tribunales</span> (Mendoza = 1ª y 3ª; San Rafael = 2ª y 4ª). <strong>UPANA:</strong> solo detención temporaria/provisoria.</td>
+            <td>Legajo <span class="k">SIEMPRE PRIVADO</span>. 5 principios: legalidad, excepcionalidad privación de libertad, especialización, igualdad/no discriminación, no regresividad.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">2.3 Procesos Concursales (Gráficos Oficiales págs. 111–113)</h3>
+    <div class="callout">
+      <strong>Organización (pág. 62):</strong> 1ª y 4ª Circ. = 1°, 2° y 3° Juzgados de Procesos Concursales · 2ª Circ. = TGA N° 1 y 3° Civil Alvear · 3ª Circ. = 4° Civil. <strong>Síndico:</strong> en Preventivo <em>vigila</em>; en Quiebra <em>desplaza, administra y liquida</em> (art. 110 LCQ).
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Etapa</th><th>Concurso Preventivo (pág. 111)</th><th>Quiebra (pág. 112)</th><th>Consumidor (pág. 113)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Apertura / Recursos</strong></td><td>Requisitos <span class="k">10 d.</span> → Res. art. 14: <span class="k">5 d.</span></td><td>Sent. art. 88. Deudor: Repos. <span class="k">5 d.</span>, Incomp. <span class="k">5 d.</span>, Conv. <span class="k">10 d.</span></td><td>Res. Apertura: <span class="k">5 d.</span> (suspende descuentos/acciones)</td></tr>
+          <tr><td><strong>Edictos</strong></td><td><span class="k">5 d.</span> (libros <span class="k">2 d.</span>)</td><td>Dentro de <span class="k">24 hs</span> (public. <span class="k">5 d.</span>)</td><td><span class="k">5 d.</span> (incumpl. → conclusión art. 372)</td></tr>
+          <tr><td><strong>Verificación → Obs.</strong></td><td>Tempestiva <span class="k">15–20 d.</span> → Obs. <span class="k">10 d.</span> + <span class="k">48 hs</span> síndico</td><td>Verificación <span class="k">20 d.</span> → Obs. <span class="k">10 d.</span></td><td>—</td></tr>
+          <tr><td><strong>Inf. Indiv. → Verificatoria</strong></td><td>Inf. Indiv. <span class="k">20 d.</span> → Sent. <span class="k">10 d.</span> (Rev. <span class="k">20 d.</span> art. 37; Dolo <span class="k">90 d.</span> art. 38)</td><td>Inf. Indiv. <span class="k">20 d.</span> → Res. <span class="k">10 d.</span> → Comité <span class="k">10 d.</span></td><td>—</td></tr>
+          <tr><td><strong>Inf. General</strong></td><td>Categ. <span class="k">10 d.</span> → Inf. Gral. <span class="k">10 d.</span> → Obs./Res. <span class="k">10 d.</span></td><td>Inf. Gral. <span class="k">20 d.</span> → Obs. <span class="k">10 d. / 30 d. CDF</span></td><td>—</td></tr>
+          <tr><td><strong>Acuerdo / Liquidación</strong></td><td>Exclusividad <span class="k">90–120 d.</span> (prop. <span class="k">20 d.</span> antes) → Exist. <span class="k">5 d.</span> → Impugn. <span class="k">5 d.</span> → Homolog. <span class="k">10 d.</span> → Edicto <span class="k">1 d.</span></td><td><strong>Liquidación de bienes</strong> <em>(sin plazo de 4 meses impreso)</em> → <span class="k">10 d.</span> de última enajenación: Inf. Final → Hon. art. 218 → Edictos <span class="k">2 d.</span> → Clausura → <span class="k">2 años</span> a Conclusión</td><td><span class="k">25 d.</span> conformidades (5+5+25=30). Mayorías art. 45 → Homolog. (364). Sin mayorías → Concil. (370) / Concl. (372) / Parcial (365). <strong>Oposición:</strong> 4 bloques de <span class="k">10 d.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== MÓDULO 3 ==================== -->
+<section class="mod-section m3" data-mod="m3" id="mod3">
+  <div class="mod-head">
+    <div>
+      <span class="mod-tag">Módulo 3 · 23 páginas oficiales</span>
+      <h2>Derechos Humanos y Acceso a la Justicia</h2>
+    </div>
+    <a class="mod-meta" href="biblioteca/2026/programa/Concurso-Ingreso-2026-SCJM-Modulo-3-Derechos-Humanos-Material-de-Estudio.pdf" target="_blank" rel="noopener">Abrir PDF M3 ↗</a>
+  </div>
+  <div class="mod-body">
+
+    <h3 class="sub-title">3.1 Protección Normativa y Bloque de Constitucionalidad (art. 75 inc. 22 CN)</h3>
+    <div class="cards-grid two">
+      <article class="info-card">
+        <h4>Noción, Garantías y Protección Internacional <span class="page-ref">págs. 2–4</span></h4>
+        <ul>
+          <li><strong>Relación Estado–Individuo:</strong> persona = titular (<span class="k">dignidad</span>); Estado = primer y principal garante.</li>
+          <li><strong>Protección internacional:</strong> es <span class="k">subsidiaria</span> (actúa solo cuando fallaron los mecanismos internos del Estado).</li>
+          <li><strong>Mecanismos de garantía en sentido amplio:</strong> no son solo judiciales (amparo, hábeas corpus); <span class="k">incluyen recursos administrativos</span> si son <em>expeditos, rápidos, sencillos e idóneos</em>.</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h4>Los 14 Tratados con Jerarquía Constitucional <span class="page-ref">págs. 4–5, 17</span></h4>
+        <ul>
+          <li><strong>Regla general:</strong> todo tratado de DDHH ratificado tiene jerarquía <span class="k">superior a las leyes</span>.</li>
+          <li><strong>10 originales (1994)</strong> + <strong>4 agregados por ley del Congreso:</strong>
+            1) Desaparición Forzada (<span class="k">Ley 24.820</span>),
+            2) Imprescriptibilidad Crímenes Guerra/Lesa Humanidad (<span class="k">Ley 25.778</span>),
+            3) Personas con Discapacidad (<span class="k">Ley 27.044</span>),
+            4) Personas Mayores (<span class="k">Ley 27.700</span>).</li>
+          <li><strong>Trampa:</strong> <span class="k">CEDAW SÍ</span> está en el art. 75 inc. 22; <strong>Belém do Pará, Reglas Mandela y Principios de Bangkok NO</strong>.</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="sub-title">3.2 Principios, Características, Clasificación y Obligaciones</h3>
+    <div class="cards-grid">
+      <article class="info-card">
+        <h4>5 Principios <span class="page-ref">págs. 5–8</span></h4>
+        <ul>
+          <li><strong>Dignidad humana:</strong> núcleo duro por el solo hecho de nacer.</li>
+          <li><strong>Efectividad:</strong> rige para civiles/políticos Y DESC; exige <span class="k">justiciabilidad y operatividad</span>.</li>
+          <li><strong>Progresividad / no regresividad:</strong> pauta interpretativa; rige políticas públicas y fallos particulares.</li>
+          <li><strong><em>Pro personae</em>:</strong> mayor extensión o menor restricción. Si el <span class="k">derecho interno</span> protege más, el tratado <strong>no lo limita</strong>.</li>
+          <li><strong>Igualdad:</strong> acciones positivas son <span class="k">temporales</span>.</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h4>Características y Clasificación <span class="page-ref">págs. 8–9, 14–16</span></h4>
+        <ul>
+          <li><strong>Imprescriptibles:</strong> <span class="k">no se pierden por el paso del tiempo</span> ni falta de ejercicio.</li>
+          <li><strong>Inalienables:</strong> <span class="k">no se transfieren, ceden ni comercializan</span>.</li>
+          <li><strong>Indivisibles:</strong> sin jerarquías entre derechos. <strong>Acumulativos:</strong> no son número cerrado.</li>
+          <li><strong>Clasificación (solo pedagógica):</strong> Civiles/Políticos (oblig. negativas) · <strong>DESC</strong> (incluye <span class="k">agua pura</span>, pág. 15) · <strong>Incidencia Colectiva</strong> (incluye <span class="k">derechos del consumidor</span>, pág. 16).</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h4>3 Obligaciones y Responsabilidad <span class="page-ref">págs. 10–13</span></h4>
+        <ul>
+          <li><strong>Respeto (negativa):</strong> abstenerse; imputable aun por actos ilegales de agentes; irrelevante intención o identificación individual.</li>
+          <li><strong>Protección (activa):</strong> actuar ante <span class="k">riesgo real e inmediato</span> conocido.</li>
+          <li><strong>Satisfacción (activa, DESCA):</strong> políticas públicas; <span class="k">falta de recursos no justifica inacción</span>.</li>
+          <li><strong>Corte IDH (<em>Velásquez Rodríguez</em>):</strong> solo el <span class="k">Estado</span> responde internacionalmente (por acción u omisión / falta de <span class="k">debida diligencia</span>).</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="sub-title">3.3 Sistemas Internacionales, Casos de Mendoza y Barreras</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Tema</th><th>Claves Exactas del PDF</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>ONU vs. OEA</strong> <span class="page-ref">págs. 13–14</span></td><td><strong>ONU (Universal):</strong> una oficina/comité por cada tratado. <strong>OEA (Interamericano):</strong> sistema dual concentrado en <span class="k">Comisión (CIDH) + Corte IDH</span> (decisiones de <span class="k">cumplimiento obligatorio</span>, CSJN y SCJM).</td></tr>
+          <tr><td><strong>4 Casos de Mendoza ante Corte IDH</strong> <span class="page-ref">pág. 13</span></td><td><strong>Mendoza y otros:</strong> <span class="k">perpetua a adolescentes</span> · <strong>Garrido y Baigorria:</strong> <span class="k">desaparición en Democracia</span> · <strong>Zambrano y Rodríguez:</strong> <span class="k">desaparición y ejecución</span> · <strong>Gorigoitia:</strong> violación al <span class="k">recurso judicial integral</span>.</td></tr>
+          <tr><td><strong>Vulnerabilidad, Igualdad y Convencionalidad</strong> <span class="page-ref">págs. 16–20</span></td><td><strong>"En situación de vulnerabilidad"</strong> = carácter <span class="k">dinámico y modificable</span>. <strong>Igualdad sustantiva:</strong> criterio de <span class="k">razonabilidad</span> + medidas aparentemente neutrales pueden discriminar. <strong>Enfoque DDHH:</strong> de beneficiarios a <span class="k">titulares que exigen rendición de cuentas</span>. <strong>Control de Convencionalidad:</strong> <span class="k">de oficio por los 3 poderes</span> (Hito: <span class="k">Fallo Simón 2005</span>).</td></tr>
+          <tr><td><strong>Acceso a Justicia (arts. 8 y 25 CADH) y 3+1 Barreras</strong> <span class="page-ref">págs. 21–23</span></td><td>3 derechos: <span class="k">plazo razonable · juez imparcial · recurso efectivo</span>.<br><strong>1. Estructurales Contextuales:</strong> recursos económicos, info, <span class="k">tiempo de espera y tramitación</span>, <span class="k">brecha digital</span>, comunidades pequeñas.<br><strong>2. Actitudinales-Simbólicas:</strong> descrédito, culpabilización, lenguaje hostil, escucha sesgada.<br><strong>3. Institucionales-Procedimentales:</strong> <span class="k">exceso de formalismo y burocracia</span>, espacios físicos, coordinación, abuso de poder.<br><strong>4. Barreras de Género:</strong> impacto diferenciado sobre mujeres.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== MÓDULO 4 ==================== -->
+<section class="mod-section m4" data-mod="m4" id="mod4">
+  <div class="mod-head">
+    <div>
+      <span class="mod-tag">Módulo 4 · 10 páginas oficiales</span>
+      <h2>Violencia de Género (Ley Micaela) y Protocolo SCJM</h2>
+    </div>
+    <a class="mod-meta" href="biblioteca/2026/programa/Concurso-Ingreso-2026-SCJM-Modulo-4-Violencia-de-Genero-Material-de-Estudio.pdf" target="_blank" rel="noopener">Abrir PDF M4 ↗</a>
+  </div>
+  <div class="mod-body">
+
+    <h3 class="sub-title">4.1 Conceptos Elementales, Diversidad y Ley 26.743</h3>
+    <div class="cards-grid">
+      <article class="info-card">
+        <h4>Género, Patriarcado y Trabajo <span class="page-ref">págs. 2–3</span></h4>
+        <ul>
+          <li><strong>Sexo</strong> (biológico) vs. <strong>Género</strong> (construcción socio-histórica modificable).</li>
+          <li><strong>Transversalización:</strong> integrar perspectiva en todas las políticas/fallos. <strong>Interseccionalidad:</strong> cruce con clase, etnia, edad, discapacidad, migración.</li>
+          <li><strong>Androcentrismo:</strong> experiencia masculina como parámetro único universal.</li>
+          <li><strong>Trabajo Reproductivo</strong> (castas femeninas, privado, sin salario ni jubilación) vs. <strong>Productivo</strong> (masculino, público, salariado).</li>
+          <li><strong>Machismo</strong> (creencia) · <strong>Sexismo</strong> (métodos/lenguaje/humor) · <strong>Injusticia Simbólica</strong> (invisibiliza aporte cultural / reduce a objeto).</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h4>Diversidad y Ley 26.743 (2012) <span class="page-ref">págs. 4–5</span></h4>
+        <ul>
+          <li><strong>4 Dimensiones:</strong> <strong>Orientación</strong> (<em>¿quién me atrae?</em>) · <strong>Identidad</strong> (<em>¿cómo me autopercibo?</em>) · <strong>Expresión</strong> (<em>¿cómo me muestro?</em>) · <strong>Género Binario</strong>.</li>
+          <li><strong>Cisnormatividad:</strong> presumir que todos son cisgénero (base transfobia). <strong>Transgénero:</strong> término paraguas.</li>
+          <li><strong>Ley 26.743 (art. 4°):</strong> rectificación registral <span class="k">NO exige</span> cirugía, hormonas ni diagnóstico médico/psicológico; trámite <span class="k">administrativo, confidencial y gratuito</span>.</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="sub-title">4.2 Ley 26.485 (Tipos vs. Modalidades), Ciclo de Violencia y Retractación</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>6 TIPOS — Art. 5° (<em>¿QUÉ daño?</em>) <span class="page-ref">pág. 5</span></th><th>9 MODALIDADES — Art. 6° (<em>¿DÓNDE / CÓMO?</em>) <span class="page-ref">pág. 6</span></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              1. <strong>Física</strong> (dolor, daño o riesgo)<br>
+              2. <strong>Psicológica</strong> (celos excesivos, vigilancia, aislamiento)<br>
+              3. <strong>Sexual</strong> (incluye <span class="k">violación matrimonial</span>)<br>
+              4. <strong>Económica/Patrimonial</strong> (alimentos hijos, menor salario)<br>
+              5. <strong>Simbólica</strong> (estereotipos/dominación)<br>
+              6. <strong>Política</strong> (restringir participación política)
+            </td>
+            <td>
+              1. <strong>Doméstica</strong> (noviazgos vigentes o finalizados, con o sin convivencia)<br>
+              2. <strong>Institucional</strong> (agentes públicos retardan/impiden acceso)<br>
+              3. <strong>Laboral</strong> (test embarazo, <em>mobbing</em>, desigualdad salarial)<br>
+              4. <strong>Contra Libertad Reproductiva</strong> (número/intervalo de hijos)<br>
+              5. <strong>Obstétrica</strong> (trato deshumanizado/patologización por personal salud)<br>
+              6. <strong>Mediática</strong> · 7. <strong>Espacios Públicos</strong> (acoso callejero) · 8. <strong>Pública Política</strong><br>
+              9. <strong>Digital/Telemática (<span class="k">Ley Olimpia 27.736</span>)</strong>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cards-grid">
+      <article class="info-card">
+        <h4>Ciclo de Walker y Mitos <span class="page-ref">págs. 6–7</span></h4>
+        <ul>
+          <li><strong>3 Fases (indefensión aprendida):</strong> 1) Acumulación de tensión → 2) <span class="k">Explosión</span> (más corta, mayor riesgo letal) → 3) <span class="k">Luna de Miel</span> (suele retirar denuncias). <strong>Evolución:</strong> la Luna de Miel <span class="k">desaparece</span>.</li>
+          <li><strong>Mitos:</strong> agresores NO son "enfermos" (adaptados afuera); alcohol/drogas agravan pero NO causan; preferir <span class="k">sobreviviente</span>.</li>
+          <li><strong>Loinaz (5 propiedades):</strong> conflictos, heterogeneidad, multicausalidad, intencionalidad, <span class="k">infrecuencia relativa</span> (casos letales poco frecuentes pero devastadores).</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h4>Revictimización y Retractación <span class="page-ref">págs. 8–9</span></h4>
+        <ul>
+          <li>Juzgar con perspectiva de género <span class="k">NO afecta la imparcialidad</span> (elimina sesgos; Belém do Pará + CEDAW Rec. 33).</li>
+          <li><strong>Corte IDH (2018):</strong> <em>López Soto vs. Venezuela</em> (ineficacia = discriminación) y <em>V.R.P., V.P.C. vs. Nicaragua</em> (<span class="k">decisión forzada</span> de alejarse).</li>
+          <li><strong>Retractación (Res. PG 437/2018):</strong> <span class="k">impulso de oficio del MPF</span> + prueba objetiva independiente + <span class="k">prohibición de amansamiento</span> (no amenazar con falso testimonio; <em>J. vs. Perú</em> / CEDAW 35).</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h4>Protocolo SCJM (Acordada 30.979) <span class="page-ref">págs. 9–10</span></h4>
+        <ul>
+          <li><strong>08/03/2023</strong> (Convenio 190 / Rec. 206 OIT). Protege a todo personal PJ + <span class="k">profesionales externos</span>, en 4 Circunscripciones, presencial y <span class="k">remoto</span>.</li>
+          <li><strong>Órgano:</strong> Dirección de la Mujer, Género y Diversidad <strong>"Dra. Carmen María Argibay"</strong>. Divulgar datos = <span class="k">falta grave</span>.</li>
+          <li><strong>Requisitos:</strong> <span class="k">NO requiere abogado</span> · <span class="k">NO anónimas ni colectivas sin firma</span> · exige <span class="k">Anexo I (Consentimiento Informado)</span>.</li>
+          <li><strong>Resguardo:</strong> separación física, remoto/traslado, licencia (<span class="k">Leyes 9263 y 5811</span>), compulsas <span class="k">con conformidad</span>.</li>
+        </ul>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== MÓDULO 5 ==================== -->
+<section class="mod-section m5" data-mod="m5" id="mod5">
+  <div class="mod-head">
+    <div>
+      <span class="mod-tag">Módulo 5 · 32 páginas oficiales</span>
+      <h2>Atención para un Servicio de Justicia</h2>
+    </div>
+    <a class="mod-meta" href="biblioteca/2026/programa/Concurso-Ingreso-2026-SCJM-Modulo-5-Atencion-para-un-Servicio-de-Justicia-Material-de-Estudio.pdf" target="_blank" rel="noopener">Abrir PDF M5 ↗</a>
+  </div>
+  <div class="mod-body">
+
+    <h3 class="sub-title">5.1 Filosofía del Servicio, Experiencia del Usuario y Comunicación</h3>
+    <div class="cards-grid">
+      <article class="info-card">
+        <h4>Principios y Función Pública <span class="page-ref">págs. 3–5</span></h4>
+        <ul>
+          <li><strong>7 Principios:</strong> Orientación a la Ciudadanía · Accesibilidad · <span class="k">Transparencia</span> (informar sin que lo pidan) · Eficiencia · Calidad · Respeto/Empatía · Participación Ciudadana.</li>
+          <li><strong>4 Beneficios:</strong> Legitimidad · Eficiencia Operativa · Clima Laboral · Paz Social.</li>
+          <li><strong>CLAD 2003 (5 pilares):</strong> Igualdad · Mérito/Capacidad · Eficacia/Eficiencia · Transparencia/Imparcialidad · Sometimiento a la Ley. <strong>Cargos técnicos ≠ políticos</strong> (garantiza imparcialidad y continuidad).</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h4>Mapa del Viaje y Momento de la Verdad <span class="page-ref">págs. 6–8</span></h4>
+        <ul>
+          <li><strong>6 Etapas (Richardson):</strong> 1. Búsqueda → 2. <span class="k">Formalización</span> (mesa entradas = <span class="k">ansiedad máxima</span>) → 3. Seguimiento → 4. Audiencia → 5. Resolución → 6. Finalización.</li>
+          <li><strong>Momento de la Verdad (Bitner et al.):</strong> cada instancia de contacto donde se forma impresión global.</li>
+          <li><strong>Formal vs. Real:</strong> Acceso (art. 8 CADH) ↔ <em>Ser escuchado</em> · Debido proceso (art. 14 PIDCP) ↔ <span class="k">Interés genuino</span> · Tutela efectiva ↔ <span class="k">Orientación útil</span> · Info ↔ <em>Comprensión real</em>.</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h4>Lenguaje Claro, Mehrabian y Escucha Activa <span class="page-ref">págs. 9–13</span></h4>
+        <ul>
+          <li><strong>5 C (Cutlip et al.):</strong> Claridad · Concisión · <span class="k">Concreción</span> (ejemplos tangibles) · Corrección · Cortesía.</li>
+          <li><strong>Decálogo (10 reglas):</strong> voz activa, sin arcaísmos/siglas, verificar comprensión <span class="k">pidiendo que diga qué pasos seguirá</span> (NO "¿Entendió?").</li>
+          <li><strong>Mehrabian:</strong> <span class="k">7% palabras · 38% tono · 55% cuerpo</span> (93% no verbal).</li>
+          <li><strong>Escucha Activa (Rogers, 6):</strong> atención plena, <strong>parafraseo</strong>, preguntas abiertas, <span class="k">reflejo de sentimientos</span>, no interrumpir, no juzgar.</li>
+          <li><strong>Feedback (Wiener):</strong> consultas repetidas = comunicación fallida; observación directa requiere <span class="k">consentimiento</span>.</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="sub-title">5.2 Protocolos, Quejas, Accesibilidad Universal y Perfil del Agente</h3>
+    <div class="cards-grid two">
+      <article class="info-card">
+        <h4>Protocolos (SERVQUAL) y 5 Pasos de Quejas <span class="page-ref">págs. 14–18</span></h4>
+        <ul>
+          <li><strong>4 Pilares operativos:</strong> <span class="k">Cortesía</span> (ISO 24495-1) · <span class="k">Respeto</span> · <span class="k">Eficiencia</span> · <span class="k">Resolución Efectiva</span>.</li>
+          <li><strong>Diagnóstico rápido:</strong> preguntas abiertas · parafraseo · <span class="k">anticipación de necesidades</span> (avisar tasa antes) · verificación.</li>
+          <li><strong>5 Pasos de Quejas:</strong> 1. Recepción activa (empatía) → 2. Registro/Acuse (<span class="k">trazabilidad</span>, n.º seguimiento) → 3. Investigación objetiva (<span class="k">imparcialidad</span>) → 4. Comunicación resolución (<span class="k">transparencia</span>, reconocer error) → 5. Cierre/Aprendizaje.</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h4>Accesibilidad Universal y Grupos <span class="page-ref">págs. 18–23</span></h4>
+        <ul>
+          <li><strong>Modelo Social (OMS):</strong> discapacidad = interacción con barreras del entorno. <strong>Ajuste Razonable <span class="k">≠ Trato Especial</span></strong>.</li>
+          <li><strong>4 Dimensiones:</strong> Física · Info/Com (Braille, letra <span class="k">mín. 14 puntos</span>, lectura fácil, LSA, <span class="k">WCAG 2.2 / Ley 26.653</span>) · <span class="k">Actitudinal</span> (<strong>transversal</strong>; no infantilizar, dirigirse a la persona) · Tecnológica.</li>
+          <li><strong>Adultos Mayores:</strong> prioridad en atención, paciencia activa. <strong>Pueblos Originarios:</strong> <span class="k">Convenio 169 OIT (Ley 24.071)</span>, intérpretes.</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h4>Competencias, Iceberg y Ciclo de Maslow <span class="page-ref">págs. 23–27</span></h4>
+        <ul>
+          <li><strong>5 Componentes (Alles):</strong> Saber · Saber Hacer · Saber Ser/Estar · Querer Hacer · <span class="k">Poder Hacer</span> (medios y respaldo institucional).</li>
+          <li><strong>Iceberg:</strong> visible = técnica; <span class="k">oculto = valores y carácter</span>. Liderazgo público: <span class="k">77% habilidades emocionales</span> vs. <span class="k">23% técnicas</span>.</li>
+          <li><strong>4 Idoneidades:</strong> Psicofísica · Científico-Técnica · Ética (sin supervisión) · de Gestión.</li>
+          <li><strong>Maslow (4 etapas):</strong> 1. Incomp. Inconsciente → 2. <span class="k">Incomp. Consciente</span> ("Ahora sé que no sé" = <strong>punto de partida real</strong>) → 3. Comp. Consciente → 4. Comp. Inconsciente.</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h4>Ética Judicial y 5 Barreras Prácticas <span class="page-ref">págs. 27–30</span></h4>
+        <ul>
+          <li><strong>Ética</strong> (griego <em><span class="k">ethos</span></em>): <em>¿por qué algo es bueno o malo?</em></li>
+          <li><strong>Moral</strong> (latín <em><span class="k">mos/mores</span></em>): <em>¿qué debo hacer?</em></li>
+          <li><strong>Valores:</strong> estándares personales estables.</li>
+          <li><strong>Conciencia:</strong> <em>¿qué debo hacer aquí y ahora?</em></li>
+          <li><strong>5 Barreras prácticas (pág. 29):</strong> Económica · Informativa · Geográfica · Cultural · Idiomática. (Lenguaje y trato = responsabilidad individual irrenunciable).</li>
+        </ul>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== RADAR ANTI-TRAMPAS ==================== -->
+<section class="mod-section radar" data-mod="radar" id="radar">
+  <div class="mod-head">
+    <div>
+      <span class="mod-tag">Repaso relámpago · 2 minutos antes de rendir</span>
+      <h2>⚡ Radar Anti-Trampas: Los 15 Cruces Mortales</h2>
+    </div>
+    <span class="mod-meta">Cruces inter-módulos</span>
+  </div>
+  <div class="mod-body">
+    <div class="radar-grid">
+      <div class="radar-item"><span class="radar-num">1</span><strong>Reelección PE:</strong> Presidente <span class="k">SÍ</span> (1 vez) · Gobernador Mza. <span class="k">NO</span> · Intendente Mza. <span class="k">SÍ</span>.</div>
+      <div class="radar-item"><span class="radar-num">2</span><strong>Legislativo:</strong> Nación y Mza. = <span class="k">Bicameral</span> · Concejo Deliberante Mza. = <span class="k">Unicameral</span>.</div>
+      <div class="radar-item"><span class="radar-num">3</span><strong>Cortes:</strong> CSJN = <span class="k">5</span> (Ley 26.183, CN no fija n.º) · SCJM = <span class="k">mínimo 7</span> (art. 143) + 1 Procurador.</div>
+      <div class="radar-item"><span class="radar-num">4</span><strong>Sistemas (Ac. 30.171):</strong> Iurix ADF (Civil/Paz/Lab) · <span class="k">Iurix Flex</span> (SOLO Familia) · LeD (Penal) · LeD PJ (<span class="k">SIEMPRE privado</span>).</div>
+      <div class="radar-item"><span class="radar-num">5</span><strong>Contestación demanda:</strong> Civil/Paz <span class="k">20 d.</span> · Laboral <span class="k">8 d. hábiles</span> (+ 3 réplica) · Pequeñas Causas <span class="k">en audiencia (15–30 d.)</span>.</div>
+      <div class="radar-item"><span class="radar-num">6</span><strong>Oposición Monitorio:</strong> Regla general y Apremio <span class="k">5 d.</span> · <strong>Desalojo <span class="k">15 d.</span></strong>.</div>
+      <div class="radar-item"><span class="radar-num">7</span><strong>Topes JUS:</strong> Pequeñas Causas <span class="k">≤ 3 JUS</span> · Paz <span class="k">≤ 20 JUS</span> · Civil <span class="k">&gt; 20 JUS</span>.</div>
+      <div class="radar-item"><span class="radar-num">8</span><strong>Edades M2:</strong> Testigo Civil <span class="k">&gt; 13</span> · Penal Juvenil <span class="k">14–18</span> · Jurado Popular <span class="k">18–75</span>.</div>
+      <div class="radar-item"><span class="radar-num">9</span><strong>Art. 75 inc. 22:</strong> <span class="k">CEDAW SÍ</span> (1994) · <span class="k">Belém do Pará NO</span> (supralegal). 4 por ley: Desap. Forzada, Lesa Humanidad, Discapacidad, Personas Mayores.</div>
+      <div class="radar-item"><span class="radar-num">10</span><strong>Clasificación DDHH M3:</strong> <span class="k">Agua pura</span> = DESC · <span class="k">Consumidor</span> = Incidencia Colectiva.</div>
+      <div class="radar-item"><span class="radar-num">11</span><strong>Características M3:</strong> <span class="k">Imprescriptible</span> = no vence con el tiempo · <span class="k">Inalienable</span> = no se vende/cede/transfiere.</div>
+      <div class="radar-item"><span class="radar-num">12</span><strong>Barreras M3:</strong> Tiempo de espera + brecha digital = <span class="k">Estructurales Contextuales</span> · Formalismo/burocracia = <span class="k">Institucionales-Procedimentales</span>.</div>
+      <div class="radar-item"><span class="radar-num">13</span><strong>Ley 26.485:</strong> <span class="k">6 Tipos</span> (Art. 5, qué daño) vs. <span class="k">9 Modalidades</span> (Art. 6, dónde/cómo).</div>
+      <div class="radar-item"><span class="radar-num">14</span><strong>Acordada 30.979:</strong> <span class="k">SIN abogado</span> · <span class="k">NO anónimas</span> · <span class="k">SÍ cubre externos y trabajo remoto</span>.</div>
+      <div class="radar-item"><span class="radar-num">15</span><strong>Cifras M5:</strong> Mehrabian <span class="k">7 / 38 / 55</span> · Blandas/Duras <span class="k">77% / 23%</span> · Letra grande <span class="k">mín. 14 pts</span> · Web <span class="k">WCAG 2.2 / Ley 26.653</span>.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Hoja de Oro · Cuaderno Judicial Mendoza 2026 · Auditada sobre los 5 PDFs oficiales del Concurso SCJM 2026 · <a href="estudio-2026/HOJA-DE-ORO-SCJM-2026.md" target="_blank" rel="noopener">Ver versión Markdown ↗</a>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  const sections = [...document.querySelectorAll('.mod-section')];
+  const pills = [...document.querySelectorAll('.pill')];
+  const searchInput = document.getElementById('searchInput');
+  const searchCount = document.getElementById('searchCount');
+  const quizToggle = document.getElementById('quizToggle');
+  const revealAll = document.getElementById('revealAll');
+  const printBtn = document.getElementById('printBtn');
+  const checks = [...document.querySelectorAll('#dailyChecks input[type=checkbox]')];
+  const checkStatus = document.getElementById('checkStatus');
+
+  let activeFilter = 'all';
+  const todayKey = 'hojaOroChecks_' + new Date().toISOString().slice(0,10);
+
+  // Daily checklist persistence
+  function loadChecks(){
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(todayKey) || '{}'); } catch {}
+    checks.forEach(c => { c.checked = !!saved[c.dataset.k]; });
+    updateCheckStatus();
+  }
+  function updateCheckStatus(){
+    const done = checks.filter(c => c.checked).length;
+    checkStatus.textContent = done + ' de ' + checks.length + ' bloques repasados hoy · guardado en este navegador.';
+  }
+  checks.forEach(c => c.addEventListener('change', () => {
+    const obj = {};
+    checks.forEach(x => { if (x.checked) obj[x.dataset.k] = true; });
+    try { localStorage.setItem(todayKey, JSON.stringify(obj)); } catch {}
+    updateCheckStatus();
+  }));
+  loadChecks();
+
+  // Filter + Search
+  const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  function applyView(){
+    const q = norm(searchInput.value.trim());
+    let visibleBlocks = 0;
+    sections.forEach(sec => {
+      const modMatch = activeFilter === 'all' || sec.dataset.mod === activeFilter;
+      if (!modMatch) { sec.classList.add('hide'); return; }
+      if (!q) {
+        sec.classList.remove('hide');
+        sec.querySelectorAll('.info-card, .radar-item, tbody tr, .callout').forEach(el => el.classList.remove('hide'));
+        visibleBlocks++;
+        return;
+      }
+      const items = [...sec.querySelectorAll('.info-card, .radar-item, tbody tr, .callout')];
+      let secHits = 0;
+      items.forEach(el => {
+        const hit = norm(el.textContent).includes(q);
+        el.classList.toggle('hide', !hit);
+        if (hit) secHits++;
+      });
+      sec.classList.toggle('hide', secHits === 0);
+      if (secHits > 0) visibleBlocks += secHits;
+    });
+    searchCount.textContent = q ? (visibleBlocks + ' coincidencias') : '';
+  }
+
+  pills.forEach(p => p.addEventListener('click', () => {
+    pills.forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    activeFilter = p.dataset.filter;
+    applyView();
+  }));
+  searchInput.addEventListener('input', applyView);
+
+  // Quiz / Active Recall Mode
+  quizToggle.addEventListener('click', () => {
+    const on = document.body.classList.toggle('quiz-mode');
+    quizToggle.classList.toggle('active', on);
+    quizToggle.setAttribute('aria-pressed', String(on));
+    quizToggle.textContent = on ? '🧠 Modo memoria: ACTIVO' : '🧠 Modo memoria';
+    revealAll.classList.toggle('hide', !on);
+    if (!on) document.querySelectorAll('.k.revealed').forEach(el => el.classList.remove('revealed'));
+  });
+  revealAll.addEventListener('click', () => {
+    document.querySelectorAll('.k').forEach(el => el.classList.add('revealed'));
+  });
+  document.getElementById('content').addEventListener('click', e => {
+    const k = e.target.closest('.k');
+    if (k && document.body.classList.contains('quiz-mode')) {
+      k.classList.toggle('revealed');
+    }
+  });
+
+  // Print
+  printBtn.addEventListener('click', () => window.print());
+})();
+</script>
+</body>
+</html>
