@@ -1,14 +1,14 @@
 {
-  "preguntas": 664,
+  "preguntas": 752,
   "por_etapa": {
     "especificos": 475,
     "institucional": 40,
-    "lectura": 149
+    "lectura": 237
   },
   "numeros_entrenador": 117,
-  "textos_lectura": 16,
+  "textos_lectura": 27,
   "apartados_cubiertos": 27,
-  "documentos_embebidos": 84,
+  "documentos_embebidos": 86,
   "referencias_pdf_validadas": 727,
   "pdf_distintos_en_preguntas": 11
 }

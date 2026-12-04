@@ -69,6 +69,7 @@ function complete(n){run(`current.forEach((q,i)=>{if(i<${n})answers[i]=q.correct
   check(()=>assert.deepEqual(JSON.parse(storage.get('pjm-errors')),[]));
   storage.set('pjm-errors','["P001"]');await start('errores');
   check(()=>assert(element('exam').textContent.includes('No hay errores activos')));
+  element('readingTextFilter').value='L1';
   await start('lectura');
   check(()=>assert.equal(run('current.length'),10));
   check(()=>assert.equal(run('new Set(current.map(q=>q.texto)).size'),1));
@@ -77,6 +78,7 @@ function complete(n){run(`current.forEach((q,i)=>{if(i<${n})answers[i]=q.correct
   check(()=>assert.equal(rows()[0].sinResponder,3));
   check(()=>assert(element('exam').innerHTML.includes('id="readingText"')));
   check(()=>assert(element('exam').innerHTML.includes('href="#readingText"')));
+  element('readingTextFilter').value='';
   await start('institucional');check(()=>assert.equal(run('current.length'),20));
   check(()=>assert.equal(run('activeMinutes'),15));
   run('deadline=Date.now()-1000;tick(activeMode)');
@@ -117,13 +119,20 @@ function complete(n){run(`current.forEach((q,i)=>{if(i<${n})answers[i]=q.correct
     await start('lectura');const text=run('current[0].texto');
     check(()=>assert(!readTexts.has(text)));readTexts.add(text);run('finished=true');
   }
-  await start('lectura');check(()=>assert.equal(run('current.length'),10));run('finished=true');
+  await start('lectura');check(()=>assert(run('current.length')>=7&&run('current.length')<=10));run('finished=true');
   for(const tid of ['L7','L8','L9','L10']){
     element('readingTextFilter').value=tid;
     await start('lectura');
     check(()=>assert.equal(run('current.length'),10));
     check(()=>assert(run(`current.every(q=>q.textoId==='${tid}'&&q.oficial===true)`)));
     check(()=>assert(element('exam').innerHTML.includes('Texto de examen oficial')));
+    run('finished=true');
+  }
+  for(const tid of ['L17','L22','L27']){
+    element('readingTextFilter').value=tid;
+    await start('lectura');
+    check(()=>assert(run('current.length')>=7&&run('current.length')<=9));
+    check(()=>assert(run(`current.every(q=>q.textoId==='${tid}'&&q.oficial===true)`)));
     run('finished=true');
   }
   element('readingTextFilter').value='';
