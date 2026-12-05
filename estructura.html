@@ -473,7 +473,7 @@
 
     <div class="map-layout">
       <div class="canvas-shell" style="padding: 12px;">
-        <svg id="svgMendoza" viewBox="0 0 760 760" aria-label="Mapa de las 4 Circunscripciones Judiciales de Mendoza">
+        <svg id="svgMendoza" viewBox="0 0 840 770" aria-label="Mapa geográfico real de las 4 Circunscripciones Judiciales de Mendoza">
           <defs>
             <marker id="map-arr-north" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#285dab"/>
@@ -483,89 +483,124 @@
             </marker>
           </defs>
 
-          <!-- Cordillera de los Andes (borde oeste geográfico) -->
-          <path d="M 118 68 L 96 155 L 114 235 L 92 330 L 104 430 L 72 545 L 96 680" stroke="#9ab2c5" stroke-width="2" stroke-dasharray="3 5" fill="none"/>
-          <text x="38" y="385" transform="rotate(-90 38 385)" text-anchor="middle" font-size="11" font-weight="700" fill="#7c96aa" letter-spacing="2.2">CORDILLERA DE LOS ANDES</text>
-
           <!-- Rosa de los vientos -->
-          <g transform="translate(690, 56)">
-            <circle cx="0" cy="0" r="22" fill="#ffffff" stroke="#d5e0e8"/>
-            <path d="M0 -16 L5 0 L0 -4 L-5 0 z" fill="#1c354a"/>
-            <path d="M0 16 L4 0 L0 4 L-4 0 z" fill="#b9cbda"/>
-            <text x="0" y="-26" text-anchor="middle" font-size="11" font-weight="800" fill="#1c354a">N</text>
+          <g transform="translate(784, 54)">
+            <circle cx="0" cy="0" r="20" fill="#ffffff" stroke="#d5e0e8"/>
+            <path d="M0 -14 L4.5 0 L0 -3.5 L-4.5 0 z" fill="#1c354a"/>
+            <path d="M0 14 L3.5 0 L0 3.5 L-3.5 0 z" fill="#b9cbda"/>
+            <text x="0" y="-24" text-anchor="middle" font-size="11" font-weight="800" fill="#1c354a">N</text>
           </g>
 
-          <!-- 1RA CIRCUNSCRIPCION: Noroeste (Las Heras, Lavalle, Gran Mendoza, Luján) -->
+          <!-- Indicador interactivo del departamento bajo el cursor -->
+          <g transform="translate(232, 8)">
+            <rect x="0" y="0" width="376" height="26" rx="13" fill="#ffffff" stroke="#c8d8e6"/>
+            <text id="mapHoverDepto" x="188" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#355066">Pasá el cursor o tocá cualquiera de los 18 departamentos</text>
+          </g>
+
+          <!-- 1ª CIRCUNSCRIPCIÓN (polígonos reales) -->
           <g class="svg-node map-circ" data-circ="1">
-            <path class="region-shape" d="M 134 62 L 456 54 L 478 134 L 412 182 L 352 206 L 310 264 L 136 266 L 112 162 Z"
-                  fill="#285dab" fill-opacity="0.16" stroke="#285dab" stroke-width="2.6"/>
-            <!-- Divisiones tenues departamentales -->
-            <path d="M 278 58 L 284 185 M 126 172 L 352 172" stroke="#285dab" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
-            <text x="278" y="108" text-anchor="middle" font-size="19" font-weight="900" fill="#1c354a" class="svg-serif">1ª CIRC.</text>
-            <text x="278" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#355066">Gran Mendoza + Lavalle (7)</text>
-            <g class="mem-item">
-              <text id="m-c1-l1" x="278" y="160" text-anchor="middle" font-size="13.5" font-weight="800" fill="#285dab"></text>
-              <rect class="mem-mask" x="178" y="145" width="200" height="20"/>
-            </g>
-            <text id="m-c1-l2" x="278" y="180" text-anchor="middle" font-size="12" fill="#1c354a"></text>
-            <!-- Pin Ciudad de Mendoza -->
-            <circle cx="242" cy="218" r="6" fill="#285dab" stroke="#ffffff" stroke-width="2"/>
-            <text x="254" y="222" class="pin-label">Ciudad / Godoy Cruz</text>
+            <path class="region-shape depto-path" data-depto="Guaymallén" data-circ="1" d="M 376.3 146.5 L 381.6 146.8 L 380.2 147.8 L 379.1 157.1 L 374.5 164.0 L 373.7 161.9 L 372.9 160.8 L 362.1 157.9 L 361.2 158.5 L 360.7 158.6 L 362.1 152.1 L 376.3 146.5 Z" fill="#285dab" fill-opacity="0.22" stroke="#285dab" stroke-width="1.35"/>
+            <path class="region-shape depto-path" data-depto="Maipú" data-circ="1" d="M 400.4 151.3 L 398.9 157.8 L 387.7 172.0 L 384.9 179.7 L 375.0 182.3 L 366.1 174.7 L 361.3 175.9 L 358.0 173.9 L 361.4 168.9 L 362.1 166.5 L 363.1 164.3 L 361.5 163.1 L 364.4 158.6 L 372.9 160.8 L 373.7 161.9 L 374.5 164.0 L 379.1 157.1 L 380.2 149.9 L 385.0 147.4 L 400.4 151.3 Z" fill="#285dab" fill-opacity="0.22" stroke="#285dab" stroke-width="1.35"/>
+            <path class="region-shape depto-path" data-depto="Capital" data-circ="1" d="M 362.6 151.8 L 360.9 155.7 L 348.4 155.5 L 348.4 150.5 L 361.4 150.4 L 362.6 151.8 Z" fill="#285dab" fill-opacity="0.22" stroke="#285dab" stroke-width="1.35"/>
+            <path class="region-shape depto-path" data-depto="Godoy Cruz" data-circ="1" d="M 360.9 155.7 L 360.7 158.6 L 364.4 158.6 L 361.7 162.7 L 348.4 162.7 L 348.4 155.5 L 360.9 155.7 Z" fill="#285dab" fill-opacity="0.22" stroke="#285dab" stroke-width="1.35"/>
+            <path class="region-shape depto-path" data-depto="Luján de Cuyo" data-circ="1" d="M 299.3 120.1 L 302.6 121.8 L 308.1 129.1 L 311.5 137.5 L 312.9 145.7 L 316.4 148.9 L 317.1 157.7 L 319.2 157.4 L 324.9 161.5 L 330.8 167.4 L 334.7 174.2 L 345.5 172.7 L 352.6 168.5 L 358.4 162.5 L 361.7 162.7 L 361.3 163.8 L 363.1 164.3 L 358.0 173.9 L 361.3 175.9 L 366.1 174.7 L 375.0 182.3 L 383.4 180.1 L 378.7 194.8 L 372.7 204.9 L 373.0 209.2 L 366.0 217.3 L 352.0 210.4 L 353.8 204.7 L 345.0 202.8 L 334.3 197.6 L 329.1 193.0 L 322.4 182.7 L 303.5 178.0 L 301.1 176.2 L 301.0 173.5 L 297.9 169.1 L 291.0 171.4 L 264.2 211.2 L 261.2 204.1 L 257.2 202.1 L 254.9 203.5 L 250.8 202.4 L 248.9 198.6 L 249.1 201.5 L 240.1 208.6 L 239.7 203.9 L 236.4 201.9 L 237.5 197.2 L 234.7 196.4 L 233.7 193.7 L 233.6 187.5 L 235.0 184.8 L 232.5 183.1 L 233.4 179.1 L 232.6 175.8 L 230.6 174.3 L 232.0 171.5 L 236.7 170.8 L 238.1 169.0 L 237.5 164.1 L 240.4 161.0 L 239.6 159.3 L 241.5 155.2 L 240.0 153.1 L 235.7 151.6 L 235.0 147.4 L 231.6 144.2 L 237.9 145.7 L 251.2 145.9 L 264.4 151.2 L 268.2 147.0 L 281.1 140.4 L 288.7 132.1 L 293.2 122.3 L 299.3 120.1 Z" fill="#285dab" fill-opacity="0.22" stroke="#285dab" stroke-width="1.35"/>
+            <path class="region-shape depto-path" data-depto="Las Heras" data-circ="1" d="M 330.9 42.4 L 342.7 56.7 L 352.5 56.5 L 352.5 84.6 L 378.6 84.5 L 394.3 75.1 L 395.5 84.5 L 393.5 88.7 L 387.9 90.2 L 383.6 96.6 L 377.9 117.3 L 379.3 124.4 L 375.6 136.0 L 378.2 135.2 L 375.5 142.5 L 376.7 146.1 L 362.6 151.8 L 361.4 150.4 L 348.4 150.5 L 348.4 155.5 L 348.4 162.7 L 358.0 162.8 L 352.6 168.5 L 346.0 172.5 L 335.0 174.3 L 330.8 167.4 L 324.9 161.5 L 319.2 157.4 L 317.1 157.7 L 316.4 148.9 L 312.9 145.7 L 311.5 137.5 L 308.3 129.4 L 300.9 120.4 L 296.6 120.3 L 293.2 122.3 L 288.7 132.1 L 282.4 139.2 L 268.2 147.0 L 264.4 151.2 L 251.2 145.9 L 237.9 145.7 L 228.9 143.2 L 228.8 139.6 L 225.1 133.8 L 224.6 122.2 L 222.5 120.4 L 224.7 115.3 L 227.2 114.3 L 230.9 117.9 L 231.0 120.4 L 233.2 120.9 L 237.6 114.9 L 239.9 108.6 L 256.1 113.9 L 258.2 112.9 L 258.8 110.6 L 262.0 110.9 L 265.6 106.2 L 270.9 104.6 L 272.5 96.2 L 271.0 92.9 L 268.0 91.2 L 268.4 83.7 L 269.2 81.6 L 272.9 80.7 L 278.6 74.8 L 281.4 68.6 L 282.6 59.6 L 285.8 58.4 L 286.1 59.7 L 288.9 59.8 L 291.5 56.4 L 294.5 56.0 L 296.8 51.5 L 300.9 50.5 L 303.5 51.7 L 304.7 50.2 L 311.4 53.5 L 312.8 51.4 L 315.2 50.9 L 318.6 44.1 L 324.9 42.0 L 330.6 42.0 L 330.9 42.4 Z" fill="#285dab" fill-opacity="0.22" stroke="#285dab" stroke-width="1.35"/>
+            <path class="region-shape depto-path" data-depto="Lavalle" data-circ="1" d="M 517.0 87.2 L 519.0 95.5 L 521.1 97.7 L 519.9 101.3 L 521.7 106.5 L 520.4 109.6 L 522.1 109.4 L 524.0 111.8 L 523.4 113.9 L 525.9 118.2 L 524.5 120.8 L 526.6 122.1 L 527.9 128.0 L 531.7 130.0 L 533.8 137.6 L 531.9 139.1 L 532.8 145.4 L 529.4 150.0 L 527.1 151.0 L 527.2 155.1 L 529.1 156.8 L 530.3 164.6 L 532.6 168.5 L 532.1 172.9 L 530.6 173.6 L 533.1 177.7 L 532.0 183.0 L 472.0 169.6 L 451.9 167.1 L 451.9 148.2 L 451.9 133.4 L 413.5 132.8 L 409.7 138.4 L 401.6 142.9 L 399.3 147.8 L 400.4 151.3 L 385.0 147.4 L 380.2 149.9 L 380.2 147.8 L 381.6 146.8 L 376.3 146.5 L 377.0 145.5 L 376.9 145.2 L 375.5 142.5 L 378.2 135.2 L 375.6 136.0 L 379.2 127.0 L 377.9 117.3 L 382.0 101.8 L 383.6 96.6 L 387.9 90.2 L 393.5 88.7 L 395.5 84.5 L 394.3 75.1 L 399.6 72.0 L 399.6 59.4 L 414.7 59.4 L 416.0 59.4 L 420.1 55.4 L 421.8 53.6 L 426.1 57.3 L 428.2 56.3 L 431.9 57.1 L 434.8 54.7 L 437.8 54.9 L 437.4 53.7 L 439.3 52.8 L 440.0 54.5 L 441.9 51.2 L 442.4 53.1 L 444.1 51.6 L 444.5 52.9 L 447.1 52.2 L 448.9 53.9 L 452.0 53.8 L 451.3 56.9 L 455.0 57.4 L 454.1 59.4 L 456.1 64.0 L 461.0 66.0 L 460.5 66.9 L 463.5 70.2 L 464.2 69.2 L 466.4 70.8 L 468.6 69.8 L 470.9 71.7 L 471.5 70.5 L 474.9 70.2 L 477.6 73.1 L 481.9 70.6 L 485.2 72.4 L 488.5 71.4 L 489.5 73.1 L 491.1 71.9 L 494.5 72.3 L 497.1 70.0 L 500.8 75.2 L 502.4 80.8 L 507.2 83.3 L 511.6 83.7 L 517.0 87.2 Z" fill="#285dab" fill-opacity="0.22" stroke="#285dab" stroke-width="1.35"/>
+            <text x="288" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c354a" opacity="0.78" pointer-events="none">Luján de Cuyo</text>
+            <text x="314" y="108" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c354a" opacity="0.78" pointer-events="none">Las Heras</text>
+            <text x="455" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c354a" opacity="0.78" pointer-events="none">Lavalle</text>
           </g>
-
-          <!-- 3RA CIRCUNSCRIPCION: Este (San Martín, Junín, Rivadavia, Santa Rosa, La Paz) -->
+          <!-- 3ª CIRCUNSCRIPCIÓN (polígonos reales) -->
           <g class="svg-node map-circ" data-circ="3">
-            <path class="region-shape" d="M 478 134 L 626 132 L 664 220 L 642 384 L 468 384 L 352 292 L 310 264 L 352 206 L 412 182 Z"
-                  fill="#0b7274" fill-opacity="0.16" stroke="#0b7274" stroke-width="2.6"/>
-            <path d="M 520 134 L 516 384 M 390 250 L 652 250" stroke="#0b7274" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
-            <text x="518" y="208" text-anchor="middle" font-size="19" font-weight="900" fill="#1c354a" class="svg-serif">3ª CIRC.</text>
-            <text x="518" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#355066">Zona Este (5 deptos.)</text>
-            <g class="mem-item">
-              <text id="m-c3-l1" x="518" y="260" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0b7274"></text>
-              <rect class="mem-mask" x="424" y="245" width="188" height="20"/>
-            </g>
-            <text id="m-c3-l2" x="518" y="280" text-anchor="middle" font-size="12" fill="#1c354a"></text>
-            <!-- Pin San Martín -->
-            <circle cx="424" cy="214" r="5.5" fill="#0b7274" stroke="#ffffff" stroke-width="2"/>
-            <text x="415" y="316" class="pin-label">San Martín · Junín · Rivadavia</text>
+            <path class="region-shape depto-path" data-depto="Santa Rosa" data-circ="3" d="M 451.9 148.2 L 451.9 167.1 L 472.0 169.6 L 491.0 173.9 L 483.3 211.5 L 481.9 211.5 L 476.8 223.9 L 477.7 224.5 L 478.2 265.0 L 499.4 264.6 L 499.3 306.3 L 492.7 306.4 L 484.1 318.9 L 445.1 318.7 L 437.0 320.4 L 430.0 320.2 L 426.7 319.6 L 422.1 316.2 L 416.6 315.3 L 411.4 316.3 L 402.8 321.5 L 400.6 320.3 L 400.4 298.8 L 408.2 296.6 L 417.3 296.1 L 418.2 174.8 L 428.3 167.8 L 434.6 167.7 L 434.9 147.4 L 451.9 148.2 Z" fill="#0b7274" fill-opacity="0.22" stroke="#0b7274" stroke-width="1.35"/>
+            <path class="region-shape depto-path" data-depto="Junín" data-circ="3" d="M 417.8 191.5 L 417.7 195.3 L 417.7 197.0 L 408.3 194.0 L 402.0 188.5 L 397.7 186.7 L 390.4 187.2 L 380.9 192.4 L 381.4 193.4 L 376.6 199.1 L 380.8 186.1 L 383.4 180.1 L 386.4 178.0 L 388.2 171.6 L 387.8 178.5 L 389.0 176.9 L 394.9 181.4 L 396.7 178.8 L 401.1 180.2 L 417.8 191.5 Z" fill="#0b7274" fill-opacity="0.22" stroke="#0b7274" stroke-width="1.35"/>
+            <path class="region-shape depto-path" data-depto="Rivadavia" data-circ="3" d="M 417.7 197.0 L 418.5 213.3 L 417.4 226.0 L 386.0 229.2 L 388.4 259.2 L 343.9 240.4 L 344.9 230.8 L 355.4 225.0 L 359.2 219.6 L 367.1 216.4 L 372.3 210.6 L 372.2 206.5 L 374.7 201.3 L 381.4 193.4 L 380.9 192.4 L 384.1 190.0 L 390.4 187.2 L 397.7 186.7 L 402.0 188.5 L 408.3 194.0 L 417.7 197.0 Z" fill="#0b7274" fill-opacity="0.22" stroke="#0b7274" stroke-width="1.35"/>
+            <path class="region-shape depto-path" data-depto="San Martín" data-circ="3" d="M 451.9 148.2 L 434.9 147.4 L 434.6 167.7 L 428.3 167.8 L 418.2 174.8 L 418.1 180.4 L 417.8 191.5 L 401.1 180.2 L 396.7 178.8 L 394.9 181.4 L 389.0 176.9 L 387.8 178.5 L 389.5 169.2 L 396.4 162.4 L 399.3 156.8 L 399.8 145.7 L 401.6 142.9 L 409.7 138.4 L 413.5 132.8 L 451.9 133.4 L 451.9 148.2 Z" fill="#0b7274" fill-opacity="0.22" stroke="#0b7274" stroke-width="1.35"/>
+            <path class="region-shape depto-path" data-depto="La Paz" data-circ="3" d="M 532.0 183.0 L 533.8 188.7 L 532.3 193.0 L 532.4 199.3 L 535.3 209.1 L 535.3 219.9 L 537.3 226.8 L 541.2 231.5 L 541.5 235.8 L 544.4 237.4 L 543.9 239.0 L 547.3 244.4 L 550.3 245.9 L 551.4 247.7 L 550.6 251.9 L 553.8 254.7 L 555.6 259.0 L 563.3 264.9 L 564.2 272.6 L 571.8 276.5 L 575.1 281.5 L 578.7 282.9 L 579.8 285.7 L 584.7 286.5 L 585.7 288.5 L 586.0 292.0 L 581.4 296.9 L 582.2 299.7 L 580.6 301.0 L 580.9 306.5 L 578.7 311.0 L 581.0 312.5 L 579.0 316.7 L 580.2 320.6 L 577.1 321.9 L 577.3 323.4 L 573.4 323.1 L 573.1 325.6 L 571.6 326.2 L 573.3 327.7 L 573.6 331.9 L 535.1 330.8 L 535.5 307.5 L 499.3 306.3 L 499.4 264.6 L 478.2 265.0 L 477.7 224.5 L 476.8 223.9 L 481.9 211.5 L 483.3 211.5 L 491.0 173.9 L 530.8 182.8 L 532.0 183.0 Z" fill="#0b7274" fill-opacity="0.22" stroke="#0b7274" stroke-width="1.35"/>
+            <text x="462" y="256" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c354a" opacity="0.78" pointer-events="none">Santa Rosa</text>
+            <text x="548" y="266" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c354a" opacity="0.78" pointer-events="none">La Paz</text>
           </g>
-
-          <!-- 4TA CIRCUNSCRIPCION: Valle de Uco (Tupungato, Tunuyán, San Carlos) -->
+          <!-- 4ª CIRCUNSCRIPCIÓN (polígonos reales) -->
           <g class="svg-node map-circ" data-circ="4">
-            <path class="region-shape" d="M 136 266 L 310 264 L 352 292 L 420 350 L 368 424 L 146 426 L 116 346 Z"
-                  fill="#936c17" fill-opacity="0.18" stroke="#936c17" stroke-width="2.6"/>
-            <path d="M 126 322 L 378 322 M 136 376 L 392 376" stroke="#936c17" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
-            <text x="256" y="312" text-anchor="middle" font-size="19" font-weight="900" fill="#1c354a" class="svg-serif">4ª CIRC.</text>
-            <text x="256" y="332" text-anchor="middle" font-size="12" font-weight="700" fill="#355066">Valle de Uco (3)</text>
-            <g class="mem-item">
-              <text id="m-c4-l1" x="256" y="362" text-anchor="middle" font-size="13.5" font-weight="800" fill="#936c17"></text>
-              <rect class="mem-mask" x="166" y="347" width="180" height="20"/>
-            </g>
-            <text id="m-c4-l2" x="256" y="382" text-anchor="middle" font-size="12" fill="#1c354a"></text>
-            <!-- Pin Tunuyán -->
-            <circle cx="218" cy="404" r="5.5" fill="#936c17" stroke="#ffffff" stroke-width="2"/>
-            <text x="229" y="408" class="pin-label">Tunuyán</text>
+            <path class="region-shape depto-path" data-depto="Tupungato" data-circ="4" d="M 299.2 170.4 L 301.1 176.2 L 303.5 178.0 L 322.4 182.7 L 329.1 193.0 L 334.3 197.6 L 345.0 202.8 L 353.8 204.7 L 352.0 210.4 L 360.3 213.7 L 364.9 217.1 L 359.2 219.6 L 355.4 225.0 L 344.9 230.8 L 343.1 236.5 L 328.4 229.9 L 319.1 227.8 L 307.3 218.9 L 264.1 213.2 L 264.2 211.2 L 291.0 171.4 L 297.9 169.1 L 299.2 170.4 Z" fill="#936c17" fill-opacity="0.22" stroke="#936c17" stroke-width="1.35"/>
+            <path class="region-shape depto-path" data-depto="Tunuyán" data-circ="4" d="M 270.5 214.0 L 307.3 218.9 L 319.7 228.1 L 328.4 229.9 L 340.9 236.1 L 344.4 235.9 L 343.3 238.0 L 344.1 243.5 L 338.0 248.8 L 336.4 252.3 L 325.2 259.6 L 320.3 265.1 L 312.4 267.8 L 306.6 276.4 L 298.9 274.8 L 289.3 277.0 L 280.3 275.0 L 273.0 276.6 L 267.2 274.7 L 261.4 275.9 L 251.6 272.8 L 250.2 264.9 L 254.3 258.1 L 252.2 253.9 L 253.8 250.0 L 252.7 245.8 L 254.3 241.4 L 253.6 235.9 L 257.4 232.9 L 257.9 228.0 L 259.4 227.1 L 259.0 222.2 L 261.4 221.2 L 259.4 217.1 L 262.4 217.4 L 264.1 213.2 L 265.6 213.4 L 270.5 214.0 Z" fill="#936c17" fill-opacity="0.22" stroke="#936c17" stroke-width="1.35"/>
+            <path class="region-shape depto-path" data-depto="San Carlos" data-circ="4" d="M 417.4 226.0 L 417.2 293.7 L 417.3 296.1 L 408.2 296.6 L 400.4 298.8 L 400.6 320.3 L 394.4 320.1 L 387.0 323.4 L 380.2 323.6 L 373.5 326.7 L 369.4 326.3 L 363.6 340.2 L 343.4 333.9 L 338.4 366.5 L 334.6 366.9 L 333.8 369.4 L 330.4 372.1 L 311.4 377.2 L 304.4 381.0 L 299.4 381.9 L 295.2 380.7 L 282.2 366.2 L 279.6 361.5 L 271.7 354.9 L 265.6 353.9 L 263.8 352.2 L 261.7 344.7 L 250.5 336.3 L 244.2 329.2 L 243.3 325.4 L 249.7 330.6 L 251.0 327.3 L 260.3 325.1 L 261.4 320.2 L 259.5 316.3 L 253.4 310.3 L 257.5 304.9 L 257.7 302.9 L 255.4 300.9 L 258.8 295.7 L 257.0 294.7 L 255.4 289.2 L 252.4 290.9 L 250.1 289.4 L 251.7 283.7 L 255.3 280.2 L 253.4 276.3 L 250.8 274.6 L 251.0 272.6 L 261.4 275.9 L 267.2 274.7 L 273.0 276.6 L 280.3 275.0 L 289.3 277.0 L 298.9 274.8 L 306.6 276.4 L 312.4 267.8 L 319.9 265.3 L 325.2 259.6 L 336.8 251.9 L 338.0 248.8 L 344.0 243.8 L 343.9 240.4 L 388.4 259.2 L 386.0 229.2 L 417.4 226.0 Z" fill="#936c17" fill-opacity="0.22" stroke="#936c17" stroke-width="1.35"/>
+            <text x="324" y="306" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c354a" opacity="0.78" pointer-events="none">San Carlos</text>
+          </g>
+          <!-- 2ª CIRCUNSCRIPCIÓN (polígonos reales) -->
+          <g class="svg-node map-circ" data-circ="2">
+            <path class="region-shape depto-path" data-depto="General Alvear" data-circ="2" d="M 570.7 355.5 L 572.7 355.5 L 574.3 357.4 L 576.1 365.1 L 579.1 367.4 L 579.5 370.7 L 581.9 371.8 L 580.9 372.9 L 583.1 380.7 L 588.3 384.0 L 587.2 389.1 L 591.7 391.2 L 593.0 393.2 L 592.3 394.9 L 596.4 398.2 L 598.2 405.0 L 597.2 408.5 L 599.0 409.3 L 600.2 412.5 L 598.1 415.6 L 599.5 420.5 L 598.7 421.6 L 600.6 422.4 L 600.1 425.9 L 601.4 426.2 L 602.2 431.1 L 604.1 431.6 L 603.1 433.1 L 605.2 437.4 L 603.5 439.4 L 603.1 444.0 L 604.6 445.9 L 604.6 450.0 L 600.8 454.3 L 603.4 458.7 L 602.1 469.7 L 599.9 475.4 L 601.1 478.9 L 600.3 487.7 L 595.6 492.9 L 597.8 500.7 L 594.6 508.3 L 593.3 520.8 L 590.1 527.3 L 590.5 541.8 L 588.7 545.5 L 538.7 545.5 L 530.9 545.5 L 521.7 524.4 L 516.4 521.2 L 510.0 511.1 L 508.2 510.4 L 509.4 505.3 L 508.5 502.2 L 501.6 493.9 L 501.6 490.6 L 500.5 488.8 L 498.7 488.8 L 496.3 482.9 L 491.7 477.5 L 489.8 477.3 L 486.6 470.5 L 484.1 468.7 L 484.5 465.8 L 482.9 462.2 L 484.3 459.3 L 481.6 456.6 L 480.8 451.5 L 477.3 449.9 L 477.3 445.7 L 475.4 445.3 L 477.3 441.6 L 475.6 438.5 L 477.3 435.8 L 477.8 432.7 L 476.7 431.9 L 478.7 430.0 L 477.5 426.5 L 479.0 424.0 L 477.8 423.0 L 479.4 421.4 L 477.3 420.0 L 477.7 417.1 L 476.3 416.0 L 482.3 371.9 L 485.5 365.0 L 485.0 360.8 L 486.3 360.0 L 507.0 363.9 L 511.1 361.6 L 516.2 362.8 L 518.1 361.4 L 521.8 361.3 L 527.7 362.7 L 530.0 364.9 L 535.3 364.0 L 543.0 365.9 L 545.2 363.5 L 549.4 363.9 L 557.1 361.2 L 559.4 358.5 L 561.6 358.7 L 562.5 357.3 L 564.6 358.1 L 567.3 355.6 L 570.7 355.5 Z" fill="#af466c" fill-opacity="0.22" stroke="#af466c" stroke-width="1.35"/>
+            <path class="region-shape depto-path" data-depto="San Rafael" data-circ="2" d="M 243.3 325.4 L 244.2 329.2 L 250.3 336.1 L 261.7 344.7 L 264.0 352.4 L 265.6 353.9 L 270.2 354.2 L 277.4 359.4 L 294.1 379.7 L 299.4 381.9 L 330.4 372.1 L 333.8 369.4 L 334.6 366.9 L 338.4 366.5 L 343.4 333.9 L 363.6 340.2 L 369.4 326.3 L 369.8 326.1 L 373.5 326.7 L 376.8 324.6 L 387.0 323.4 L 394.4 320.1 L 400.9 320.3 L 403.5 321.6 L 411.4 316.3 L 416.0 315.4 L 421.0 315.8 L 426.7 319.6 L 430.0 320.2 L 437.0 320.4 L 445.1 318.7 L 484.1 318.9 L 492.7 306.4 L 499.3 306.3 L 535.5 307.5 L 535.1 330.8 L 570.8 331.0 L 572.2 331.6 L 571.9 336.0 L 570.5 337.3 L 573.1 341.4 L 575.5 341.9 L 574.2 345.6 L 572.3 345.6 L 576.2 348.5 L 576.7 351.1 L 575.5 361.5 L 574.3 357.4 L 572.7 355.5 L 570.4 355.3 L 567.3 355.6 L 564.6 358.1 L 562.5 357.3 L 561.6 358.7 L 559.4 358.5 L 557.1 361.2 L 549.4 363.9 L 545.2 363.5 L 543.0 365.9 L 535.3 364.0 L 530.0 364.9 L 527.7 362.7 L 521.8 361.3 L 518.1 361.4 L 516.2 362.8 L 511.1 361.6 L 507.0 363.9 L 486.3 360.0 L 485.0 360.8 L 485.5 365.0 L 482.3 371.9 L 476.3 416.0 L 477.7 417.1 L 477.3 420.0 L 479.4 421.4 L 477.8 423.0 L 479.0 424.0 L 477.5 426.5 L 478.7 430.0 L 476.7 431.9 L 477.8 432.7 L 477.3 435.8 L 475.6 438.5 L 477.3 441.6 L 475.4 445.3 L 477.3 445.7 L 477.3 449.9 L 480.8 451.5 L 481.6 456.6 L 484.3 459.3 L 482.9 462.2 L 484.5 465.8 L 484.1 468.7 L 486.6 470.5 L 489.8 477.3 L 491.7 477.5 L 496.3 482.9 L 498.7 488.8 L 500.5 488.8 L 501.6 490.6 L 501.6 493.9 L 508.5 502.2 L 509.4 505.3 L 508.2 510.4 L 510.0 511.1 L 516.4 521.2 L 521.7 524.4 L 530.9 545.5 L 419.6 545.5 L 397.2 492.6 L 370.3 465.9 L 315.5 451.9 L 308.4 454.1 L 305.0 453.5 L 290.8 448.3 L 286.7 442.9 L 287.3 440.2 L 284.9 433.2 L 280.9 430.3 L 277.0 419.4 L 273.1 415.3 L 265.0 411.7 L 238.8 395.4 L 231.1 387.9 L 225.7 387.3 L 221.5 382.6 L 215.3 380.4 L 218.1 379.5 L 217.8 371.0 L 225.3 361.2 L 227.0 355.1 L 231.9 353.3 L 236.0 347.2 L 239.1 345.8 L 237.9 341.0 L 238.8 336.1 L 237.0 330.5 L 239.1 327.5 L 243.3 325.4 Z" fill="#af466c" fill-opacity="0.22" stroke="#af466c" stroke-width="1.35"/>
+            <path class="region-shape depto-path" data-depto="Malargüe" data-circ="2" d="M 215.6 380.4 L 221.5 382.6 L 225.7 387.3 L 231.1 387.9 L 238.8 395.4 L 265.0 411.7 L 273.1 415.3 L 277.0 419.4 L 280.9 430.3 L 284.9 433.2 L 287.3 440.2 L 286.7 442.9 L 290.8 448.3 L 305.0 453.5 L 308.4 454.1 L 315.5 451.9 L 370.3 465.9 L 397.2 492.6 L 419.6 545.5 L 416.8 545.5 L 416.8 567.3 L 421.6 567.3 L 421.6 744.0 L 417.3 741.8 L 411.2 741.5 L 410.8 740.2 L 406.6 741.8 L 402.2 739.9 L 395.3 728.5 L 388.2 728.8 L 384.3 726.6 L 381.8 727.6 L 375.3 727.0 L 373.2 720.4 L 368.1 717.4 L 357.7 721.8 L 354.9 719.2 L 345.7 719.1 L 341.3 717.3 L 338.8 710.7 L 340.0 703.5 L 337.0 699.5 L 326.2 693.8 L 321.2 693.7 L 316.0 689.6 L 309.2 690.5 L 307.6 692.0 L 304.9 691.5 L 302.9 693.0 L 299.4 691.5 L 295.8 693.1 L 289.4 693.1 L 278.9 689.5 L 270.2 684.2 L 265.1 679.1 L 264.8 671.5 L 263.6 670.2 L 263.2 660.9 L 266.0 657.0 L 265.3 655.2 L 255.8 652.0 L 253.2 647.6 L 248.3 645.3 L 248.5 641.2 L 246.1 639.2 L 245.7 636.4 L 241.7 632.8 L 239.0 633.0 L 238.0 629.2 L 235.8 628.5 L 230.7 619.5 L 227.8 617.6 L 225.9 611.9 L 221.4 607.4 L 219.5 602.8 L 220.1 598.8 L 217.3 587.0 L 214.7 586.0 L 208.9 588.4 L 204.4 587.6 L 201.7 580.3 L 201.7 573.6 L 199.3 569.9 L 199.0 560.5 L 196.2 557.5 L 197.8 552.6 L 202.0 550.5 L 201.1 544.4 L 196.4 542.0 L 202.4 536.1 L 196.3 534.9 L 196.5 530.1 L 200.7 528.9 L 202.0 525.7 L 208.0 522.0 L 205.4 519.8 L 203.2 520.5 L 201.1 518.8 L 200.9 516.2 L 203.2 514.0 L 201.5 507.9 L 199.0 506.1 L 198.2 504.4 L 199.2 503.3 L 196.4 500.4 L 200.5 495.8 L 197.5 486.2 L 200.1 484.6 L 202.2 485.1 L 199.5 480.8 L 197.5 481.2 L 194.1 478.0 L 195.5 475.8 L 193.5 473.3 L 194.9 471.7 L 193.5 469.0 L 197.0 464.3 L 195.6 459.8 L 188.5 460.1 L 181.6 457.3 L 179.8 453.2 L 181.7 450.2 L 181.5 447.9 L 185.7 444.1 L 186.6 445.6 L 191.5 445.3 L 193.2 443.6 L 194.7 444.1 L 201.5 441.1 L 202.9 436.7 L 202.0 433.8 L 203.3 432.1 L 201.6 430.5 L 201.3 426.1 L 203.0 424.1 L 202.6 420.4 L 205.7 418.7 L 206.0 412.0 L 211.6 404.4 L 211.3 401.4 L 214.6 394.5 L 208.3 390.7 L 208.4 388.3 L 213.6 385.5 L 215.6 380.4 Z" fill="#af466c" fill-opacity="0.22" stroke="#af466c" stroke-width="1.35"/>
+            <text x="532" y="434" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c354a" opacity="0.78" pointer-events="none">General Alvear</text>
+            <text x="426" y="396" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c354a" opacity="0.78" pointer-events="none">San Rafael</text>
+            <text x="270" y="562" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c354a" opacity="0.78" pointer-events="none">Malargüe</text>
           </g>
 
-          <!-- 2DA CIRCUNSCRIPCION: Sur (San Rafael, General Alvear, Malargüe) -->
-          <g class="svg-node map-circ" data-circ="2">
-            <path class="region-shape" d="M 146 426 L 368 424 L 420 350 L 468 384 L 642 384 L 610 536 L 520 578 L 430 662 L 246 728 L 136 696 L 100 564 Z"
-                  fill="#af466c" fill-opacity="0.15" stroke="#af466c" stroke-width="2.6"/>
-            <path d="M 294 426 L 266 716 M 478 384 L 478 588" stroke="#af466c" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
-            <text x="372" y="492" text-anchor="middle" font-size="19" font-weight="900" fill="#1c354a" class="svg-serif">2ª CIRC.</text>
-            <text x="372" y="512" text-anchor="middle" font-size="12" font-weight="700" fill="#355066">Zona Sur (3 deptos.)</text>
+          <!-- Pines reales de cabeceras judiciales -->
+          <g class="map-pins" pointer-events="none">
+            <circle cx="359.9" cy="154.0" r="5.5" fill="#285dab" stroke="#ffffff" stroke-width="2"/>
+            <text x="349.9" y="144.0" text-anchor="end" font-size="11" font-weight="800" fill="#1c354a" paint-order="stroke" stroke="#f8fbfd" stroke-width="3">Mendoza</text>
+            <circle cx="398.8" cy="178.1" r="5.5" fill="#0b7274" stroke="#ffffff" stroke-width="2"/>
+            <text x="408.8" y="172.1" text-anchor="start" font-size="11" font-weight="800" fill="#1c354a" paint-order="stroke" stroke="#f8fbfd" stroke-width="3">San Martín</text>
+            <circle cx="342.2" cy="241.4" r="5.5" fill="#936c17" stroke="#ffffff" stroke-width="2"/>
+            <text x="332.2" y="245.4" text-anchor="end" font-size="11" font-weight="800" fill="#1c354a" paint-order="stroke" stroke="#f8fbfd" stroke-width="3">Tunuyán</text>
+            <circle cx="413.3" cy="371.6" r="5.5" fill="#af466c" stroke="#ffffff" stroke-width="2"/>
+            <text x="423.3" y="363.6" text-anchor="start" font-size="11" font-weight="800" fill="#1c354a" paint-order="stroke" stroke="#f8fbfd" stroke-width="3">San Rafael</text>
+            <circle cx="478.9" cy="416.7" r="5.5" fill="#af466c" stroke="#ffffff" stroke-width="2"/>
+            <text x="488.9" y="430.7" text-anchor="start" font-size="11" font-weight="800" fill="#1c354a" paint-order="stroke" stroke="#f8fbfd" stroke-width="3">Gral. Alvear</text>
+            <circle cx="283.4" cy="479.5" r="5.5" fill="#af466c" stroke="#ffffff" stroke-width="2"/>
+            <text x="293.4" y="483.5" text-anchor="start" font-size="11" font-weight="800" fill="#1c354a" paint-order="stroke" stroke="#f8fbfd" stroke-width="3">Malargüe</text>
+          </g>
+
+          <!-- Callouts visuales de cada Circunscripción -->
+          <g class="svg-node map-circ" data-circ="1">
+            <path d="M 218 98 L 266 116" stroke="#285dab" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
+            <rect class="region-shape" x="14" y="52" width="204" height="92" rx="10" fill="#ffffff" stroke="#285dab" stroke-width="2"/>
+            <rect x="14" y="52" width="204" height="24" rx="10" fill="#edf3fc"/>
+            <text x="24" y="68" font-size="11" font-weight="800" fill="#285dab">1ª CIRCUNSCRIPCIÓN</text>
+            <text x="24" y="91" font-size="10.5" fill="#536c7d">7 deptos. · Gran Mza + Lavalle</text>
             <g class="mem-item">
-              <text id="m-c2-l1" x="372" y="544" text-anchor="middle" font-size="13.5" font-weight="800" fill="#af466c"></text>
-              <rect class="mem-mask" x="270" y="529" width="204" height="20"/>
+              <text id="m-c1-l1" x="24" y="112" font-size="12.5" font-weight="800" fill="#285dab"></text>
+              <rect class="mem-mask" x="22" y="98" width="188" height="18"/>
             </g>
-            <text id="m-c2-l2" x="372" y="564" text-anchor="middle" font-size="12" fill="#1c354a"></text>
-            <!-- Pines Sur -->
-            <circle cx="386" cy="452" r="6" fill="#af466c" stroke="#ffffff" stroke-width="2"/>
-            <text x="398" y="456" class="pin-label">San Rafael</text>
-            <circle cx="536" cy="492" r="5" fill="#af466c" stroke="#ffffff" stroke-width="2"/>
-            <text x="514" y="510" class="pin-label">Gral. Alvear</text>
-            <circle cx="204" cy="616" r="5" fill="#af466c" stroke="#ffffff" stroke-width="2"/>
-            <text x="166" y="636" class="pin-label">Malargüe (multif.)</text>
+            <text id="m-c1-l2" x="24" y="131" font-size="11.5" fill="#1c354a"></text>
+          </g>
+          <g class="svg-node map-circ" data-circ="4">
+            <path d="M 218 274 L 274 260" stroke="#936c17" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
+            <rect class="region-shape" x="14" y="232" width="204" height="92" rx="10" fill="#ffffff" stroke="#936c17" stroke-width="2"/>
+            <rect x="14" y="232" width="204" height="24" rx="10" fill="#fdf6e3"/>
+            <text x="24" y="248" font-size="11" font-weight="800" fill="#936c17">4ª CIRCUNSCRIPCIÓN</text>
+            <text x="24" y="271" font-size="10.5" fill="#536c7d">3 deptos. · Valle de Uco</text>
+            <g class="mem-item">
+              <text id="m-c4-l1" x="24" y="292" font-size="12.5" font-weight="800" fill="#936c17"></text>
+              <rect class="mem-mask" x="22" y="278" width="188" height="18"/>
+            </g>
+            <text id="m-c4-l2" x="24" y="311" font-size="11.5" fill="#1c354a"></text>
+          </g>
+          <g class="svg-node map-circ" data-circ="3">
+            <path d="M 616 190 L 552 212" stroke="#0b7274" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
+            <rect class="region-shape" x="616" y="142" width="210" height="92" rx="10" fill="#ffffff" stroke="#0b7274" stroke-width="2"/>
+            <rect x="616" y="142" width="210" height="24" rx="10" fill="#eaf6f6"/>
+            <text x="626" y="158" font-size="11" font-weight="800" fill="#0b7274">3ª CIRCUNSCRIPCIÓN</text>
+            <text x="626" y="181" font-size="10.5" fill="#536c7d">5 deptos. · Zona Este</text>
+            <g class="mem-item">
+              <text id="m-c3-l1" x="626" y="202" font-size="12.5" font-weight="800" fill="#0b7274"></text>
+              <rect class="mem-mask" x="624" y="188" width="194" height="18"/>
+            </g>
+            <text id="m-c3-l2" x="626" y="221" font-size="11.5" fill="#1c354a"></text>
+          </g>
+          <g class="svg-node map-circ" data-circ="2">
+            <path d="M 616 506 L 548 456" stroke="#af466c" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
+            <rect class="region-shape" x="616" y="468" width="210" height="92" rx="10" fill="#ffffff" stroke="#af466c" stroke-width="2"/>
+            <rect x="616" y="468" width="210" height="24" rx="10" fill="#fbecf2"/>
+            <text x="626" y="484" font-size="11" font-weight="800" fill="#af466c">2ª CIRCUNSCRIPCIÓN</text>
+            <text x="626" y="507" font-size="10.5" fill="#536c7d">3 deptos. · Zona Sur</text>
+            <g class="mem-item">
+              <text id="m-c2-l1" x="626" y="528" font-size="12.5" font-weight="800" fill="#af466c"></text>
+              <rect class="mem-mask" x="624" y="514" width="194" height="18"/>
+            </g>
+            <text id="m-c2-l2" x="626" y="547" font-size="11.5" fill="#1c354a"></text>
           </g>
 
           <!-- FLECHAS DINÁMICAS DE ABSORCIÓN -->

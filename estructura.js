@@ -235,8 +235,8 @@
       c3: ['1 Juzgado (S. Martín)', 'Juicio → Trib. Mendoza'],
       c4: ['1 Juzgado (Tunuyán)', 'Juicio → Trib. S. Rafael'],
       arrows: [
-        { d: 'M 432 214 Q 350 158 292 204', color: '#285dab', marker: 'url(#map-arr-north)', label: '3ª → Trib. Mendoza', lx: 314, ly: 162 },
-        { d: 'M 224 410 Q 285 456 376 452', color: '#a63749', marker: 'url(#map-arr-south)', label: '4ª → Trib. San Rafael', lx: 204, ly: 468 }
+        { d: 'M 402 174 Q 422 126 368 149', color: '#285dab', marker: 'url(#map-arr-north)', label: '3ª → Trib. Mendoza', lx: 416, ly: 132 },
+        { d: 'M 343 246 Q 392 302 411 364', color: '#a63749', marker: 'url(#map-arr-south)', label: '4ª → Trib. San Rafael', lx: 408, ly: 320 }
       ],
       items: [
         ['7 Juzgados unipersonales', '3 en 1ª (Mza), 2 en 2ª (San Rafael y Alvear), 1 en 3ª (San Martín), 1 en 4ª (Tunuyán) + Malargüe multifuero.'],
@@ -253,7 +253,7 @@
       c3: ['4° Juzgado Civil', '(competencia concursal)'],
       c4: ['Sin juzgado propio', 'Atendida por 1ª Circ.'],
       arrows: [
-        { d: 'M 218 394 Q 170 306 234 226', color: '#285dab', marker: 'url(#map-arr-north)', label: '4ª → 1ª Circ. (Norte)', lx: 64, ly: 292 }
+        { d: 'M 340 236 Q 308 194 353 159', color: '#285dab', marker: 'url(#map-arr-north)', label: '4ª → 1ª Circ. (Norte)', lx: 124, ly: 196 }
       ],
       items: [
         ['1ª y 4ª Circunscripciones', '1°, 2° y 3° Juzgados de Procesos Concursales (Mendoza es una de las 5 jurisdicciones del país con juzgados específicos).'],
@@ -283,7 +283,7 @@
       c3: ['JPC y TPC propios', 'Zona Este'],
       c4: ['JPC en Tunuyán', 'Juicios TPC → 1ª Circ.'],
       arrows: [
-        { d: 'M 218 394 Q 170 306 234 226', color: '#285dab', marker: 'url(#map-arr-north)', label: '4ª → TPC de 1ª Circ.', lx: 66, ly: 292 }
+        { d: 'M 340 236 Q 308 194 353 159', color: '#285dab', marker: 'url(#map-arr-north)', label: '4ª → TPC de 1ª Circ.', lx: 124, ly: 196 }
       ],
       items: [
         ['Absorción de Tribunales (TPC)', 'En la 4ª Circunscripción, cuando interviene Tribunal Penal Colegiado, actúan los TPC de la 1ª Circunscripción.'],
@@ -528,6 +528,15 @@
     btn.addEventListener('click', () => renderMapLayer(btn.dataset.layer));
   });
 
+  const mapHoverDepto = document.getElementById('mapHoverDepto');
+  document.querySelectorAll('#svgMendoza .depto-path').forEach(p => {
+    p.addEventListener('mouseenter', () => {
+      if (mapHoverDepto) {
+        mapHoverDepto.textContent = '📍 ' + p.dataset.depto + ' · ' + p.dataset.circ + 'ª Circunscripción Judicial';
+      }
+    });
+  });
+
   document.querySelectorAll('#svgMendoza .map-circ').forEach(reg => {
     reg.addEventListener('mouseenter', () => {
       hoveredCirc = Number(reg.dataset.circ);
@@ -631,10 +640,10 @@
     } else {
       stats.streak = 0;
       element.classList.add('challenge-err');
-      const rightEl = ch.view === 'tree'
-        ? document.querySelector('#svgTree .svg-node[data-id="' + ch.target + '"]')
-        : document.querySelector('#svgMendoza .map-circ[data-circ="' + ch.target + '"]');
-      if (rightEl) rightEl.classList.add('challenge-ok');
+      const rightEls = ch.view === 'tree'
+        ? document.querySelectorAll('#svgTree .svg-node[data-id="' + ch.target + '"]')
+        : document.querySelectorAll('#svgMendoza .map-circ[data-circ="' + ch.target + '"]');
+      rightEls.forEach(el => el.classList.add('challenge-ok'));
       challengeBar.classList.add('state-err');
       challengeEyebrow.textContent = '❌ Casi — mirá el bloque resaltado en verde';
       challengeFeedback.textContent = ch.exp;

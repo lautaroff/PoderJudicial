@@ -569,6 +569,13 @@ body.memory-mode .mem-item.revealed .mem-mask {
   font-weight: 700;
   fill: var(--ink);
 }
+.depto-path {
+  transition: fill-opacity 0.15s ease, stroke-width 0.15s ease;
+}
+.depto-path:hover {
+  fill-opacity: 0.48 !important;
+  stroke-width: 2.2px !important;
+}
 
 /* Vista Circuitos Familia y Penal Juvenil */
 .flows-stack {
