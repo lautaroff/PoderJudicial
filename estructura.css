@@ -351,6 +351,71 @@ main.workspace-visual {
   min-width: 44px;
   text-align: center;
 }
+.zoom-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+  margin: 0 2px;
+}
+.fs-btn {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 12.5px;
+  background: var(--m1-tint);
+  color: var(--blue);
+  padding: 5px 10px;
+}
+.fs-btn:hover { background: #dce8f9; }
+
+/* Modo Pantalla Completa del Árbol Jerárquico */
+body.tree-fullscreen { overflow: hidden; }
+body.tree-fullscreen #view-tree {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: var(--paper);
+  padding: 12px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+body.tree-fullscreen #view-tree .subtoolbar {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+body.tree-fullscreen #view-tree .inspector-grid {
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  align-items: stretch;
+}
+body.tree-fullscreen #view-tree #treeViewport {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body.tree-fullscreen #view-tree #svgTree {
+  width: 100%;
+  height: 100%;
+}
+body.tree-fullscreen #view-tree .inspector-card {
+  position: static;
+  height: 100%;
+  overflow-y: auto;
+}
+body.tree-fullscreen #treeFsBtn {
+  background: var(--ink);
+  color: #fff;
+}
+@media (max-width: 1080px) {
+  body.tree-fullscreen #view-tree .inspector-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  body.tree-fullscreen #view-tree .inspector-card {
+    max-height: 30vh;
+  }
+}
 
 /* Viewport del Lienzo SVG (Pan & Zoom por viewBox) */
 .canvas-shell {
@@ -572,9 +637,45 @@ body.memory-mode .mem-item.revealed .mem-mask {
 .depto-path {
   transition: fill-opacity 0.15s ease, stroke-width 0.15s ease;
 }
-.depto-path:hover {
+.depto-path:hover,
+.depto-path.circ-hover {
   fill-opacity: 0.48 !important;
   stroke-width: 2.2px !important;
+}
+.dept-trigger { cursor: help; }
+.dept-tooltip {
+  position: absolute;
+  z-index: 30;
+  max-width: 260px;
+  background: #1c354a;
+  color: #ffffff;
+  border-radius: 9px;
+  padding: 10px 12px;
+  box-shadow: 0 8px 24px rgba(28, 53, 74, 0.28);
+  pointer-events: none;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.dept-tooltip-head {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #f4d88c;
+  margin-bottom: 6px;
+}
+.dept-tooltip-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.dept-tooltip-pills span {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-size: 11.5px;
+  font-weight: 600;
 }
 
 /* Vista Circuitos Familia y Penal Juvenil */

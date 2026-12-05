@@ -86,6 +86,8 @@
         <span id="zoomReadout" class="zoom-readout">100%</span>
         <button id="zoomIn" class="zoom-btn" type="button" title="Acercar">+</button>
         <button id="zoomFit" class="zoom-btn" type="button" title="Restaurar vista">Ajustar</button>
+        <span class="zoom-sep" aria-hidden="true"></span>
+        <button id="treeFsBtn" class="zoom-btn fs-btn" type="button" title="Expandir árbol a pantalla completa (Esc para salir)">⛶ Pantalla completa</button>
       </div>
     </div>
 
@@ -472,7 +474,8 @@
     </div>
 
     <div class="map-layout">
-      <div class="canvas-shell" style="padding: 12px;">
+      <div id="mapCanvasWrap" class="canvas-shell" style="padding: 12px;">
+        <div id="deptTooltip" class="dept-tooltip hide" role="tooltip"></div>
         <svg id="svgMendoza" viewBox="0 0 840 770" aria-label="Mapa geográfico real de las 4 Circunscripciones Judiciales de Mendoza">
           <defs>
             <marker id="map-arr-north" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
@@ -559,7 +562,10 @@
             <rect class="region-shape" x="14" y="52" width="204" height="92" rx="10" fill="#ffffff" stroke="#285dab" stroke-width="2"/>
             <rect x="14" y="52" width="204" height="24" rx="10" fill="#edf3fc"/>
             <text x="24" y="68" font-size="11" font-weight="800" fill="#285dab">1ª CIRCUNSCRIPCIÓN</text>
-            <text x="24" y="91" font-size="10.5" fill="#536c7d">7 deptos. · Gran Mza + Lavalle</text>
+            <g class="dept-trigger" data-circ="1">
+              <rect x="20" y="79" width="192" height="17" rx="4" fill="transparent"/>
+              <text x="24" y="91" font-size="10.5" font-weight="700" fill="#285dab" text-decoration="underline" text-decoration-style="dotted">7 deptos. · Gran Mza + Lavalle ⓘ</text>
+            </g>
             <g class="mem-item">
               <text id="m-c1-l1" x="24" y="112" font-size="12.5" font-weight="800" fill="#285dab"></text>
               <rect class="mem-mask" x="22" y="98" width="188" height="18"/>
@@ -571,7 +577,10 @@
             <rect class="region-shape" x="14" y="232" width="204" height="92" rx="10" fill="#ffffff" stroke="#936c17" stroke-width="2"/>
             <rect x="14" y="232" width="204" height="24" rx="10" fill="#fdf6e3"/>
             <text x="24" y="248" font-size="11" font-weight="800" fill="#936c17">4ª CIRCUNSCRIPCIÓN</text>
-            <text x="24" y="271" font-size="10.5" fill="#536c7d">3 deptos. · Valle de Uco</text>
+            <g class="dept-trigger" data-circ="4">
+              <rect x="20" y="259" width="192" height="17" rx="4" fill="transparent"/>
+              <text x="24" y="271" font-size="10.5" font-weight="700" fill="#936c17" text-decoration="underline" text-decoration-style="dotted">3 deptos. · Valle de Uco ⓘ</text>
+            </g>
             <g class="mem-item">
               <text id="m-c4-l1" x="24" y="292" font-size="12.5" font-weight="800" fill="#936c17"></text>
               <rect class="mem-mask" x="22" y="278" width="188" height="18"/>
@@ -583,7 +592,10 @@
             <rect class="region-shape" x="616" y="142" width="210" height="92" rx="10" fill="#ffffff" stroke="#0b7274" stroke-width="2"/>
             <rect x="616" y="142" width="210" height="24" rx="10" fill="#eaf6f6"/>
             <text x="626" y="158" font-size="11" font-weight="800" fill="#0b7274">3ª CIRCUNSCRIPCIÓN</text>
-            <text x="626" y="181" font-size="10.5" fill="#536c7d">5 deptos. · Zona Este</text>
+            <g class="dept-trigger" data-circ="3">
+              <rect x="622" y="169" width="198" height="17" rx="4" fill="transparent"/>
+              <text x="626" y="181" font-size="10.5" font-weight="700" fill="#0b7274" text-decoration="underline" text-decoration-style="dotted">5 deptos. · Zona Este ⓘ</text>
+            </g>
             <g class="mem-item">
               <text id="m-c3-l1" x="626" y="202" font-size="12.5" font-weight="800" fill="#0b7274"></text>
               <rect class="mem-mask" x="624" y="188" width="194" height="18"/>
@@ -595,7 +607,10 @@
             <rect class="region-shape" x="616" y="468" width="210" height="92" rx="10" fill="#ffffff" stroke="#af466c" stroke-width="2"/>
             <rect x="616" y="468" width="210" height="24" rx="10" fill="#fbecf2"/>
             <text x="626" y="484" font-size="11" font-weight="800" fill="#af466c">2ª CIRCUNSCRIPCIÓN</text>
-            <text x="626" y="507" font-size="10.5" fill="#536c7d">3 deptos. · Zona Sur</text>
+            <g class="dept-trigger" data-circ="2">
+              <rect x="622" y="495" width="198" height="17" rx="4" fill="transparent"/>
+              <text x="626" y="507" font-size="10.5" font-weight="700" fill="#af466c" text-decoration="underline" text-decoration-style="dotted">3 deptos. · Zona Sur ⓘ</text>
+            </g>
             <g class="mem-item">
               <text id="m-c2-l1" x="626" y="528" font-size="12.5" font-weight="800" fill="#af466c"></text>
               <rect class="mem-mask" x="624" y="514" width="194" height="18"/>

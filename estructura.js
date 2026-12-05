@@ -220,10 +220,10 @@
   };
 
   const CIRC_DEPTOS = {
-    1: { name: '1ª Circunscripción (7 deptos.)', list: 'Capital, Lavalle, Godoy Cruz, Las Heras, Maipú, Guaymallén y Luján de Cuyo.' },
-    2: { name: '2ª Circunscripción (3 deptos.)', list: 'San Rafael, General Alvear y Malargüe.' },
-    3: { name: '3ª Circunscripción (5 deptos.)', list: 'San Martín, Junín, Rivadavia, La Paz y Santa Rosa.' },
-    4: { name: '4ª Circunscripción (3 deptos.)', list: 'Tunuyán, Tupungato y San Carlos.' }
+    1: { name: '1ª Circunscripción (7 deptos.)', items: ['Capital', 'Lavalle', 'Godoy Cruz', 'Las Heras', 'Maipú', 'Guaymallén', 'Luján de Cuyo'], list: 'Capital, Lavalle, Godoy Cruz, Las Heras, Maipú, Guaymallén y Luján de Cuyo.' },
+    2: { name: '2ª Circunscripción (3 deptos.)', items: ['San Rafael', 'General Alvear', 'Malargüe'], list: 'San Rafael, General Alvear y Malargüe.' },
+    3: { name: '3ª Circunscripción (5 deptos.)', items: ['San Martín', 'Junín', 'Rivadavia', 'La Paz', 'Santa Rosa'], list: 'San Martín, Junín, Rivadavia, La Paz y Santa Rosa.' },
+    4: { name: '4ª Circunscripción (3 deptos.)', items: ['Tunuyán', 'Tupungato', 'San Carlos'], list: 'Tunuyán, Tupungato y San Carlos.' }
   };
 
   const MAP_LAYERS = {
@@ -451,6 +451,28 @@
   document.getElementById('zoomOut').addEventListener('click', () => zoomAt(1.18, 0.5, 0.5));
   document.getElementById('zoomFit').addEventListener('click', () => { vb = { ...BASE_VB }; applyVB(); });
 
+  // Pantalla completa del Árbol Jerárquico
+  const treeFsBtn = document.getElementById('treeFsBtn');
+  let isTreeFs = false;
+  function setTreeFullscreen(on) {
+    isTreeFs = on;
+    document.body.classList.toggle('tree-fullscreen', on);
+    treeFsBtn.textContent = on ? '✕ Salir (Esc)' : '⛶ Pantalla completa';
+    treeFsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else if (!on && document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+  treeFsBtn.addEventListener('click', () => setTreeFullscreen(!isTreeFs));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isTreeFs) setTreeFullscreen(false);
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && isTreeFs) setTreeFullscreen(false);
+  });
+
   treeViewport.addEventListener('wheel', (e) => {
     if (!e.ctrlKey && Math.abs(e.deltaY) < 4) return;
     e.preventDefault();
@@ -529,6 +551,9 @@
   });
 
   const mapHoverDepto = document.getElementById('mapHoverDepto');
+  const mapCanvasWrap = document.getElementById('mapCanvasWrap');
+  const deptTooltip = document.getElementById('deptTooltip');
+
   document.querySelectorAll('#svgMendoza .depto-path').forEach(p => {
     p.addEventListener('mouseenter', () => {
       if (mapHoverDepto) {
@@ -536,6 +561,45 @@
       }
     });
   });
+
+  function showDeptTooltip(circ, triggerEl) {
+    const info = CIRC_DEPTOS[circ];
+    if (!info || !deptTooltip || !mapCanvasWrap) return;
+    deptTooltip.innerHTML =
+      '<div class="dept-tooltip-head">' + info.name + '</div>' +
+      '<div class="dept-tooltip-pills">' + info.items.map(d => '<span>' + d + '</span>').join('') + '</div>';
+    deptTooltip.classList.remove('hide');
+    const wrapRect = mapCanvasWrap.getBoundingClientRect();
+    const trigRect = triggerEl.getBoundingClientRect();
+    const tipRect = deptTooltip.getBoundingClientRect();
+    let left = trigRect.left - wrapRect.left;
+    let top = trigRect.bottom - wrapRect.top + 6;
+    if (left + tipRect.width > wrapRect.width - 10) {
+      left = Math.max(10, wrapRect.width - tipRect.width - 10);
+    }
+    if (top + tipRect.height > wrapRect.height - 10) {
+      top = Math.max(10, trigRect.top - wrapRect.top - tipRect.height - 6);
+    }
+    deptTooltip.style.left = left + 'px';
+    deptTooltip.style.top = top + 'px';
+    document.querySelectorAll('#svgMendoza .depto-path[data-circ="' + circ + '"]').forEach(el => el.classList.add('circ-hover'));
+  }
+
+  function hideDeptTooltip() {
+    if (deptTooltip) deptTooltip.classList.add('hide');
+    document.querySelectorAll('#svgMendoza .depto-path.circ-hover').forEach(el => el.classList.remove('circ-hover'));
+  }
+
+  document.querySelectorAll('#svgMendoza .dept-trigger').forEach(trig => {
+    trig.addEventListener('mouseenter', () => showDeptTooltip(Number(trig.dataset.circ), trig));
+    trig.addEventListener('mouseleave', hideDeptTooltip);
+    trig.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (deptTooltip.classList.contains('hide')) showDeptTooltip(Number(trig.dataset.circ), trig);
+      else hideDeptTooltip();
+    });
+  });
+  document.addEventListener('click', hideDeptTooltip);
 
   document.querySelectorAll('#svgMendoza .map-circ').forEach(reg => {
     reg.addEventListener('mouseenter', () => {
