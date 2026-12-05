@@ -511,6 +511,11 @@ svg text {
 }
 .dimmed { opacity: 0.14 !important; }
 .flow-anim {
+  stroke-width: 3.2px !important;
+  filter: drop-shadow(0 0 3px rgba(40, 93, 171, 0.25));
+}
+.flow-anim[stroke-dasharray],
+#mapArrows .flow-anim {
   stroke-dasharray: 8 5;
   animation: dashFlow 1.1s linear infinite;
 }
