@@ -157,7 +157,7 @@
       badge: 'Ley 24.522 + CPCCyT arts. 359–372 · M2 págs. 52–63 y 111–113',
       title: 'Fuero Concursal',
       items: [
-        ['Organización en Mendoza (pág. 62)', '1ª y 4ª Circ.: 1°, 2° y 3° Juzgados de Procesos Concursales. 2ª Circ.: TGA N° 1 (San Rafael) y 3° Civil (General Alvear). 3ª Circ.: 4° Juzgado Civil. (Mendoza es una de las 5 provincias con juzgados concursales específicos junto a Córdoba, Chaco, Salta y San Juan).'],
+        ['¿Quién atiende Concursos y Quiebras en Mendoza? (pág. 62)', 'En casi todo el país los concursos los llevan jueces Civiles comunes; Mendoza es una de las solo 5 provincias con juzgados exclusivos (junto a Córdoba, Chaco, Salta y San Juan).\n• 1ª Circ. (Gran Mza) y 4ª Circ. (Valle de Uco): tienen 3 juzgados exclusivos en Ciudad de Mendoza (1°, 2° y 3° Juzgados de Procesos Concursales). Valle de Uco no tiene propio y va a la 1ª.\n• 2ª Circ. (Sur): no hay exclusivos; los atienden juzgados Civiles: el Tribunal de Gestión Asociada Civil N° 1 (TGA N° 1) en San Rafael y el 3° Juzgado Civil en General Alvear.\n• 3ª Circ. (Este): no hay exclusivos; los atiende el 4° Juzgado Civil (San Martín).'],
         ['Rol del Síndico', 'En Concurso Preventivo vigila (el deudor conserva administración y legitimación). En Quiebra hay desapoderamiento: el síndico desplaza al fallido, administra y liquida los bienes (art. 110 LCQ).'],
         ['Concurso Preventivo (Gráfico pág. 111)', 'Prórroga requisitos: 10 d. · Apertura art. 14: 5 d. · Edictos: 5 d. (libros 2 d.) · Verificación tempestiva: 15–20 d. · Obs.: 10 d. + 48 hs síndico · Inf. Individual: 20 d. · Sentencia: 10 d. (Revisión 20 d., Dolo 90 d.) · Exclusividad: 90–120 d. (propuesta 20 d. antes) · Existencia 5 d. · Impugn. 5 d. · Homolog. 10 d. · Edicto 1 d.'],
         ['Quiebra (Gráfico pág. 112)', 'Sentencia art. 88 → Deudor: Reposición (5 d.), Incompetencia (5 d.), Conversión (10 d.). Edictos dentro de 24 hs (5 d.). Verif. 20 d. → Inf. Indiv. 20 d. → Res. 10 d. → Inf. Gral. 20 d. (obs. 10 d. / 30 d. CDF). Inf. Final a 10 d. de última enajenación → Edictos 2 d. → Clausura → 2 años a Conclusión.'],
@@ -328,8 +328,9 @@
         { d: 'M 340 236 Q 308 194 353 159', color: '#285dab', marker: 'url(#map-arr-north)', label: '4ª → 1ª Circ. (Norte)', lx: 124, ly: 196 }
       ],
       items: [
-        ['1ª y 4ª Circunscripciones', '1°, 2° y 3° Juzgados de Procesos Concursales (Mendoza es una de las 5 jurisdicciones del país con juzgados específicos).'],
-        ['2ª y 3ª Circunscripciones', '2ª Circ.: TGA N° 1 (San Rafael) y 3° Civil (Alvear). 3ª Circ.: 4° Juzgado Civil.']
+        ['1ª y 4ª Circ. (juzgados exclusivos en Mendoza)', 'Solo existen 3 juzgados dedicados 100% a concursos y quiebras en toda la provincia (1°, 2° y 3° Juzgados de Procesos Concursales, en 1ª Circ.). Como el Valle de Uco (4ª) no tiene juzgado propio, sus causas concursales también van a esos 3 juzgados de Mendoza.'],
+        ['2ª Circ. (Sur — atendido por juzgados Civiles)', 'No hay juzgados exclusivos de concursos: los juicios los llevan el Tribunal de Gestión Judicial Asociada Civil N° 1 (TGA N° 1) en San Rafael y el 3° Juzgado Civil en General Alvear.'],
+        ['3ª Circ. (Este — atendido por un juzgado Civil)', 'Tampoco hay juzgado exclusivo: todos los concursos y quiebras de la Zona Este los atiende el 4° Juzgado Civil (con asiento en San Martín).']
       ],
       trap: 'En Concursal, Valle de Uco (4ª) sube al Norte hacia los 3 Juzgados Concursales de la 1ª Circunscripción.'
     },
