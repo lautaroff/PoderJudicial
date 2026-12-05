@@ -388,6 +388,33 @@ body.tree-fullscreen #view-tree .inspector-grid {
   grid-template-columns: minmax(0, 1fr) 330px;
   align-items: stretch;
 }
+body.tree-fullscreen #view-tree .inspector-grid.inspector-collapsed {
+  grid-template-columns: 1fr;
+}
+.inspector-grid.inspector-collapsed {
+  grid-template-columns: 1fr;
+}
+.inspector-grid.inspector-collapsed .inspector-card {
+  display: none;
+}
+.ins-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ins-close {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-soft);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.ins-close:hover { background: #e2ecf4; color: var(--ink); }
 body.tree-fullscreen #view-tree #treeViewport {
   height: 100%;
   display: flex;

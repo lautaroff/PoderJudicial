@@ -87,11 +87,12 @@
         <button id="zoomIn" class="zoom-btn" type="button" title="Acercar">+</button>
         <button id="zoomFit" class="zoom-btn" type="button" title="Restaurar vista">Ajustar</button>
         <span class="zoom-sep" aria-hidden="true"></span>
+        <button id="toggleInspectorBtn" class="zoom-btn fs-btn" type="button" aria-expanded="false" title="Mostrar u ocultar el panel de ficha lateral">📋 Ficha</button>
         <button id="treeFsBtn" class="zoom-btn fs-btn" type="button" title="Expandir árbol a pantalla completa (Esc para salir)">⛶ Pantalla completa</button>
       </div>
     </div>
 
-    <div class="inspector-grid">
+    <div id="treeGrid" class="inspector-grid inspector-collapsed">
       <div id="treeViewport" class="canvas-shell pannable">
         <svg id="svgTree" viewBox="0 0 1380 770" aria-label="Organigrama del Poder Judicial de Mendoza">
           <defs>

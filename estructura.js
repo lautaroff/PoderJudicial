@@ -376,19 +376,34 @@
   }
   viewTabs.forEach(t => t.addEventListener('click', () => switchView(t.dataset.view)));
 
-  // ==================== TREE INSPECTOR ====================
-  function renderTreeInspector(id) {
+  // ==================== TREE INSPECTOR (OCULTABLE) ====================
+  const treeGrid = document.getElementById('treeGrid');
+  const toggleInspectorBtn = document.getElementById('toggleInspectorBtn');
+  let inspectorOpen = false;
+
+  function setInspectorOpen(open) {
+    inspectorOpen = open;
+    treeGrid.classList.toggle('inspector-collapsed', !open);
+    toggleInspectorBtn.textContent = open ? '✕ Ocultar ficha' : '📋 Ficha';
+    toggleInspectorBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  toggleInspectorBtn.addEventListener('click', () => setInspectorOpen(!inspectorOpen));
+
+  function renderTreeInspector(id, autoOpen) {
     const d = NODE_DATA[id];
     if (!d) return;
     document.querySelectorAll('#svgTree .svg-node').forEach(n => n.classList.toggle('selected', n.dataset.id === id));
     treeInspector.innerHTML =
-      '<span class="ins-badge">' + d.badge + '</span>' +
+      '<div class="ins-top"><span class="ins-badge">' + d.badge + '</span><button type="button" class="ins-close" id="closeInsBtn" title="Ocultar ficha para agrandar el árbol">✕</button></div>' +
       '<h2 class="ins-title">' + d.title + '</h2>' +
       '<ul class="ins-list">' +
       d.items.map(it => '<li><strong>' + it[0] + '</strong>' + it[1] + '</li>').join('') +
       '</ul>' +
       '<div class="ins-trap"><b>⚡ Trampa de examen</b>' + d.trap + '</div>' +
       (d.links ? '<div class="ins-links">' + d.links.map(l => '<a href="' + l.href + '" target="_blank" rel="noopener">' + l.label + '</a>').join('') + '</div>' : '');
+    const closeBtn = document.getElementById('closeInsBtn');
+    if (closeBtn) closeBtn.addEventListener('click', () => setInspectorOpen(false));
+    if (autoOpen) setInspectorOpen(true);
   }
 
   document.querySelectorAll('#svgTree .svg-node').forEach(node => {
@@ -399,7 +414,7 @@
         handleChallengePick(node.dataset.id, node);
         return;
       }
-      renderTreeInspector(node.dataset.id);
+      renderTreeInspector(node.dataset.id, true);
     });
   });
 
