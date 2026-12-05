@@ -6,7 +6,7 @@ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const normStr=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/\s+/g,' ');
 const read=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key));return value===null?fallback:value}catch{return fallback}};
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{if($('bankStatus'))$('bankStatus').textContent='El navegador no permite guardar avances; descargá tus resultados al terminar.'}};
-const allowed=url=>/^(https?:\/\/|biblioteca\/|estudio-2026\/|historico(?:-prepublicacion)?\/|contenido\/|validaciones\/|videos\/|(?:index|memoria|taller|hoja-de-oro|CUADERNO-DE-EJERCICIOS)\.html(?:[?#].*)?$|validacion-[a-z0-9-]+\.json$|[A-Z][A-Z0-9-]+\.md(?:#.*)?$|#)/i.test(url);
+const allowed=url=>/^(https?:\/\/|biblioteca\/|estudio-2026\/|historico(?:-prepublicacion)?\/|contenido\/|validaciones\/|videos\/|(?:index|memoria|taller|hoja-de-oro|estructura|CUADERNO-DE-EJERCICIOS)\.html(?:[?#].*)?$|validacion-[a-z0-9-]+\.json$|[A-Z][A-Z0-9-]+\.md(?:#.*)?$|#)/i.test(url);
 
 const TOPIC_MAP={
   '1.1':'estado','1.2':'m1-organos-funciones','1.3':'m1-estructura-judicial','1.4':'m1-corte-organizacion','1.5':'administracion','1.6':'m1-empleo',
@@ -32,7 +32,8 @@ function bridgeLinks(modulo,subtema){
   if(!modulo||!subtema)return '';
   const baseTopic=String(subtema).split('.').slice(0,2).join('.');
   const mapId=TOPIC_MAP[baseTopic]||('m'+modulo);
-  return '<div class="bridge-links"><button type="button" class="bridge-btn" data-practice-topic="'+safe(baseTopic)+'" data-practice-mod="'+safe(modulo)+'">Practicar '+safe(baseTopic)+'</button><a class="bridge-btn" href="memoria.html#map='+safe(mapId)+'">Mapa '+safe(baseTopic)+' ↗</a><a class="bridge-btn" href="taller.html?module='+safe(modulo)+'&topic='+safe(baseTopic)+'">Taller '+safe(baseTopic)+' ↗</a></div>';
+  const hasEstructura=baseTopic==='1.3'||baseTopic==='1.4'||String(modulo)==='2';
+  return '<div class="bridge-links"><button type="button" class="bridge-btn" data-practice-topic="'+safe(baseTopic)+'" data-practice-mod="'+safe(modulo)+'">Practicar '+safe(baseTopic)+'</button><a class="bridge-btn" href="memoria.html#map='+safe(mapId)+'">Mapa '+safe(baseTopic)+' ↗</a>'+(hasEstructura?'<a class="bridge-btn" href="estructura.html">Estructura visual PJM ↗</a>':'')+'<a class="bridge-btn" href="taller.html?module='+safe(modulo)+'&topic='+safe(baseTopic)+'">Taller '+safe(baseTopic)+' ↗</a></div>';
 }
 function markdown(text){
   const inline=s=>safe(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g,(_,label,url)=>{const clean=url.replace(/^historico-prepublicacion\//,'historico/prepublicacion/');return allowed(clean)?'<a href="'+clean+'"'+(/\.md(?:#|$)/i.test(clean)||/^(?:memoria|taller|index)\.html/i.test(clean)?'':' target="_blank" rel="noopener"')+'>'+label+'</a>':label+' ('+url+')'}).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');

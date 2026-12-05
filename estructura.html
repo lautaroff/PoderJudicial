@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c354a">
+  <title>Estructura Visual del Poder Judicial · Mendoza 2026</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230b7274'/%3E%3Cpath d='M20 8L8 15h24L20 8zm-9 9v10h4V17h-4zm7 0v10h4V17h-4zm7 0v10h4V17h-4zM7 29v3h26v-3H7z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estructura.css?v=20261205">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="home-link" href="index.html">← Volver al cuaderno</a>
+    <span class="edition">Estructura Visual · PJM 2026</span>
+  </div>
+  <div class="topbar-right">
+    <button id="challengeToggle" class="tool-btn" type="button" aria-pressed="false" title="Te lanza casos y oficinas reales para clickear en el diagrama">🎯 Desafío: ¿Dónde va?</button>
+    <button id="memoryToggle" class="tool-btn" type="button" aria-pressed="false" title="Tapa cifras, sistemas y oficinas dentro de los diagramas">🧠 Modo memoria</button>
+    <button id="revealAllBtn" class="tool-btn hide" type="button">Destapar todo</button>
+    <button id="printBtn" class="tool-btn" type="button">🖨️ Imprimir</button>
+    <a class="tool-btn" href="hoja-de-oro.html">★ Hoja de Oro ↗</a>
+    <a class="tool-btn primary" href="index.html#practica">Practicar ↗</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-eyebrow">Mapa interactivo · Módulos 1 y 2 oficiales 2026</p>
+      <h1>Estructura Interna del Poder Judicial de Mendoza</h1>
+      <p class="hero-lead">Tres diagramas visuales con pan/zoom, silueta territorial de las 4 Circunscripciones y circuitos anti-cruces de Familia y Penal Juvenil. Tocá cualquier órgano para abrir su ficha o activá <strong>Desafío: ¿Dónde va?</strong> para fijarlo jugando.</p>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-chip"><strong>1 SCJM</strong>Mín. 7 Ministros + 1 Proc.</div>
+      <div class="meta-chip"><strong>2 MP</strong>Fiscal · Defensa y Pupilar</div>
+      <div class="meta-chip"><strong>6 Fueros</strong>4 Circ. · 18 Deptos.</div>
+    </div>
+  </div>
+</section>
+
+<div class="control-strip">
+  <div class="control-box">
+    <div class="view-tabs" role="tablist" aria-label="Vistas visuales">
+      <button class="view-tab active" data-view="tree" role="tab" aria-selected="true" type="button">1. Árbol Jerárquico</button>
+      <button class="view-tab" data-view="map" role="tab" aria-selected="false" type="button">2. Mapa de Mendoza (4 Circ.)</button>
+      <button class="view-tab" data-view="flows" role="tab" aria-selected="false" type="button">3. Circuitos Familia y Juvenil</button>
+    </div>
+    <span id="memCounter" class="mem-counter hide">Destapadas 0 / 0</span>
+  </div>
+</div>
+
+<main class="workspace-visual">
+
+  <!-- BARRA INTERACTIVA DE DESAFÍO VISUAL -->
+  <div id="challengeBar" class="challenge-bar hide" role="status" aria-live="polite">
+    <div>
+      <div id="challengeEyebrow" class="challenge-eyebrow">🎯 Desafío visual · Hacé clic en el nodo correcto del diagrama</div>
+      <p id="challengePrompt" class="challenge-prompt"></p>
+      <p id="challengeFeedback" class="challenge-feedback"></p>
+    </div>
+    <div class="challenge-right">
+      <span id="challengeScore" class="challenge-score">Racha: 0 · 0/0</span>
+      <button id="challengeNext" class="tool-btn primary" type="button">Siguiente →</button>
+      <button id="challengeExit" class="tool-btn" type="button">Salir</button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VISTA 1: ÁRBOL JERÁRQUICO SVG (PAN & ZOOM POR VIEWBOX)    -->
+  <!-- ========================================================= -->
+  <section id="view-tree" class="view-panel">
+    <div class="subtoolbar">
+      <div class="pills-row">
+        <span class="pills-label">Iluminar ruta:</span>
+        <button class="pill active" data-route="all" type="button">Todo el árbol</button>
+        <button class="pill" data-route="scjm" type="button">SCJM y Dependencias</button>
+        <button class="pill" data-route="mpf" type="button">Ministerio Público Fiscal</button>
+        <button class="pill" data-route="mpd" type="button">MP Defensa y Pupilar</button>
+        <button class="pill" data-route="instancias" type="button">Flechas de Apelación</button>
+        <button class="pill" data-route="familia-path" type="button">Ecosistema Familia</button>
+      </div>
+      <div class="zoom-controls" aria-label="Control de zoom del diagrama">
+        <button id="zoomOut" class="zoom-btn" type="button" title="Alejar">−</button>
+        <span id="zoomReadout" class="zoom-readout">100%</span>
+        <button id="zoomIn" class="zoom-btn" type="button" title="Acercar">+</button>
+        <button id="zoomFit" class="zoom-btn" type="button" title="Restaurar vista">Ajustar</button>
+      </div>
+    </div>
+
+    <div class="inspector-grid">
+      <div id="treeViewport" class="canvas-shell pannable">
+        <svg id="svgTree" viewBox="0 0 1380 770" aria-label="Organigrama del Poder Judicial de Mendoza">
+          <defs>
+            <marker id="arr-dep" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#536c7d"/>
+            </marker>
+            <marker id="arr-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#285dab"/>
+            </marker>
+            <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a6e14"/>
+            </marker>
+            <marker id="arr-mpf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b7274"/>
+            </marker>
+            <marker id="arr-mpd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#7354a5"/>
+            </marker>
+          </defs>
+
+          <!-- BANDAS DE NIVEL -->
+          <rect x="14" y="14" width="1352" height="162" rx="12" fill="#ffffff" fill-opacity="0.65" stroke="#d5e0e8" stroke-dasharray="4 4"/>
+          <text x="28" y="34" font-size="11" font-weight="800" fill="#536c7d" letter-spacing="1.1">NIVEL 1 · CÚPULA Y SUPERINTENDENCIA</text>
+
+          <!-- Leyenda fija de flechas -->
+          <g transform="translate(888, 20)">
+            <line x1="0" y1="8" x2="24" y2="8" stroke="#536c7d" stroke-width="2"/>
+            <text x="30" y="12" font-size="11" font-weight="700" fill="#536c7d">Dependencia</text>
+            <line x1="112" y1="8" x2="136" y2="8" stroke="#285dab" stroke-width="2.2"/>
+            <text x="142" y="12" font-size="11" font-weight="700" fill="#285dab">Apelación ↑</text>
+            <line x1="220" y1="8" x2="244" y2="8" stroke="#9a6e14" stroke-width="2.6"/>
+            <text x="250" y="12" font-size="11" font-weight="800" fill="#9a6e14">Única Inst. ↑</text>
+            <line x1="336" y1="8" x2="360" y2="8" stroke="#0b7274" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="366" y="12" font-size="11" font-weight="700" fill="#0b7274">MPF / MPD</text>
+          </g>
+
+          <rect x="14" y="190" width="1352" height="114" rx="12" fill="#ffffff" fill-opacity="0.45" stroke="#d5e0e8" stroke-dasharray="4 4"/>
+          <text x="28" y="210" font-size="11" font-weight="800" fill="#536c7d" letter-spacing="1.1">NIVEL 2 · MINISTERIOS PÚBLICOS Y SEGUNDA INSTANCIA</text>
+
+          <rect x="14" y="348" width="1352" height="236" rx="12" fill="#ffffff" fill-opacity="0.65" stroke="#d5e0e8" stroke-dasharray="4 4"/>
+          <text x="28" y="368" font-size="11" font-weight="800" fill="#536c7d" letter-spacing="1.1">NIVEL 3 · LOS 6 FUEROS JURISDICCIONALES (CON SISTEMA E INSTANCIA)</text>
+
+          <rect x="14" y="600" width="1352" height="154" rx="12" fill="#ffffff" fill-opacity="0.45" stroke="#d5e0e8" stroke-dasharray="4 4"/>
+          <text x="28" y="620" font-size="11" font-weight="800" fill="#536c7d" letter-spacing="1.1">NIVEL 4 · PREVIAS OBLIGATORIAS, OFICINAS AUXILIARES Y CIRCUITO EJECUTIVO</text>
+
+          <!-- ==================== CONECTORES LIMPIOS ==================== -->
+          <!-- SCJM <-> Salas/Remocion -->
+          <path class="svg-edge" data-tags="scjm" d="M 485 104 L 408 104" stroke="#536c7d" stroke-width="2" fill="none" marker-end="url(#arr-dep)"/>
+          <!-- SCJM -> Oficinas directas SCJ -->
+          <path class="svg-edge" data-tags="scjm familia-path" d="M 885 84 L 970 84" stroke="#536c7d" stroke-width="2" fill="none" marker-end="url(#arr-dep)"/>
+          <!-- Empleo Publico -> SCJM directo (instancia unica) -->
+          <path class="svg-edge edge-flow" data-tags="scjm instancias" d="M 970 144 L 892 144" stroke="#9a6e14" stroke-width="2.6" fill="none" marker-end="url(#arr-gold)"/>
+          <text class="svg-edge" data-tags="scjm instancias" x="930" y="138" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9a6e14">Única inst.</text>
+
+          <!-- CARRIL HORIZONTAL DEDICADO MPF (y=320) y MPD (y=334): CERO CRUCES SOBRE CAJAS -->
+          <!-- MPF -> carril y=320 -> baja a Familia (552), Penal (1010) y Juvenil (1236) -->
+          <path class="svg-edge edge-flow" data-tags="mpf familia-path" d="M 188 294 L 188 320 L 552 320 L 552 384" stroke="#0b7274" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arr-mpf)"/>
+          <path class="svg-edge edge-flow" data-tags="mpf" d="M 552 320 L 1006 320 L 1006 384" stroke="#0b7274" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arr-mpf)"/>
+          <path class="svg-edge edge-flow" data-tags="mpf" d="M 1006 320 L 1228 320 L 1228 384" stroke="#0b7274" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arr-mpf)"/>
+
+          <!-- MPD -> carril y=334 -> baja a Familia (614) y Juvenil (1288) -->
+          <path class="svg-edge edge-flow" data-tags="mpd familia-path" d="M 1200 294 L 1200 334 L 614 334 L 614 384" stroke="#7354a5" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arr-mpd)"/>
+          <path class="svg-edge edge-flow" data-tags="mpd" d="M 1200 334 L 1288 334 L 1288 384" stroke="#7354a5" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arr-mpd)"/>
+
+          <!-- FLECHAS DE APELACION HACIA ARRIBA (Nivel 3 -> Nivel 2 -> SCJM) -->
+          <!-- Civil & Concursal -> 2da Inst. Civil -> SCJM -->
+          <path class="svg-edge edge-flow" data-tags="instancias" d="M 134 388 L 134 308 L 468 308 L 468 295" stroke="#285dab" stroke-width="2.2" fill="none" marker-end="url(#arr-up)"/>
+          <path class="svg-edge edge-flow" data-tags="instancias" d="M 358 388 L 358 308 L 468 308" stroke="#285dab" stroke-width="2.2" fill="none"/>
+          <path class="svg-edge edge-flow" data-tags="instancias scjm" d="M 468 228 L 468 182 L 620 182 L 620 166" stroke="#285dab" stroke-width="2.4" fill="none" marker-end="url(#arr-up)"/>
+
+          <!-- Familia -> Camara Familia -> SCJM -->
+          <path class="svg-edge edge-flow" data-tags="instancias familia-path" d="M 584 388 L 584 312 L 664 312 L 664 295" stroke="#285dab" stroke-width="2.2" fill="none" marker-end="url(#arr-up)"/>
+          <path class="svg-edge edge-flow" data-tags="instancias scjm familia-path" d="M 664 228 L 664 166" stroke="#285dab" stroke-width="2.4" fill="none" marker-end="url(#arr-up)"/>
+
+          <!-- Laboral -> DIRECTO SCJM (INSTANCIA UNICA EN DORADO) -->
+          <path class="svg-edge edge-flow" data-tags="instancias scjm" d="M 806 388 L 806 184 L 732 184 L 732 166" stroke="#9a6e14" stroke-width="3" fill="none" marker-end="url(#arr-gold)"/>
+          <rect class="svg-edge" data-tags="instancias scjm" x="748" y="246" width="116" height="24" rx="12" fill="#fff8e6" stroke="#9a6e14" stroke-width="1.6"/>
+          <text class="svg-edge" data-tags="instancias scjm" x="806" y="262" text-anchor="middle" font-size="11" font-weight="800" fill="#9a6e14">INSTANCIA ÚNICA</text>
+
+          <!-- Penal & Juvenil -> Tribunales Orales -> SCJM -->
+          <path class="svg-edge edge-flow" data-tags="instancias scjm" d="M 1030 388 L 1030 310 L 950 310 L 950 295" stroke="#285dab" stroke-width="2.2" fill="none" marker-end="url(#arr-up)"/>
+          <path class="svg-edge edge-flow" data-tags="instancias scjm" d="M 1254 388 L 1254 310 L 950 310" stroke="#285dab" stroke-width="2.2" fill="none"/>
+          <path class="svg-edge edge-flow" data-tags="instancias scjm" d="M 950 228 L 950 182 L 792 182 L 792 166" stroke="#285dab" stroke-width="2.4" fill="none" marker-end="url(#arr-up)"/>
+
+          <!-- NIVEL 4 -> NIVEL 3 -->
+          <path class="svg-edge" data-tags="instancias" d="M 210 634 L 210 572" stroke="#536c7d" stroke-width="2" fill="none" marker-end="url(#arr-dep)"/>
+          <path class="svg-edge" data-tags="scjm familia-path" d="M 584 634 L 584 572" stroke="#7354a5" stroke-width="2.2" fill="none" marker-end="url(#arr-mpd)"/>
+          <path class="svg-edge" data-tags="instancias" d="M 806 634 L 806 572" stroke="#536c7d" stroke-width="2" fill="none" marker-end="url(#arr-dep)"/>
+          <path class="svg-edge" data-tags="instancias" d="M 1030 634 L 1030 572" stroke="#536c7d" stroke-width="2" fill="none" marker-end="url(#arr-dep)"/>
+          <path class="svg-edge" data-tags="instancias" d="M 1254 634 L 1254 572" stroke="#536c7d" stroke-width="2" fill="none" marker-end="url(#arr-dep)"/>
+
+          <!-- ==================== NODOS NIVEL 1 ==================== -->
+          <!-- Salas y Remocion -->
+          <g class="svg-node" data-id="salas" data-tags="scjm">
+            <rect class="node-box" x="30" y="48" width="374" height="114" rx="11" fill="#ffffff" stroke="#b9cbda" stroke-width="1.8"/>
+            <rect x="30" y="48" width="374" height="28" rx="11" fill="#e9f0f7"/>
+            <text x="217" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1c354a">SALAS · INGRESO Y REMOCIÓN</text>
+            <text x="44" y="95" font-size="12.5" font-weight="700" fill="#1c354a">• Acordadas oficinas:</text>
+            <g class="mem-item"><text x="175" y="95" font-size="12.5" font-weight="800" fill="#285dab">Sala Tercera</text><rect class="mem-mask" x="172" y="81" width="84" height="18"/></g>
+            <text x="44" y="118" font-size="12" fill="#355066">• Remoción Corte:</text>
+            <g class="mem-item"><text x="155" y="118" font-size="12" font-weight="800" fill="#a63749">Juicio Político (4 causales)</text><rect class="mem-mask" x="152" y="105" width="160" height="17"/></g>
+            <text x="44" y="140" font-size="12" fill="#355066">• Remoción Inferiores:</text>
+            <g class="mem-item"><text x="176" y="140" font-size="12" font-weight="800" fill="#1c354a">Jury de Enjuiciamiento</text><rect class="mem-mask" x="173" y="127" width="142" height="17"/></g>
+          </g>
+
+          <!-- SCJM CENTRAL -->
+          <g class="svg-node selected" data-id="scjm" data-tags="scjm instancias familia-path">
+            <rect class="node-box" x="486" y="42" width="398" height="120" rx="13" fill="#ffffff" stroke="#1c354a" stroke-width="2.6"/>
+            <rect x="486" y="42" width="398" height="34" rx="13" fill="#1c354a"/>
+            <!-- Icono Templo Justicia -->
+            <path d="M512 52 l-10 6 h20 z M504 60 v7 h3 v-7 z M510.5 60 v7 h3 v-7 z M517 60 v7 h3 v-7 z M502 68 v2 h20 v-2 z" fill="#f4d88c"/>
+            <text x="696" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff" class="svg-serif">SUPREMA CORTE DE JUSTICIA (SCJM)</text>
+            <g class="mem-item">
+              <text x="685" y="98" text-anchor="middle" font-size="13" font-weight="800" fill="#285dab">Mín. 7 Ministros + 1 Procurador (art. 143 C.M.)</text>
+              <rect class="mem-mask" x="530" y="83" width="310" height="20"/>
+            </g>
+            <text x="685" y="122" text-anchor="middle" font-size="12" fill="#536c7d">3 Funciones (Ley 9423):</text>
+            <g class="mem-item">
+              <text x="685" y="142" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c354a">Administrativa/Superint. · Jurisdiccional · Dirimente</text>
+              <rect class="mem-mask" x="515" y="128" width="340" height="19"/>
+            </g>
+          </g>
+
+          <!-- Oficinas directas SCJ -->
+          <g class="svg-node" data-id="depscj" data-tags="scjm familia-path">
+            <rect class="node-box" x="974" y="44" width="376" height="72" rx="11" fill="#ffffff" stroke="#e3c882" stroke-width="2"/>
+            <text x="988" y="64" font-size="11" font-weight="800" fill="#9a6e14" letter-spacing="0.6">OFICINAS DIRECTAS DE LA SCJM</text>
+            <g class="mem-item"><text x="988" y="85" font-size="12.5" font-weight="800" fill="#1c354a">• Oficina de Profesionales → Abog. del Niño</text><rect class="mem-mask" x="996" y="72" width="166" height="17"/></g>
+            <g class="mem-item"><text x="988" y="104" font-size="12" font-weight="700" fill="#355066">• Dir. Mujer «Dra. Argibay» → Ac. 30.979</text><rect class="mem-mask" x="996" y="91" width="160" height="17"/></g>
+          </g>
+
+          <!-- Empleo Publico / Contencioso -->
+          <g class="svg-node" data-id="contencioso" data-tags="scjm instancias">
+            <rect class="node-box" x="974" y="124" width="376" height="40" rx="9" fill="#fff8e6" stroke="#9a6e14" stroke-width="1.8"/>
+            <text x="1162" y="149" text-anchor="middle" font-size="12" font-weight="800" fill="#9a6e14">⚡ Empleo Público / Contencioso-Adm. → Directo SCJM</text>
+          </g>
+
+          <!-- ==================== NODOS NIVEL 2 ==================== -->
+          <!-- MPF -->
+          <g class="svg-node" data-id="mpf" data-tags="mpf familia-path">
+            <rect class="node-box" x="30" y="224" width="326" height="68" rx="11" fill="#eaf6f6" stroke="#0b7274" stroke-width="2.2"/>
+            <text x="44" y="245" font-size="12.5" font-weight="800" fill="#0b7274">MINISTERIO PÚBLICO FISCAL (Ley 8008)</text>
+            <g class="mem-item"><text x="44" y="265" font-size="12" font-weight="700" fill="#1c354a">Procurador General · Familia: Fiscalías Civiles</text><rect class="mem-mask" x="42" y="252" width="286" height="17"/></g>
+            <text x="44" y="283" font-size="11.5" fill="#355066">Penal: Unidades Fiscales · Juvenil: Fiscalías Menores</text>
+          </g>
+
+          <!-- 2da Instancia Civil -->
+          <g class="svg-node" data-id="cam-civil" data-tags="instancias">
+            <rect class="node-box" x="382" y="228" width="174" height="62" rx="10" fill="#ffffff" stroke="#285dab" stroke-width="1.8"/>
+            <text x="469" y="253" text-anchor="middle" font-size="12" font-weight="800" fill="#1c354a">2ª INST. CIVIL</text>
+            <text x="469" y="274" text-anchor="middle" font-size="11.5" fill="#536c7d">Cámaras Apelaciones</text>
+          </g>
+
+          <!-- 2da Instancia Familia -->
+          <g class="svg-node" data-id="cam-fam" data-tags="instancias familia-path">
+            <rect class="node-box" x="576" y="228" width="166" height="62" rx="10" fill="#f3effa" stroke="#7354a5" stroke-width="2"/>
+            <text x="659" y="253" text-anchor="middle" font-size="12" font-weight="800" fill="#7354a5">2ª INST. FAMILIA</text>
+            <g class="mem-item"><text x="659" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c354a">Cámara Familia y VF</text><rect class="mem-mask" x="594" y="261" width="130" height="17"/></g>
+          </g>
+
+          <!-- Tribunales Orales Penal/Juvenil -->
+          <g class="svg-node" data-id="trib-penal" data-tags="instancias">
+            <rect class="node-box" x="876" y="228" width="150" height="62" rx="10" fill="#ffffff" stroke="#af466c" stroke-width="1.8"/>
+            <text x="951" y="253" text-anchor="middle" font-size="12" font-weight="800" fill="#1c354a">TRIBUNALES</text>
+            <text x="951" y="274" text-anchor="middle" font-size="11.5" fill="#536c7d">TPC · 2 Trib. P. Juv.</text>
+          </g>
+
+          <!-- MPD -->
+          <g class="svg-node" data-id="mpd" data-tags="mpd familia-path">
+            <rect class="node-box" x="1048" y="224" width="302" height="68" rx="11" fill="#f3effa" stroke="#7354a5" stroke-width="2.2"/>
+            <text x="1062" y="245" font-size="12.5" font-weight="800" fill="#7354a5">MP DEFENSA Y PUPILAR (Ley 8928)</text>
+            <g class="mem-item"><text x="1062" y="265" font-size="12" font-weight="700" fill="#1c354a">Defensor General (5 años, confirmable)</text><rect class="mem-mask" x="1060" y="252" width="242" height="17"/></g>
+            <g class="mem-item"><text x="1062" y="283" font-size="11.5" fill="#355066">Familia: Co-defensores + Asesorías NNA</text><rect class="mem-mask" x="1108" y="270" width="194" height="16"/></g>
+          </g>
+
+          <!-- ==================== NODOS NIVEL 3: 6 FUEROS LIMPIOS CON ÍCONOS ==================== -->
+          <!-- 1. CIVIL, PAZ Y TRIBUTARIO -->
+          <g class="svg-node" data-id="civil" data-tags="instancias">
+            <rect class="node-box" x="30" y="388" width="208" height="178" rx="12" fill="#ffffff" stroke="#285dab" stroke-width="2.2"/>
+            <rect x="30" y="388" width="208" height="44" rx="12" fill="#edf3fc"/>
+            <!-- Icono Balanza -->
+            <g transform="translate(42,398)" stroke="#285dab" stroke-width="1.8" fill="none">
+              <line x1="12" y1="2" x2="12" y2="22"/><line x1="4" y1="7" x2="20" y2="7"/>
+              <path d="M4 7 L1 14 h6 z M20 7 L17 14 h6 z"/><line x1="7" y1="22" x2="17" y2="22"/>
+            </g>
+            <text x="74" y="408" font-size="13" font-weight="800" fill="#1c354a">Civil, Paz y Trib.</text>
+            <text x="74" y="424" font-size="11" fill="#536c7d">CPCCyT · Ley 9001</text>
+            <!-- 2 Píldoras -->
+            <g class="mem-item">
+              <rect x="42" y="444" width="90" height="24" rx="12" fill="#285dab"/>
+              <text x="87" y="460" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="svg-mono">Iurix ADF</text>
+              <rect class="mem-mask" x="42" y="444" width="90" height="24"/>
+            </g>
+            <rect x="138" y="444" width="88" height="24" rx="12" fill="#edf3fc" stroke="#b9d0f0"/>
+            <text x="182" y="460" text-anchor="middle" font-size="11" font-weight="700" fill="#285dab">Doble Inst.</text>
+            <!-- Dato ancla -->
+            <text x="134" y="492" text-anchor="middle" font-size="12" font-weight="700" fill="#1c354a">Peq. ≤3 · Paz ≤20 · Civ &gt;20</text>
+            <text x="134" y="512" text-anchor="middle" font-size="11.5" fill="#536c7d">Paz Deptal.: Contrav. 9099</text>
+            <g class="mem-item"><text x="134" y="534" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a63749">Apremio prueba: 30 días</text><rect class="mem-mask" x="58" y="520" width="152" height="18"/></g>
+            <text x="134" y="556" text-anchor="middle" font-size="11" fill="#285dab" font-weight="700">Ver ficha completa →</text>
+          </g>
+
+          <!-- 2. CONCURSAL -->
+          <g class="svg-node" data-id="concursal" data-tags="instancias">
+            <rect class="node-box" x="254" y="388" width="208" height="178" rx="12" fill="#ffffff" stroke="#0b7274" stroke-width="2.2"/>
+            <rect x="254" y="388" width="208" height="44" rx="12" fill="#eaf6f6"/>
+            <!-- Icono Edificio / Empresa -->
+            <g transform="translate(266,398)" stroke="#0b7274" stroke-width="1.8" fill="none">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="8" y1="9" x2="10" y2="9"/><line x1="14" y1="9" x2="16" y2="9"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="10" y1="22" x2="10" y2="18"/><line x1="14" y1="22" x2="14" y2="18"/>
+            </g>
+            <text x="298" y="408" font-size="13" font-weight="800" fill="#1c354a">Concursal</text>
+            <text x="298" y="424" font-size="11" fill="#536c7d">Ley 24.522 + Consum.</text>
+            <g class="mem-item">
+              <rect x="266" y="444" width="90" height="24" rx="12" fill="#0b7274"/>
+              <text x="311" y="460" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="svg-mono">Iurix ADF</text>
+              <rect class="mem-mask" x="266" y="444" width="90" height="24"/>
+            </g>
+            <rect x="362" y="444" width="88" height="24" rx="12" fill="#eaf6f6" stroke="#b2dddd"/>
+            <text x="406" y="460" text-anchor="middle" font-size="11" font-weight="700" fill="#0b7274">Doble Inst.</text>
+            <text x="358" y="492" text-anchor="middle" font-size="12" font-weight="700" fill="#1c354a">1ª+4ª: 1°, 2° y 3° Conc.</text>
+            <text x="358" y="512" text-anchor="middle" font-size="11.5" fill="#536c7d">2ª: TGA1/3°Alv · 3ª: 4°Civ</text>
+            <g class="mem-item"><text x="358" y="534" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0b7274">Quiebra: 5 / 5 / 10 días</text><rect class="mem-mask" x="284" y="520" width="148" height="18"/></g>
+            <text x="358" y="556" text-anchor="middle" font-size="11" fill="#0b7274" font-weight="700">Ver ficha completa →</text>
+          </g>
+
+          <!-- 3. FAMILIA Y VIOLENCIA FAMILIAR -->
+          <g class="svg-node" data-id="familia" data-tags="instancias familia-path mpf mpd scjm">
+            <rect class="node-box" x="478" y="388" width="212" height="178" rx="12" fill="#ffffff" stroke="#7354a5" stroke-width="2.6"/>
+            <rect x="478" y="388" width="212" height="44" rx="12" fill="#f3effa"/>
+            <!-- Icono Casa / Familia -->
+            <g transform="translate(490,398)" stroke="#7354a5" stroke-width="1.8" fill="none">
+              <path d="M2 12 L12 3 L22 12"/><path d="M5 10 v11 h14 v-11"/><circle cx="12" cy="14" r="2.2"/>
+            </g>
+            <text x="522" y="408" font-size="13" font-weight="800" fill="#1c354a">Familia y VF</text>
+            <text x="522" y="424" font-size="11" fill="#536c7d">Ley 9120 (ref. 9609)</text>
+            <g class="mem-item">
+              <rect x="490" y="444" width="96" height="24" rx="12" fill="#7354a5"/>
+              <text x="538" y="460" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff" class="svg-mono">Iurix Flex</text>
+              <rect class="mem-mask" x="490" y="444" width="96" height="24"/>
+            </g>
+            <rect x="592" y="444" width="86" height="24" rx="12" fill="#f3effa" stroke="#d2c4ea"/>
+            <text x="635" y="460" text-anchor="middle" font-size="11" font-weight="700" fill="#7354a5">Doble Inst.</text>
+            <text x="584" y="492" text-anchor="middle" font-size="12" font-weight="700" fill="#1c354a">GEJUAF + Unipersonales</text>
+            <text x="584" y="512" text-anchor="middle" font-size="11.5" fill="#536c7d">¡ÚNICO con Iurix Flex!</text>
+            <g class="mem-item"><text x="584" y="534" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7354a5">5 Auxiliares SCJ + Paz res.</text><rect class="mem-mask" x="504" y="520" width="160" height="18"/></g>
+            <text x="584" y="556" text-anchor="middle" font-size="11" fill="#7354a5" font-weight="700">Ver ficha completa →</text>
+          </g>
+
+          <!-- 4. LABORAL -->
+          <g class="svg-node" data-id="laboral" data-tags="instancias">
+            <rect class="node-box" x="706" y="388" width="204" height="178" rx="12" fill="#ffffff" stroke="#936c17" stroke-width="2.6"/>
+            <rect x="706" y="388" width="204" height="44" rx="12" fill="#fdf6e3"/>
+            <!-- Icono Maletín Trabajo -->
+            <g transform="translate(718,398)" stroke="#936c17" stroke-width="1.8" fill="none">
+              <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7 V4 h8 v3"/><line x1="2" y1="13" x2="22" y2="13"/>
+            </g>
+            <text x="750" y="408" font-size="13" font-weight="800" fill="#1c354a">Fuero Laboral</text>
+            <text x="750" y="424" font-size="11" fill="#536c7d">CPL · 12 Cámaras</text>
+            <g class="mem-item">
+              <rect x="718" y="444" width="88" height="24" rx="12" fill="#936c17"/>
+              <text x="762" y="460" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="svg-mono">Iurix ADF</text>
+              <rect class="mem-mask" x="718" y="444" width="88" height="24"/>
+            </g>
+            <rect x="812" y="444" width="86" height="24" rx="12" fill="#fff8e6" stroke="#e3c882"/>
+            <text x="855" y="460" text-anchor="middle" font-size="11" font-weight="800" fill="#9a6e14">Única Inst.</text>
+            <g class="mem-item"><text x="808" y="492" text-anchor="middle" font-size="12" font-weight="800" fill="#1c354a">12 Cámaras (7 / 2 / 2 / 1)</text><rect class="mem-mask" x="726" y="478" width="164" height="18"/></g>
+            <text x="808" y="512" text-anchor="middle" font-size="11.5" fill="#536c7d">3 jueces (coleg. o unip.)</text>
+            <text x="808" y="534" text-anchor="middle" font-size="11.5" font-weight="700" fill="#936c17">MECLA + BNA Net</text>
+            <text x="808" y="556" text-anchor="middle" font-size="11" fill="#936c17" font-weight="700">Ver ficha completa →</text>
+          </g>
+
+          <!-- 5. PENAL COLEGIADO -->
+          <g class="svg-node" data-id="penal" data-tags="instancias mpf">
+            <rect class="node-box" x="926" y="388" width="208" height="178" rx="12" fill="#ffffff" stroke="#af466c" stroke-width="2.2"/>
+            <rect x="926" y="388" width="208" height="44" rx="12" fill="#fbecf2"/>
+            <!-- Icono Mazo -->
+            <g transform="translate(938,398)" stroke="#af466c" stroke-width="1.8" fill="none">
+              <path d="M10 4 l7 7 l-3 3 l-7 -7 z"/><line x1="11" y1="11" x2="3" y2="19"/><line x1="12" y1="21" x2="22" y2="21"/>
+            </g>
+            <text x="970" y="408" font-size="13" font-weight="800" fill="#1c354a">Penal Colegiado</text>
+            <text x="970" y="424" font-size="11" fill="#536c7d">Ley 6730 · 9040 · 9106</text>
+            <g class="mem-item">
+              <rect x="938" y="444" width="84" height="24" rx="12" fill="#af466c"/>
+              <text x="980" y="460" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff" class="svg-mono">LeD</text>
+              <rect class="mem-mask" x="938" y="444" width="84" height="24"/>
+            </g>
+            <rect x="1028" y="444" width="94" height="24" rx="12" fill="#fbecf2" stroke="#e8bfd0"/>
+            <text x="1075" y="460" text-anchor="middle" font-size="11" font-weight="700" fill="#af466c">Acusatorio</text>
+            <text x="1030" y="492" text-anchor="middle" font-size="12" font-weight="700" fill="#1c354a">JPC + TPC (Colegios)</text>
+            <g class="mem-item"><text x="1030" y="512" text-anchor="middle" font-size="11.5" font-weight="700" fill="#af466c">Jurados: 12+4 (18–75)</text><rect class="mem-mask" x="954" y="498" width="152" height="18"/></g>
+            <text x="1030" y="534" text-anchor="middle" font-size="11.5" fill="#536c7d">4ª Circ. → TPC de 1ª</text>
+            <text x="1030" y="556" text-anchor="middle" font-size="11" fill="#af466c" font-weight="700">Ver ficha completa →</text>
+          </g>
+
+          <!-- 6. PENAL JUVENIL -->
+          <g class="svg-node" data-id="juvenil" data-tags="instancias mpf mpd">
+            <rect class="node-box" x="1150" y="388" width="200" height="178" rx="12" fill="#ffffff" stroke="#1c354a" stroke-width="2.2"/>
+            <rect x="1150" y="388" width="200" height="44" rx="12" fill="#e8eff5"/>
+            <!-- Icono Escudo -->
+            <g transform="translate(1162,398)" stroke="#1c354a" stroke-width="1.8" fill="none">
+              <path d="M12 2 L20 6 v6 c0 5-3.5 8.5-8 10 c-4.5-1.5-8-5-8-10 V6 z"/>
+            </g>
+            <text x="1192" y="408" font-size="13" font-weight="800" fill="#1c354a">Penal Juvenil</text>
+            <text x="1192" y="424" font-size="11" fill="#536c7d">Ley 27.801 · 9735</text>
+            <g class="mem-item">
+              <rect x="1162" y="444" width="102" height="24" rx="12" fill="#1c354a"/>
+              <text x="1213" y="460" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" class="svg-mono">LeD Privado</text>
+              <rect class="mem-mask" x="1162" y="444" width="102" height="24"/>
+            </g>
+            <rect x="1270" y="444" width="68" height="24" rx="12" fill="#fdf0f2" stroke="#e4aeb7"/>
+            <text x="1304" y="460" text-anchor="middle" font-size="11" font-weight="800" fill="#a63749">14–18 a.</text>
+            <g class="mem-item"><text x="1250" y="492" text-anchor="middle" font-size="12" font-weight="800" fill="#1c354a">7 Juzgados (3/2/1/1)</text><rect class="mem-mask" x="1172" y="478" width="156" height="18"/></g>
+            <text x="1250" y="512" text-anchor="middle" font-size="11.5" fill="#536c7d">+ Malargüe multifuero</text>
+            <g class="mem-item"><text x="1250" y="534" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c354a">2 Trib.: Mza(1+3)·SR(2+4)</text><rect class="mem-mask" x="1162" y="520" width="176" height="18"/></g>
+            <text x="1250" y="556" text-anchor="middle" font-size="11" fill="#1c354a" font-weight="700">Ver ficha completa →</text>
+          </g>
+
+          <!-- ==================== NODOS NIVEL 4 ==================== -->
+          <g class="svg-node" data-id="soporte-civil" data-tags="instancias">
+            <rect class="node-box" x="30" y="636" width="386" height="104" rx="11" fill="#ffffff" stroke="#b9cbda" stroke-width="1.8"/>
+            <text x="46" y="658" font-size="11.5" font-weight="800" fill="#285dab">MESAS, BLSG Y APREMIO (CIVIL / PAZ)</text>
+            <text x="46" y="680" font-size="12" fill="#1c354a">• MEV (demandas) · MeeD (escritos) · SINEJ · Bus Federal</text>
+            <text x="46" y="700" font-size="12" fill="#1c354a">• BLSG SINTyS (5 parámetros: &gt;8 SMVM, ≥2 inm., ≥3 autos &lt;7 a.)</text>
+            <text x="46" y="720" font-size="11.5" fill="#536c7d">• Recaudadores Apremio: tope 20% · 2 Ofic. + 2 Recep. (2 años)</text>
+          </g>
+
+          <g class="svg-node" data-id="aux-familia" data-tags="scjm familia-path">
+            <rect class="node-box" x="434" y="636" width="268" height="104" rx="11" fill="#f3effa" stroke="#7354a5" stroke-width="2"/>
+            <text x="448" y="658" font-size="11.5" font-weight="800" fill="#7354a5">5 AUXILIARES FAMILIA (SCJ)</text>
+            <g class="mem-item"><text x="448" y="680" font-size="12" font-weight="700" fill="#1c354a">1) CAI + Eq. VF (méd., psic., t.soc.)</text><rect class="mem-mask" x="536" y="666" width="152" height="17"/></g>
+            <text x="448" y="700" font-size="12" fill="#1c354a">2) RPA (Mza+SR) · 3) Mediadores</text>
+            <g class="mem-item"><text x="448" y="720" font-size="12" font-weight="700" fill="#1c354a">4) Ad-Hoc (paga PJ) · 5) Apoyo</text><rect class="mem-mask" x="514" y="707" width="66" height="16"/></g>
+          </g>
+
+          <g class="svg-node" data-id="prev-laboral" data-tags="instancias">
+            <rect class="node-box" x="718" y="636" width="192" height="104" rx="11" fill="#fdf6e3" stroke="#936c17" stroke-width="1.8"/>
+            <text x="732" y="658" font-size="11.5" font-weight="800" fill="#936c17">PREVIAS LABORAL</text>
+            <text x="732" y="680" font-size="12" fill="#1c354a">• Despido → <tspan font-weight="700">OCL</tspan></text>
+            <g class="mem-item"><text x="732" y="700" font-size="12" fill="#1c354a">• Accid. → <tspan font-weight="700">CM 4 y CM 27</tspan></text><rect class="mem-mask" x="794" y="687" width="96" height="16"/></g>
+            <g class="mem-item"><text x="732" y="720" font-size="12" fill="#1c354a">• Domést. → <tspan font-weight="700">Subsecretaría</tspan></text><rect class="mem-mask" x="802" y="707" width="96" height="16"/></g>
+          </g>
+
+          <g class="svg-node" data-id="ogap" data-tags="instancias">
+            <rect class="node-box" x="926" y="636" width="208" height="104" rx="11" fill="#fbecf2" stroke="#af466c" stroke-width="1.8"/>
+            <text x="940" y="658" font-size="11.5" font-weight="800" fill="#af466c">OGAP (Ley 9040)</text>
+            <text x="940" y="680" font-size="12" font-weight="700" fill="#1c354a">Separa gestión adm. del juez</text>
+            <text x="940" y="700" font-size="11.5" fill="#536c7d">• Agenda, salas, Teams/Kenos</text>
+            <text x="940" y="720" font-size="11.5" fill="#536c7d">• Reemplazo jueces y traslados</text>
+          </g>
+
+          <g class="svg-node" data-id="ejec-juvenil" data-tags="instancias">
+            <rect class="node-box" x="1150" y="636" width="200" height="104" rx="11" fill="#e8eff5" stroke="#1c354a" stroke-width="1.8"/>
+            <text x="1164" y="658" font-size="11.5" font-weight="800" fill="#1c354a">CIRCUITO EJECUTIVO</text>
+            <g class="mem-item"><text x="1164" y="680" font-size="12" font-weight="700" fill="#1c354a">• UPANA: solo temporaria</text><rect class="mem-mask" x="1172" y="667" width="160" height="16"/></g>
+            <g class="mem-item"><text x="1164" y="700" font-size="12" font-weight="700" fill="#1c354a">• Ex COSE: institucional</text><rect class="mem-mask" x="1172" y="687" width="150" height="16"/></g>
+            <text x="1164" y="720" font-size="11.5" fill="#536c7d">• Dir. Medidas Alternativas</text>
+          </g>
+        </svg>
+        <div class="canvas-hint">Arrastrá para mover · Rueda para zoom · Clic en un bloque</div>
+      </div>
+
+      <!-- INSPECTOR LATERAL FIJO -->
+      <aside id="treeInspector" class="inspector-card" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- VISTA 2: MAPA GEOGRÁFICO FIEL DE MENDOZA (4 CIRC.)        -->
+  <!-- ========================================================= -->
+  <section id="view-map" class="view-panel hide">
+    <div class="subtoolbar">
+      <div class="pills-row">
+        <span class="pills-label">Capa territorial:</span>
+        <button class="pill active" data-layer="juvenil" type="button">Penal Juvenil (absorciones)</button>
+        <button class="pill" data-layer="concursal" type="button">Concursal</button>
+        <button class="pill" data-layer="laboral" type="button">Laboral + SRT</button>
+        <button class="pill" data-layer="penal" type="button">Penal Colegiado</button>
+        <button class="pill" data-layer="familia" type="button">Familia + RPA</button>
+      </div>
+    </div>
+
+    <div class="map-layout">
+      <div class="canvas-shell" style="padding: 12px;">
+        <svg id="svgMendoza" viewBox="0 0 760 760" aria-label="Mapa de las 4 Circunscripciones Judiciales de Mendoza">
+          <defs>
+            <marker id="map-arr-north" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#285dab"/>
+            </marker>
+            <marker id="map-arr-south" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#a63749"/>
+            </marker>
+          </defs>
+
+          <!-- Cordillera de los Andes (borde oeste geográfico) -->
+          <path d="M 118 68 L 96 155 L 114 235 L 92 330 L 104 430 L 72 545 L 96 680" stroke="#9ab2c5" stroke-width="2" stroke-dasharray="3 5" fill="none"/>
+          <text x="38" y="385" transform="rotate(-90 38 385)" text-anchor="middle" font-size="11" font-weight="700" fill="#7c96aa" letter-spacing="2.2">CORDILLERA DE LOS ANDES</text>
+
+          <!-- Rosa de los vientos -->
+          <g transform="translate(690, 56)">
+            <circle cx="0" cy="0" r="22" fill="#ffffff" stroke="#d5e0e8"/>
+            <path d="M0 -16 L5 0 L0 -4 L-5 0 z" fill="#1c354a"/>
+            <path d="M0 16 L4 0 L0 4 L-4 0 z" fill="#b9cbda"/>
+            <text x="0" y="-26" text-anchor="middle" font-size="11" font-weight="800" fill="#1c354a">N</text>
+          </g>
+
+          <!-- 1RA CIRCUNSCRIPCION: Noroeste (Las Heras, Lavalle, Gran Mendoza, Luján) -->
+          <g class="svg-node map-circ" data-circ="1">
+            <path class="region-shape" d="M 134 62 L 456 54 L 478 134 L 412 182 L 352 206 L 310 264 L 136 266 L 112 162 Z"
+                  fill="#285dab" fill-opacity="0.16" stroke="#285dab" stroke-width="2.6"/>
+            <!-- Divisiones tenues departamentales -->
+            <path d="M 278 58 L 284 185 M 126 172 L 352 172" stroke="#285dab" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+            <text x="278" y="108" text-anchor="middle" font-size="19" font-weight="900" fill="#1c354a" class="svg-serif">1ª CIRC.</text>
+            <text x="278" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#355066">Gran Mendoza + Lavalle (7)</text>
+            <g class="mem-item">
+              <text id="m-c1-l1" x="278" y="160" text-anchor="middle" font-size="13.5" font-weight="800" fill="#285dab"></text>
+              <rect class="mem-mask" x="178" y="145" width="200" height="20"/>
+            </g>
+            <text id="m-c1-l2" x="278" y="180" text-anchor="middle" font-size="12" fill="#1c354a"></text>
+            <!-- Pin Ciudad de Mendoza -->
+            <circle cx="242" cy="218" r="6" fill="#285dab" stroke="#ffffff" stroke-width="2"/>
+            <text x="254" y="222" class="pin-label">Ciudad / Godoy Cruz</text>
+          </g>
+
+          <!-- 3RA CIRCUNSCRIPCION: Este (San Martín, Junín, Rivadavia, Santa Rosa, La Paz) -->
+          <g class="svg-node map-circ" data-circ="3">
+            <path class="region-shape" d="M 478 134 L 626 132 L 664 220 L 642 384 L 468 384 L 352 292 L 310 264 L 352 206 L 412 182 Z"
+                  fill="#0b7274" fill-opacity="0.16" stroke="#0b7274" stroke-width="2.6"/>
+            <path d="M 520 134 L 516 384 M 390 250 L 652 250" stroke="#0b7274" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+            <text x="518" y="208" text-anchor="middle" font-size="19" font-weight="900" fill="#1c354a" class="svg-serif">3ª CIRC.</text>
+            <text x="518" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#355066">Zona Este (5 deptos.)</text>
+            <g class="mem-item">
+              <text id="m-c3-l1" x="518" y="260" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0b7274"></text>
+              <rect class="mem-mask" x="424" y="245" width="188" height="20"/>
+            </g>
+            <text id="m-c3-l2" x="518" y="280" text-anchor="middle" font-size="12" fill="#1c354a"></text>
+            <!-- Pin San Martín -->
+            <circle cx="424" cy="214" r="5.5" fill="#0b7274" stroke="#ffffff" stroke-width="2"/>
+            <text x="415" y="316" class="pin-label">San Martín · Junín · Rivadavia</text>
+          </g>
+
+          <!-- 4TA CIRCUNSCRIPCION: Valle de Uco (Tupungato, Tunuyán, San Carlos) -->
+          <g class="svg-node map-circ" data-circ="4">
+            <path class="region-shape" d="M 136 266 L 310 264 L 352 292 L 420 350 L 368 424 L 146 426 L 116 346 Z"
+                  fill="#936c17" fill-opacity="0.18" stroke="#936c17" stroke-width="2.6"/>
+            <path d="M 126 322 L 378 322 M 136 376 L 392 376" stroke="#936c17" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+            <text x="256" y="312" text-anchor="middle" font-size="19" font-weight="900" fill="#1c354a" class="svg-serif">4ª CIRC.</text>
+            <text x="256" y="332" text-anchor="middle" font-size="12" font-weight="700" fill="#355066">Valle de Uco (3)</text>
+            <g class="mem-item">
+              <text id="m-c4-l1" x="256" y="362" text-anchor="middle" font-size="13.5" font-weight="800" fill="#936c17"></text>
+              <rect class="mem-mask" x="166" y="347" width="180" height="20"/>
+            </g>
+            <text id="m-c4-l2" x="256" y="382" text-anchor="middle" font-size="12" fill="#1c354a"></text>
+            <!-- Pin Tunuyán -->
+            <circle cx="218" cy="404" r="5.5" fill="#936c17" stroke="#ffffff" stroke-width="2"/>
+            <text x="229" y="408" class="pin-label">Tunuyán</text>
+          </g>
+
+          <!-- 2DA CIRCUNSCRIPCION: Sur (San Rafael, General Alvear, Malargüe) -->
+          <g class="svg-node map-circ" data-circ="2">
+            <path class="region-shape" d="M 146 426 L 368 424 L 420 350 L 468 384 L 642 384 L 610 536 L 520 578 L 430 662 L 246 728 L 136 696 L 100 564 Z"
+                  fill="#af466c" fill-opacity="0.15" stroke="#af466c" stroke-width="2.6"/>
+            <path d="M 294 426 L 266 716 M 478 384 L 478 588" stroke="#af466c" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+            <text x="372" y="492" text-anchor="middle" font-size="19" font-weight="900" fill="#1c354a" class="svg-serif">2ª CIRC.</text>
+            <text x="372" y="512" text-anchor="middle" font-size="12" font-weight="700" fill="#355066">Zona Sur (3 deptos.)</text>
+            <g class="mem-item">
+              <text id="m-c2-l1" x="372" y="544" text-anchor="middle" font-size="13.5" font-weight="800" fill="#af466c"></text>
+              <rect class="mem-mask" x="270" y="529" width="204" height="20"/>
+            </g>
+            <text id="m-c2-l2" x="372" y="564" text-anchor="middle" font-size="12" fill="#1c354a"></text>
+            <!-- Pines Sur -->
+            <circle cx="386" cy="452" r="6" fill="#af466c" stroke="#ffffff" stroke-width="2"/>
+            <text x="398" y="456" class="pin-label">San Rafael</text>
+            <circle cx="536" cy="492" r="5" fill="#af466c" stroke="#ffffff" stroke-width="2"/>
+            <text x="514" y="510" class="pin-label">Gral. Alvear</text>
+            <circle cx="204" cy="616" r="5" fill="#af466c" stroke="#ffffff" stroke-width="2"/>
+            <text x="166" y="636" class="pin-label">Malargüe (multif.)</text>
+          </g>
+
+          <!-- FLECHAS DINÁMICAS DE ABSORCIÓN -->
+          <g id="mapArrows"></g>
+        </svg>
+      </div>
+
+      <!-- PANEL DERECHO DEL MAPA -->
+      <aside id="mapInspector" class="inspector-card" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- VISTA 3: CIRCUITOS PUROS (FAMILIA Y PENAL JUVENIL)        -->
+  <!-- ========================================================= -->
+  <section id="view-flows" class="view-panel hide">
+    <div class="flows-stack">
+
+      <!-- CIRCUITO A: FAMILIA -->
+      <article class="flow-card">
+        <div class="flow-card-head">
+          <h2>Circuito A · Ecosistema del Fuero de Familia (cero cruces de oficinas)</h2>
+          <span class="flow-tag">ÚNICO: Iurix Flex · Ley 9120 / Reforma Ley 9609 (feb. 2025)</span>
+        </div>
+        <div class="canvas-shell flow-scroll" style="padding: 10px;">
+          <svg viewBox="0 0 1280 416" style="min-width: 920px;" aria-label="Circuito del Fuero de Familia">
+            <defs>
+              <marker id="fa-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#285dab"/></marker>
+              <marker id="fa-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#9a6e14"/></marker>
+              <marker id="fa-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#0b7274"/></marker>
+              <marker id="fa-purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#7354a5"/></marker>
+            </defs>
+
+            <!-- TOP SCJM -->
+            <rect x="440" y="14" width="380" height="54" rx="11" fill="#1c354a"/>
+            <text x="630" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff" class="svg-serif">SUPREMA CORTE DE JUSTICIA (SCJM)</text>
+            <text x="630" y="56" text-anchor="middle" font-size="11.5" fill="#d8e6f2">De ella dependen los 5 Auxiliares y la Oficina de Profesionales</text>
+
+            <!-- IZQ: LOS 2 MINISTERIOS -->
+            <rect x="20" y="114" width="290" height="86" rx="11" fill="#eaf6f6" stroke="#0b7274" stroke-width="2.2"/>
+            <text x="36" y="137" font-size="11.5" font-weight="800" fill="#0b7274">MINISTERIO PÚBLICO FISCAL</text>
+            <g class="mem-item"><text x="36" y="162" font-size="15.5" font-weight="900" fill="#1c354a">Fiscalías Civiles</text><rect class="mem-mask" x="34" y="145" width="142" height="22"/></g>
+            <text x="36" y="185" font-size="11.5" fill="#355066">(¡No confundir con Asesorías NNA!)</text>
+
+            <rect x="20" y="226" width="290" height="118" rx="11" fill="#f3effa" stroke="#7354a5" stroke-width="2.2"/>
+            <text x="36" y="250" font-size="11.5" font-weight="800" fill="#7354a5">MP DEFENSA Y PUPILAR</text>
+            <g class="mem-item"><text x="36" y="276" font-size="13.5" font-weight="800" fill="#1c354a">1. Co-defensores de Familia</text><rect class="mem-mask" x="52" y="261" width="194" height="19"/></g>
+            <g class="mem-item"><text x="36" y="302" font-size="13.5" font-weight="800" fill="#1c354a">2. Asesorías de NNA</text><rect class="mem-mask" x="52" y="287" width="146" height="19"/></g>
+            <text x="36" y="324" font-size="11.5" fill="#355066">y Personas Cap. Restringida (art. 103 CCCN)</text>
+
+            <!-- CENTRO: INSTANCIAS -->
+            <rect x="420" y="110" width="234" height="58" rx="11" fill="#ffffff" stroke="#285dab" stroke-width="2"/>
+            <text x="537" y="134" text-anchor="middle" font-size="12" font-weight="800" fill="#536c7d">2ª INSTANCIA</text>
+            <g class="mem-item"><text x="537" y="154" text-anchor="middle" font-size="13" font-weight="800" fill="#285dab">Cámara de Familia y VF</text><rect class="mem-mask" x="456" y="140" width="162" height="18"/></g>
+
+            <rect x="420" y="206" width="234" height="78" rx="11" fill="#f3effa" stroke="#7354a5" stroke-width="2.4"/>
+            <text x="537" y="230" text-anchor="middle" font-size="13" font-weight="800" fill="#1c354a">1ª INSTANCIA FAMILIA</text>
+            <text x="537" y="250" text-anchor="middle" font-size="12" fill="#355066">GEJUAF + Juzg. Unipersonales</text>
+            <text x="537" y="269" text-anchor="middle" font-size="11.5" fill="#536c7d">+ Paz residual (2ª y 3ª Circ.)</text>
+
+            <rect x="420" y="326" width="234" height="62" rx="11" fill="#ffffff" stroke="#b9cbda" stroke-width="2"/>
+            <text x="537" y="350" text-anchor="middle" font-size="11.5" font-weight="800" fill="#536c7d">INSTANCIA PREVIA OBLIGATORIA</text>
+            <g class="mem-item"><text x="537" y="372" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0b7274">Cuerpo de Mediadores (art. 23)</text><rect class="mem-mask" x="442" y="358" width="190" height="18"/></g>
+
+            <!-- DER: OFICINA PROFESIONALES + 5 AUXILIARES -->
+            <rect x="786" y="96" width="474" height="68" rx="11" fill="#fff8e6" stroke="#9a6e14" stroke-width="2.4"/>
+            <text x="802" y="119" font-size="11.5" font-weight="800" fill="#9a6e14">⚡ REGISTRO DE ABOGADOS/AS DEL NIÑO (NO es del MPD)</text>
+            <g class="mem-item"><text x="802" y="144" font-size="13.5" font-weight="800" fill="#1c354a">Lo lleva: Oficina de Profesionales de la SCJ (Res. 35.565)</text><rect class="mem-mask" x="862" y="129" width="248" height="20"/></g>
+
+            <rect x="786" y="182" width="474" height="208" rx="11" fill="#ffffff" stroke="#7354a5" stroke-width="2"/>
+            <text x="802" y="206" font-size="11.5" font-weight="800" fill="#7354a5">LOS 5 ORGANISMOS AUXILIARES (DEPENDEN DE LA SCJM)</text>
+            <g class="mem-item"><text x="802" y="236" font-size="13" fill="#1c354a"><tspan font-weight="800">1. CAI + Eq. VF:</tspan> <tspan font-weight="700" fill="#285dab">área médica, psicología y trabajo social</tspan></text><rect class="mem-mask" x="904" y="221" width="268" height="19"/></g>
+            <g class="mem-item"><text x="802" y="266" font-size="13" fill="#1c354a"><tspan font-weight="800">2. RPA (Adopción):</tspan> sede <tspan font-weight="700">Ciudad Mendoza</tspan> + deleg. <tspan font-weight="700">San Rafael</tspan></text><rect class="mem-mask" x="954" y="251" width="248" height="19"/></g>
+            <text x="802" y="296" font-size="13" fill="#1c354a"><tspan font-weight="800">3. Cuerpo de Mediadores:</tspan> instancia previa obligatoria (art. 23)</text>
+            <g class="mem-item"><text x="802" y="326" font-size="13" fill="#1c354a"><tspan font-weight="800">4. Abogados Ad-Hoc:</tspan> honorarios a cargo del <tspan font-weight="800" fill="#a63749">Poder Judicial</tspan></text><rect class="mem-mask" x="1082" y="311" width="104" height="19"/></g>
+            <text x="802" y="356" font-size="13" fill="#1c354a"><tspan font-weight="800">5. Registro Personas de Apoyo:</tspan> para capacidad restringida</text>
+            <text x="802" y="378" font-size="11.5" fill="#536c7d">4 procesos Ley 9120: ordinario por audiencias · abreviado · urgente · especiales</text>
+
+            <!-- FLECHAS -->
+            <path d="M 537 326 L 537 288" stroke="#285dab" stroke-width="2.2" fill="none" marker-end="url(#fa-blue)"/>
+            <path d="M 537 206 L 537 172" stroke="#285dab" stroke-width="2.2" fill="none" marker-end="url(#fa-blue)"/>
+            <path d="M 537 110 L 537 72" stroke="#285dab" stroke-width="2.2" fill="none" marker-end="url(#fa-blue)"/>
+            <path d="M 310 156 C 365 156, 365 230, 416 230" stroke="#0b7274" stroke-width="2.2" stroke-dasharray="5 4" fill="none" marker-end="url(#fa-teal)"/>
+            <path d="M 310 284 C 365 284, 365 258, 416 258" stroke="#7354a5" stroke-width="2.2" stroke-dasharray="5 4" fill="none" marker-end="url(#fa-purp)"/>
+            <path d="M 820 42 L 1020 42 L 1020 92" stroke="#9a6e14" stroke-width="2.4" fill="none" marker-end="url(#fa-gold)"/>
+            <path d="M 730 68 L 730 240 L 782 240" stroke="#7354a5" stroke-width="2.2" fill="none" marker-end="url(#fa-purp)"/>
+            <path d="M 786 260 L 658 260" stroke="#7354a5" stroke-width="2.2" stroke-dasharray="5 4" fill="none" marker-end="url(#fa-purp)"/>
+          </svg>
+        </div>
+      </article>
+
+      <!-- CIRCUITO B: PENAL JUVENIL -->
+      <article class="flow-card">
+        <div class="flow-card-head">
+          <h2>Circuito B · Recorrido Completo del Fuero Penal Juvenil</h2>
+          <span class="flow-tag">LeD Penal Juvenil (SIEMPRE PRIVADO) · Ley 27.801 + Ley 9735</span>
+        </div>
+        <div class="canvas-shell flow-scroll" style="padding: 10px;">
+          <svg viewBox="0 0 1280 264" style="min-width: 920px;" aria-label="Circuito del Fuero Penal Juvenil">
+            <defs>
+              <marker id="pj-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#1c354a"/></marker>
+              <marker id="pj-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#a63749"/></marker>
+              <marker id="pj-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#226a4a"/></marker>
+            </defs>
+
+            <rect x="16" y="66" width="196" height="126" rx="11" fill="#ffffff" stroke="#1c354a" stroke-width="2"/>
+            <text x="114" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#536c7d">1. PUNIBILIDAD</text>
+            <g class="mem-item"><text x="114" y="116" text-anchor="middle" font-size="16" font-weight="900" fill="#1c354a">14 a 18 años</text><rect class="mem-mask" x="56" y="99" width="116" height="22"/></g>
+            <text x="114" y="137" text-anchor="middle" font-size="11.5" fill="#536c7d">(hasta 0 hs. día 18)</text>
+            <text x="114" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#1c354a">Todos los delitos</text>
+            <text x="114" y="178" text-anchor="middle" font-size="11" fill="#536c7d">(incl. leves y tentados)</text>
+
+            <rect x="252" y="66" width="212" height="126" rx="11" fill="#fff8e6" stroke="#9a6e14" stroke-width="2.2"/>
+            <text x="358" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#9a6e14">2. DETENCIÓN PROVISORIA</text>
+            <g class="mem-item"><text x="358" y="116" text-anchor="middle" font-size="16" font-weight="900" fill="#1c354a">UPANA</text><rect class="mem-mask" x="320" y="99" width="76" height="22"/></g>
+            <text x="358" y="137" text-anchor="middle" font-size="11.5" fill="#355066">Solo detención temporaria</text>
+            <g class="mem-item"><text x="358" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c354a">G. Cruz · S. Rafael · Alvear · Junín</text><rect class="mem-mask" x="264" y="149" width="188" height="17"/></g>
+            <text x="358" y="180" text-anchor="middle" font-size="11" fill="#536c7d">(Min. Seguridad y Justicia)</text>
+
+            <rect x="504" y="24" width="234" height="96" rx="11" fill="#edf3fc" stroke="#285dab" stroke-width="2.2"/>
+            <text x="621" y="47" text-anchor="middle" font-size="11" font-weight="800" fill="#285dab">3. 1ª INSTANCIA (UNIPERSONAL)</text>
+            <g class="mem-item"><text x="621" y="72" text-anchor="middle" font-size="14.5" font-weight="900" fill="#1c354a">7 Juzgados P. Juveniles</text><rect class="mem-mask" x="534" y="56" width="174" height="20"/></g>
+            <text x="621" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#1c354a">3 (1ª) · 2 (2ª) · 1 (3ª) · 1 (4ª)</text>
+            <text x="621" y="110" text-anchor="middle" font-size="11" fill="#536c7d">+ Malargüe multifuero</text>
+
+            <rect x="504" y="144" width="234" height="96" rx="11" fill="#ffffff" stroke="#b9cbda" stroke-width="1.8"/>
+            <text x="621" y="167" text-anchor="middle" font-size="11" font-weight="800" fill="#536c7d">MINISTERIOS ESPECIALIZADOS</text>
+            <text x="621" y="189" text-anchor="middle" font-size="12" font-weight="700" fill="#1c354a">Fiscalías Menores + Def. P.J.</text>
+            <g class="mem-item"><text x="621" y="210" text-anchor="middle" font-size="11.5" fill="#355066">Adultos: solo si participan</text><rect class="mem-mask" x="526" y="197" width="190" height="32"/></g>
+            <text x="621" y="226" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c354a">mayores y menores juntos</text>
+
+            <rect x="780" y="66" width="212" height="126" rx="11" fill="#edf3fc" stroke="#285dab" stroke-width="2.2"/>
+            <text x="886" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#285dab">4. JUICIO (3 JUECES)</text>
+            <text x="886" y="115" text-anchor="middle" font-size="14.5" font-weight="900" fill="#1c354a">2 Tribunales P.J.</text>
+            <g class="mem-item"><text x="886" y="144" text-anchor="middle" font-size="12.5" font-weight="800" fill="#285dab">Mendoza: 1ª + 3ª Circ.</text><rect class="mem-mask" x="810" y="130" width="152" height="18"/></g>
+            <g class="mem-item"><text x="886" y="170" text-anchor="middle" font-size="12.5" font-weight="800" fill="#a63749">S. Rafael: 2ª + 4ª Circ.</text><rect class="mem-mask" x="810" y="156" width="152" height="18"/></g>
+
+            <rect x="1038" y="22" width="224" height="98" rx="11" fill="#fdf0f2" stroke="#a63749" stroke-width="2.2"/>
+            <text x="1150" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#a63749">5A. PRIVACIÓN INSTITUC.</text>
+            <g class="mem-item"><text x="1150" y="69" text-anchor="middle" font-size="14" font-weight="900" fill="#1c354a">Dirección Internación</text><rect class="mem-mask" x="1066" y="53" width="168" height="20"/></g>
+            <text x="1150" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#a63749">(«Ex COSE»)</text>
+            <text x="1150" y="108" text-anchor="middle" font-size="11" fill="#536c7d">Único lugar institucional</text>
+
+            <rect x="1038" y="142" width="224" height="98" rx="11" fill="#ebf7f1" stroke="#226a4a" stroke-width="2.2"/>
+            <text x="1150" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#226a4a">5B. MEDIDAS ALTERNATIVAS</text>
+            <g class="mem-item"><text x="1150" y="189" text-anchor="middle" font-size="13.5" font-weight="900" fill="#1c354a">Dir. Medidas Alternativas</text><rect class="mem-mask" x="1058" y="174" width="184" height="19"/></g>
+            <text x="1150" y="210" text-anchor="middle" font-size="11.5" fill="#355066">Proyecto de vida y penas</text>
+            <text x="1150" y="227" text-anchor="middle" font-size="11.5" fill="#355066">no privativas de libertad</text>
+
+            <path d="M 212 129 L 248 129" stroke="#1c354a" stroke-width="2.4" fill="none" marker-end="url(#pj-ink)"/>
+            <path d="M 464 129 C 484 129, 484 72, 500 72" stroke="#1c354a" stroke-width="2.4" fill="none" marker-end="url(#pj-ink)"/>
+            <path d="M 621 144 L 621 124" stroke="#536c7d" stroke-width="1.8" stroke-dasharray="4 3" fill="none" marker-end="url(#pj-ink)"/>
+            <path d="M 738 72 C 758 72, 758 129, 776 129" stroke="#1c354a" stroke-width="2.4" fill="none" marker-end="url(#pj-ink)"/>
+            <path d="M 992 114 C 1015 114, 1015 72, 1034 72" stroke="#a63749" stroke-width="2.4" fill="none" marker-end="url(#pj-red)"/>
+            <path d="M 992 146 C 1015 146, 1015 190, 1034 190" stroke="#226a4a" stroke-width="2.4" fill="none" marker-end="url(#pj-ok)"/>
+          </svg>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="page-foot">
+  <span>Estructura Visual Interactiva · 100% offline · Auditada sobre Módulos 1 y 2 oficiales SCJM 2026.</span>
+  <span><a href="index.html">Cuaderno</a> · <a href="hoja-de-oro.html">Hoja de Oro</a> · <a href="memoria.html">Mapas y tarjetas</a> · <a href="taller.html">Taller</a></span>
+</footer>
+
+<script src="estructura.js?v=20261205"></script>
+</body>
+</html>
