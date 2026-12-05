@@ -3,218 +3,290 @@
 (function () {
   const PDF_M1 = 'biblioteca/2026/programa/Concurso-Ingreso-2026-SCJM-Modulo-1-Organizacion-del-Estado-Material-de-Estudio.pdf';
   const PDF_M2 = 'biblioteca/2026/programa/Concurso-Ingreso-2026-SCJM-Modulo-2-El-Poder-Judicial-de-Mendoza-Material-de-Estudio.pdf';
+  const PDF_9423 = 'biblioteca/2026/referencias/Ley-9423.pdf';
 
   const NODE_DATA = {
     scjm: {
-      badge: 'Cúpula · M1 págs. 26–30',
+      badge: 'Cúpula · Art. 143–144 C.M. · Ley 9423 · M1 págs. 26–30',
       title: 'Suprema Corte de Justicia de Mendoza (SCJM)',
       items: [
-        ['Composición (art. 143 C.M.)', 'Mínimo 7 miembros (sin límite máximo) + 1 Procurador General. Designados por el Gobernador con acuerdo del Senado.'],
-        ['Función Administrativa y Superintendencia', 'Cabeza del PJ, potestad disciplinaria, reglamentos internos, nombramiento de empleados, licencias, ferias, matrícula (abogados, escribanos, procuradores, peritos) y jurisdicción voluntaria.'],
-        ['Función Jurisdiccional y Dirimente (Ley 9423)', 'Jurisdiccional: constitucionalidad, conflictos de poderes/tribunales, contencioso-administrativo en única instancia, pena capital en pleno, cárceles, recursos y queja. Dirimente: prudencial (no jurisdiccional), solución gradual bajo buena fe.']
+        ['Composición y asiento (art. 143 C.M. y art. 1 Ley 9423)', 'Mínimo 7 miembros (sin límite máximo en la C.M.; la Ley 9423 fija 7 ministros) + 1 Procurador General. Competencia en toda la provincia con asiento en la Ciudad de Mendoza. Designación: Gobernador con acuerdo del Senado.'],
+        ['1) Función Administrativa y de Superintendencia', 'Cabeza del Poder Judicial: facultades disciplinarias sobre magistrados, funcionarios y empleados; dicta Reglamento Interno y General; nombra empleados; otorga licencias y ferias; lleva matrícula de abogados, escribanos, procuradores y peritos; ejerce «jurisdicción voluntaria» (sucesiones, partidas, certificaciones).'],
+        ['2) Función Jurisdiccional (art. 144 C.M. y art. 2 Ley 9423)', 'Inconstitucionalidad (originaria o apelación); conflictos entre poderes públicos, tribunales o municipalidades; causas contencioso-administrativas en única instancia; juicio por jurados; incidencia colectiva; pena capital en pleno y reducción de penas; jurisdicción exclusiva en régimen interno de cárceles; recursos y queja por retardo.'],
+        ['3) Función Dirimente (M1 pág. 29)', 'Naturaleza prudencial (NO jurisdiccional): busca resolver conflictos de modo gradual sin arbitrariedad y aplicando sus decisiones bajo el criterio de buena fe.'],
+        ['Soporte Interno (art. 11 Ley 9423)', 'Cuenta con 2 Secretarías Judiciales (una de competencia originaria y otra de apelación/revisión extraordinaria), una Oficina de Gestión instrumental y el/la Administrador/a General.']
       ],
-      trap: 'A diferencia de la CSJN (la CN no fija número; Ley 26.183 fija 5), la Constitución de Mendoza SÍ fija un mínimo de 7 miembros.',
-      links: [{ label: 'PDF M1 pág. 28 ↗', href: PDF_M1 + '#page=28' }, { label: 'Hoja de Oro M1 ↗', href: 'hoja-de-oro.html#mod1' }]
+      trap: 'A diferencia de la CSJN (la CN no fija número; Ley 26.183 fija 5), la Constitución de Mendoza SÍ fija un mínimo de 7 miembros. Los reglamentos salen como Acordadas y los actos particulares como Resoluciones (ambos en Boletín Oficial, art. 6 Ley 9423).',
+      links: [
+        { label: 'PDF M1 pág. 28 ↗', href: PDF_M1 + '#page=28' },
+        { label: 'Ley 9423 completa ↗', href: PDF_9423 },
+        { label: 'Hoja de Oro M1 ↗', href: 'hoja-de-oro.html#mod1' }
+      ]
     },
     salas: {
-      badge: 'Salas · Ingreso y Remoción · M1 págs. 27–30',
-      title: 'Salas I, II y III · Designación y Remoción',
+      badge: 'Salas (Ley 9423) · Ingreso y Remoción · M1 págs. 27–30',
+      title: 'Pleno, Colegio de Jueces, Sala Administrativa y Remoción',
       items: [
-        ['Sala Tercera (Acordadas)', 'Dicta las acordadas reglamentarias que fijan el funcionamiento interno de todas las dependencias del Poder Judicial.'],
-        ['Remoción SCJM: Juicio Político', '4 causales en Mendoza: mal desempeño, delito en funciones, crímenes comunes y desorden de conducta. Cualquier habitante en plenitud de derechos civiles puede acusar ante Diputados.'],
-        ['Inferiores: Consejo + Jury', 'Ingreso: Consejo de la Magistratura (terna vinculante de 3) → Gobernador → Senado en sesión pública. Remoción: Jury de Enjuiciamiento (SCJM + igual n.º senadores + igual n.º diputados).']
+        ['¿Cómo se dividen los 7 Ministros? (Ley 9423)', 'La Ley 9423 derogó la vieja Ley 4.969 (donde existían Sala I Civil/Comercial y Sala II Penal/Laboral fijas). Hoy los 7 ministros trabajan en 3 modalidades: en Pleno (los 7), en Colegio de Jueces/zas (salas sorteadas de 3) y en la Sala Administrativa (3 autoridades).'],
+        ['Sala Administrativa — «Sala Tercera» (arts. 3–6 Ley 9423 y M1 pág. 27)', 'Integrada por la Presidencia + Vicepresidencia 1ª + Vicepresidencia 2ª (duran 2 años, reelegibles; Presidencia elegida por 2/3 en 2 rondas o mayoría simple en 3ª). Dicta Acordadas reglamentarias de oficinas, nombra funcionarios/empleados, fija ferias/asuetos, atiende quejas por retardo, ejerce facultad disciplinaria, controla presupuesto/RRHH/matrículas y resuelve recursos contra el Administrador General.'],
+        ['Salas Jurisdiccionales — Colegio de Jueces/zas (arts. 7–8 Ley 9423)', 'Para toda causa que no corresponda al Pleno, al ingresar se sortean de modo auditable 3 de los 7 ministros para formar la Sala de esa causa (el 1.º sorteado dirige el proceso y marca el orden de votos). Las subrogancias también se cubren por sorteo.'],
+        ['Tribunal en Pleno y Sentencia Plenaria (arts. 2, 9 y 10 Ley 9423)', 'Los 7 ministros deciden en Pleno (mayoría simple) en inconstitucionalidad, conflictos de poderes/municipios, causas de jurados, reglamentos e incidencia colectiva. Pueden convocar a Pleno o Plenario (para unificar doctrina) 2 miembros de la sala sorteada o 3 ministros.'],
+        ['Ingreso y Remoción de Magistrados (M1 págs. 27 y 30)', '• SCJM: Gobernador + Senado. Remoción por Juicio Político con 4 causales (mal desempeño, delito en funciones, crímenes comunes y desorden de conducta); cualquier habitante en plenitud de derechos civiles puede acusar ante Diputados.\n• Inferiores (1ª inst. y Cámaras): Consejo de la Magistratura (terna vinculante de 3) → Gobernador → Senado en sesión pública. Remoción: Jury de Enjuiciamiento (SCJM + igual n.º senadores + igual n.º diputados).']
       ],
-      trap: 'No confundas Juicio Político (ministros de la SCJM) con Jury de Enjuiciamiento (jueces de 1ª instancia y Cámaras provinciales).',
-      links: [{ label: 'PDF M1 pág. 27 ↗', href: PDF_M1 + '#page=27' }]
+      trap: 'No mezcles: las salas jurisdiccionales hoy son por sorteo de 3 ministros (Colegio de Jueces), mientras la Sala Administrativa / Sala Tercera (Presidencia + Vices 1ª y 2ª, mandato 2 años) maneja la administración y acordadas reglamentarias. Y recordá: Juicio Político = SCJM; Jury de Enjuiciamiento = jueces inferiores.',
+      links: [
+        { label: 'Ley 9423 completa ↗', href: PDF_9423 },
+        { label: 'PDF M1 pág. 27 ↗', href: PDF_M1 + '#page=27' },
+        { label: 'PDF M1 pág. 30 ↗', href: PDF_M1 + '#page=30' }
+      ]
     },
     depscj: {
-      badge: 'Dependencias Directas SCJ · M2 pág. 69 · M4 pág. 9',
+      badge: 'Dependencias Directas SCJ · M2 pág. 69 · M4 págs. 9–10',
       title: 'Oficinas Directas de la SCJM',
       items: [
-        ['Oficina de Profesionales de la SCJ', 'Lleva el Registro de Abogados/as del Niño (reglamentado por Resolución de Presidencia N.º 35.565).'],
-        ['Dirección de la Mujer, Género y Diversidad', '«Dra. Carmen María Argibay»: órgano de aplicación del Protocolo contra Violencia Laboral (Acordada 30.979).']
+        ['Oficina de Profesionales de la SCJ (M2 pág. 69)', 'Lleva el Registro de Abogados/as del Niño (reglamentado por Resolución de Presidencia N.º 35.565), que garantiza asistencia técnica letrada autónoma al NNA (art. 12 CIDN, art. 26 CCCN y art. 20 3.º párr. CPFyVF).'],
+        ['Dirección de la Mujer, Género y Diversidad «Dra. Carmen María Argibay»', 'Órgano de aplicación del Protocolo de Prevención y Actuación contra la Violencia Laboral (Acordada 30.979, 08/03/2023, Convenio 190 OIT). Abarca a todo el personal y profesionales externos, presencial y remoto, en las 4 Circunscripciones.'],
+        ['Reglas del Protocolo Acordada 30.979', 'Sin abogado obligatorio; exige Acta de Consentimiento Informado (Anexo I); NO admite denuncias anónimas ni colectivas sin firma individual; divulgar datos = falta grave. Resguardo: separación de espacios, trabajo remoto/traslado, licencias (Leyes 9263 y 5811) y compulsas con conformidad.'],
+        ['Otras oficinas bajo la Sala Administrativa (Ley 9423)', 'Delegaciones Administrativas en las 4 Circunscripciones, Oficina de Matrículas Profesionales, Direcciones de Registros Públicos y Archivo Notarial y Judicial.']
       ],
       trap: 'El Registro de Abogados/as del Niño NO lo lleva el Ministerio Público de la Defensa y Pupilar: lo lleva la Oficina de Profesionales de la SCJ.',
-      links: [{ label: 'PDF M2 pág. 69 ↗', href: PDF_M2 + '#page=69' }]
+      links: [
+        { label: 'PDF M2 pág. 69 ↗', href: PDF_M2 + '#page=69' },
+        { label: 'Hoja de Oro M4 ↗', href: 'hoja-de-oro.html#mod4' }
+      ]
     },
     contencioso: {
-      badge: 'Instancia Única · M1 pág. 29 · M2 pág. 77',
+      badge: 'Instancia Única · Art. 144 C.M. · M1 pág. 29 · M2 pág. 77',
       title: 'Empleo Público y Contencioso-Administrativo',
       items: [
-        ['Por qué va directo a la SCJM', 'En Mendoza no existe un fuero contencioso-administrativo de primera instancia.'],
-        ['Requisito previo', 'Previa denegación expresa o tácita de la autoridad administrativa competente, la SCJM decide la causa contencioso-administrativa en única instancia (art. 144 C.M.).']
+        ['¿Por qué va directo a la SCJM?', 'Porque en la Provincia de Mendoza NO existe un fuero contencioso-administrativo de primera instancia ni cámaras contencioso-administrativas.'],
+        ['Competencia en única instancia (art. 144 C.M.)', 'La SCJM decide las causas contencioso-administrativas en instancia única (incluidos los reclamos laborales de empleados públicos provinciales o municipales, regidos por el Estatuto del Empleado Público, Dec. Ley 560/73 modif. Ley 9665).'],
+        ['Requisito previo obligatorio', 'Debe existir denegación previa —expresa o tácita (por silencio)— de la autoridad administrativa competente (agotamiento de la vía administrativa).'],
+        ['Reclamos contra reglamentos (art. 2 Ley 9423)', 'Las acciones procesales administrativas referidas a reclamos contra reglamentos (art. 187 LPA) son competencia del Tribunal en Pleno (los 7 ministros).']
       ],
-      trap: 'Los reclamos de empleo público provincial NO tramitan ante las Cámaras Laborales: van directo ante la SCJM.',
-      links: [{ label: 'PDF M2 pág. 77 ↗', href: PDF_M2 + '#page=77' }]
+      trap: 'Los juicios de empleo público NO van a las Cámaras Laborales ni pasan por OCL: tras agotar la vía administrativa, entran directo ante la SCJM en única instancia.',
+      links: [
+        { label: 'PDF M1 pág. 29 ↗', href: PDF_M1 + '#page=29' },
+        { label: 'PDF M2 pág. 77 ↗', href: PDF_M2 + '#page=77' }
+      ]
     },
     mpf: {
-      badge: 'Ley 8008 · M1 págs. 27–28 · M2 págs. 65 y 104',
+      badge: 'Ley 8008 · M1 págs. 27–28 · M2 págs. 65, 94 y 104',
       title: 'Ministerio Público Fiscal (MPF)',
       items: [
-        ['Autoridad máxima', 'Procurador General (designado por PE con acuerdo del Senado; inamovible mientras dure buena conducta). Defiende la legalidad y los intereses generales de la sociedad.'],
-        ['En Fuero de Familia', 'Está conformado por las Fiscalías Civiles del Poder Judicial.'],
-        ['En Penal y Penal Juvenil', 'Penal adultos: Unidades Fiscales (investigan y acusan). Penal Juvenil: Fiscalías Penales de Menores (adultos solo si participan mayores y menores en un mismo hecho).']
+        ['Misión y Autoridad Máxima (Ley 8008)', 'Defiende la legalidad, los intereses generales de la sociedad y el debido proceso legal. Ejercido por el Procurador General (designado por el Gobernador con acuerdo del Senado; inamovible mientras dure buena conducta).'],
+        ['Actuación en Fuero de Familia (M2 pág. 65)', 'Conformado por las Fiscalías Civiles del Poder Judicial.'],
+        ['Actuación en Fuero Penal (M2 pág. 94)', 'Impulsa la persecución penal e investiga los delitos en el sistema acusatorio (separación estricta: el MPF investiga y acusa, el juez juzga). En violencia de género con retractación (Res. PG 437/2018), tiene impulso de oficio obligatorio en delitos de acción pública.'],
+        ['Actuación en Penal Juvenil (M2 pág. 104)', 'Intervienen las Fiscalías Penales de Menores especializadas. Las fiscalías de adultos SOLO intervienen si en un mismo hecho se investiga participación criminal conjunta de mayores y menores de edad.']
       ],
-      trap: 'En Familia el MPF son las Fiscalías Civiles — nunca las confundas con las Asesorías de NNA (que son del MPD y Pupilar).',
-      links: [{ label: 'PDF M1 pág. 27 ↗', href: PDF_M1 + '#page=27' }, { label: 'PDF M2 pág. 65 ↗', href: PDF_M2 + '#page=65' }]
+      trap: 'En Familia el MPF son las Fiscalías Civiles — nunca las confundas con las Asesorías de NNA (que son del Ministerio Público de la Defensa y Pupilar).',
+      links: [
+        { label: 'PDF M1 pág. 27 ↗', href: PDF_M1 + '#page=27' },
+        { label: 'PDF M2 pág. 65 ↗', href: PDF_M2 + '#page=65' }
+      ]
     },
     mpd: {
       badge: 'Ley 8928 · M1 pág. 28 · M2 págs. 65 y 104',
       title: 'Ministerio Público de la Defensa y Pupilar',
       items: [
-        ['Autoridad máxima', 'Defensor/a General (PE con acuerdo del Senado). Permanece 5 años en funciones y puede ser confirmado/a.'],
-        ['En Fuero de Familia', 'Conformado por el Cuerpo de Co-defensores de Familia y las Asesorías de NNA y Personas con Capacidad Restringida (pata Pupilar, art. 103 CCCN, participación necesaria).'],
-        ['En Penal Juvenil', 'Defensores/as Penales Juveniles especializados en toda la provincia (distintos de los defensores de adultos).']
+        ['Misión y Autoridad Máxima (Ley 8928)', 'Asistencia técnico-jurídica para garantizar el acceso a la justicia de las personas en situación de vulnerabilidad. Cabeza: Defensor/a General (PE con acuerdo del Senado; dura 5 años y puede ser confirmado/a por el Gobernador con acuerdo del Senado).'],
+        ['Pata de Defensa en Familia (M2 pág. 65)', 'Cuerpo de Co-defensores de Familia: brindan patrocinio y defensa técnica a personas en procesos familiares y de violencia familiar.'],
+        ['Pata Pupilar en Familia (art. 103 CCCN)', 'Asesorías de Niños, Niñas y Adolescentes y Personas con Capacidad Restringida: su participación es NECESARIA (directa o complementaria) siempre que se discutan derechos de NNA o personas con capacidad restringida.'],
+        ['Defensa en Penal y Penal Juvenil (M2 pág. 104)', 'Defensores Oficiales en causas penales de adultos y Defensores/as Penales Juveniles especializados (funcionarios distintos a los de adultos) presentes en toda la provincia.']
       ],
-      trap: 'El Defensor General dura 5 años (confirmable). Y el Registro de Abogados del Niño NO depende del MPD, sino de la Oficina de Profesionales de la SCJ.',
-      links: [{ label: 'PDF M1 pág. 28 ↗', href: PDF_M1 + '#page=28' }]
+      trap: 'El Defensor General dura 5 años (confirmable), a diferencia del Procurador General y jueces. Y el Registro de Abogados del Niño NO depende del MPD, sino de la Oficina de Profesionales de la SCJ.',
+      links: [
+        { label: 'PDF M1 pág. 28 ↗', href: PDF_M1 + '#page=28' },
+        { label: 'PDF M2 pág. 65 ↗', href: PDF_M2 + '#page=65' }
+      ]
     },
     'cam-civil': {
-      badge: '2ª Instancia · M2',
-      title: 'Cámaras de Apelaciones Civiles',
+      badge: '2ª Instancia · CPCCyT · M2',
+      title: 'Cámaras de Apelaciones Civiles, Comerciales, Minas, Paz y Tributario',
       items: [
-        ['Función', 'Revisan en segunda instancia las sentencias y resoluciones apelables dictadas por Juzgados Civiles, de Paz, Tributarios y Concursales.'],
-        ['Recurso posterior', 'Sus decisiones definitivas pueden ser recurridas por vía extraordinaria ante la SCJM.']
+        ['Función y Alcance', 'Constituyen la segunda instancia revisora de las sentencias y autos apelables dictados por los Juzgados Civiles y Comerciales (GEJUAS), Juzgados de Paz Letrados, Juzgados Tributarios y Juzgados Concursales.'],
+        ['Doble Instancia Garantizada', 'A diferencia del Fuero Laboral (que nace en Cámara y es instancia única), en Civil, Paz, Tributario y Concursal existe revisión ordinaria ante Cámara antes de los recursos extraordinarios ante la SCJM.'],
+        ['Plazo de apelación especial en Apremio', 'En el proceso tributario (apremio), la apelación contra la sentencia debe interponerse en 3 días (M2 pág. 48).']
       ],
-      trap: 'A diferencia del Fuero Laboral (instancia única), los fueros Civil, Paz, Tributario, Concursal y Familia son de doble instancia.',
+      trap: 'Las sentencias de los juzgados de 1ª instancia civil/paz/tributario/concursal suben primero a la Cámara de Apelaciones; recién después se recurre extraordinariamente ante la SCJM.',
       links: [{ label: 'Hoja de Oro M2 ↗', href: 'hoja-de-oro.html#mod2' }]
     },
     'cam-fam': {
-      badge: '2ª Instancia · M2 pág. 64',
+      badge: '2ª Instancia · Ley 9120 · M2 pág. 64',
       title: 'Cámara de Familia y Violencia Familiar',
       items: [
-        ['Función', 'Órgano de segunda instancia que revisa las decisiones de los GEJUAF y Juzgados Unipersonales de Familia de la provincia.']
+        ['Competencia (M2 pág. 64)', 'Órgano colegiado de segunda instancia especializado que revisa por vía de apelación las resoluciones y sentencias de todos los GEJUAF y Juzgados Unipersonales de Familia y Violencia Familiar de Mendoza.'],
+        ['Especialización', 'Es una Cámara exclusiva para la materia de Familia y Violencia Familiar, separada de las Cámaras Civiles, aplicando el principio rector del interés superior del niño (art. 3 CIDN).'],
+        ['Recurso posterior', 'Sus decisiones definitivas son recurribles extraordinariamente ante la SCJM.']
       ],
-      trap: 'Es una Cámara especializada de Familia y Violencia Familiar (distinta de las Cámaras Civiles).',
+      trap: 'No confundas la Cámara de Familia y VF (2ª instancia del fuero) con las Cámaras Laborales (que actúan en instancia única sin 1ª instancia previa).',
       links: [{ label: 'PDF M2 pág. 64 ↗', href: PDF_M2 + '#page=64' }]
     },
     'trib-penal': {
-      badge: 'Juicio Oral · M2 págs. 94 y 103–104',
-      title: 'Tribunales Orales (Penal y Penal Juvenil)',
+      badge: 'Juicio Oral · M2 págs. 94–99 y 103–104',
+      title: 'Tribunales Orales (TPC Adultos y Tribunales Penales Juveniles)',
       items: [
-        ['Penal Colegiado (Adultos)', 'Tribunales Penales Colegiados (TPC). En la 4ª Circunscripción intervienen los TPC de la 1ª Circunscripción.'],
-        ['Penal Juvenil (2 Tribunales de 3 jueces)', 'Mendoza recibe causas de 1ª y 3ª Circunscripciones. San Rafael recibe causas de 2ª y 4ª Circunscripciones.']
+        ['Tribunales Penales Colegiados — TPC (Adultos)', 'Organizados como colegios de jueces (Ley 9040) junto con las OGAP. En la 4ª Circunscripción (Valle de Uco), cuando interviene TPC, actúan los TPC de la 1ª Circunscripción.'],
+        ['Juicio por Jurados en TPC (Ley 9106)', 'Juez técnico dirige el debate y da instrucciones; 12 jurados titulares + 4 suplentes emiten veredicto unánime en delitos consumados arts. 79, 79+41 bis, 80, 124, 165 y 166 inc. 1 CP + conexos. Las causas derivadas de veredicto de jurados suben al Pleno de la SCJM (art. 2 Ley 9423).'],
+        ['2 Tribunales Penales Juveniles (3 jueces c/u)', 'Pueden resolver en forma colegiada o individual. Mendoza absorbe 1ª y 3ª Circunscripciones; San Rafael absorbe 2ª y 4ª Circunscripciones.']
       ],
-      trap: '¡Cruce clásico! En Penal Adultos 4ª Circ. va a 1ª Circ.; en Penal Juvenil 4ª Circ. va a San Rafael (2ª Circ.).',
-      links: [{ label: 'PDF M2 pág. 103 ↗', href: PDF_M2 + '#page=103' }]
+      trap: '¡Cruce territorial mortal! Desde Valle de Uco (4ª Circ.): Penal Adultos (TPC) sube a 1ª Circ. (Mendoza), pero Penal Juvenil baja a 2ª Circ. (San Rafael).',
+      links: [
+        { label: 'PDF M2 pág. 95 ↗', href: PDF_M2 + '#page=95' },
+        { label: 'PDF M2 pág. 103 ↗', href: PDF_M2 + '#page=103' }
+      ]
     },
     civil: {
       badge: 'CPCCyT Ley 9001 · M2 págs. 2–52',
       title: 'Fuero Civil, Comercial, Paz y Tributario',
       items: [
-        ['Cuantía en JUS (art. 5 y 7)', 'Pequeñas Causas (Paz): ≤ 3 JUS (consumo/vecinal, gratuito). Paz Letrado: ≤ 20 JUS + desalojos, locaciones, monitorios. Civil y Comercial: > 20 JUS + amparo y hábeas data.'],
-        ['Paz Letrado Departamental', 'Suma competencia Contravencional (Ley 9099, sin patrocinio obligatorio ni defensa gratuita, fuera de lista pública), Tributario Municipal y Familia residual (art. 15 Ley 9120).'],
-        ['Plazos críticos', 'Contestación civil: 20 d. · Oposición monitorio común y apremio: 5 d. · Oposición desalojo: 15 d. · Prueba total apremio: 30 d. · Apelación apremio: 3 d.']
+        ['Competencia por Cuantía — Unidad JUS (arts. 5 y 7)', '1 JUS = 1/10 asignación básica del Juez de 1ª inst. (se fija en diciembre sobre capital nominal). Pequeñas Causas (Paz): ≤ 3 JUS (consumo/vecinal, gratuito, audiencia 15–30 d. con sentencia en el acto). Paz Letrado: ≤ 20 JUS + desalojos, locaciones, monitorios. Civil y Comercial: > 20 JUS + amparo y hábeas data.'],
+        ['Paz Letrado Departamental (Ley 8279 y 9099)', 'Suma competencia Contravencional (Ley 9099: sin patrocinio obligatorio ni defensa gratuita estatal, 5 d. prueba tras indagatoria, excluido de lista pública), Tributario Municipal y Familia residual (art. 15 Ley 9120).'],
+        ['Resoluciones y Plazos (CPCCyT)', 'Decretos: 2 d. · Autos: 10 d. · Sentencias: 30 d. · Conocimiento: contestación 20 d., audiencia inicial a 20 d. (regla gral. audiencias 5 d., final 10 d., alegatos 20 min, testigo > 13 años). Monitorio común: oposición 5 d. · Monitorio de desalojo: oposición 15 d.'],
+        ['Tributario / Apremio (arts. 246–261)', 'Boleta pago adm. ≥ 5 d. · Cautelar previa resuelve en 2 d. (caduca en 6 meses) · Oposición (10 excepciones taxativas, prohibido plantear inconstitucionalidad del tributo): 5 d. · Traslado 5 d. · Prueba total: 30 d. · Apelación: 3 d. · Ampliación traslado: 3 d. · Levantamiento tercero: vista 5 d. · Emergencia: 1 año.'],
+        ['Sistemas y Horarios', 'Iurix ADF + Portal + MEV + MeeD + SINEJ + Teams/Kenos + Bus Federal + BLSG. Horas hábiles: 7:00 a 21:00 hs. Ferias: todo enero + 10 días hábiles entre el 10 y 31 de julio. Paralización: 6 meses.']
       ],
-      trap: 'En el juicio de apremio NO puede plantearse la inconstitucionalidad del tributo y la prueba debe producirse totalmente en 30 días.',
-      links: [{ label: 'PDF M2 pág. 24 ↗', href: PDF_M2 + '#page=24' }, { label: 'PDF M2 pág. 47 ↗', href: PDF_M2 + '#page=47' }]
+      trap: 'Contestación civil = 20 d. · Oposición monitorio común y apremio = 5 d. · Oposición desalojo = 15 d. · Prueba total apremio = 30 d. · Notificación en domicilio real: traslado de demanda, comparendo/audiencias y precautorias cumplidas.',
+      links: [
+        { label: 'PDF M2 pág. 6 ↗', href: PDF_M2 + '#page=6' },
+        { label: 'PDF M2 pág. 24 ↗', href: PDF_M2 + '#page=24' },
+        { label: 'PDF M2 pág. 47 ↗', href: PDF_M2 + '#page=47' }
+      ]
     },
     concursal: {
-      badge: 'Ley 24.522 + CPCCyT arts. 359–372 · M2 págs. 52–63',
+      badge: 'Ley 24.522 + CPCCyT arts. 359–372 · M2 págs. 52–63 y 111–113',
       title: 'Fuero Concursal',
       items: [
-        ['Organización en Mendoza (pág. 62)', '1ª y 4ª Circ.: 1°, 2° y 3° Juzgados Concursales. 2ª Circ.: TGA N° 1 (San Rafael) y 3° Civil (Alvear). 3ª Circ.: 4° Juzgado Civil.'],
-        ['Rol del Síndico', 'En Preventivo vigila (el deudor conserva administración y legitimación). En Quiebra desplaza, administra y liquida (art. 110 LCQ).'],
-        ['Plazos del Gráfico de Quiebra (pág. 112)', 'Tras sentencia art. 88, el deudor puede pedir: Reposición (5 d.), Incompetencia (5 d.) y Conversión (10 d.).']
+        ['Organización en Mendoza (pág. 62)', '1ª y 4ª Circ.: 1°, 2° y 3° Juzgados de Procesos Concursales. 2ª Circ.: TGA N° 1 (San Rafael) y 3° Civil (General Alvear). 3ª Circ.: 4° Juzgado Civil. (Mendoza es una de las 5 provincias con juzgados concursales específicos junto a Córdoba, Chaco, Salta y San Juan).'],
+        ['Rol del Síndico', 'En Concurso Preventivo vigila (el deudor conserva administración y legitimación). En Quiebra hay desapoderamiento: el síndico desplaza al fallido, administra y liquida los bienes (art. 110 LCQ).'],
+        ['Concurso Preventivo (Gráfico pág. 111)', 'Prórroga requisitos: 10 d. · Apertura art. 14: 5 d. · Edictos: 5 d. (libros 2 d.) · Verificación tempestiva: 15–20 d. · Obs.: 10 d. + 48 hs síndico · Inf. Individual: 20 d. · Sentencia: 10 d. (Revisión 20 d., Dolo 90 d.) · Exclusividad: 90–120 d. (propuesta 20 d. antes) · Existencia 5 d. · Impugn. 5 d. · Homolog. 10 d. · Edicto 1 d.'],
+        ['Quiebra (Gráfico pág. 112)', 'Sentencia art. 88 → Deudor: Reposición (5 d.), Incompetencia (5 d.), Conversión (10 d.). Edictos dentro de 24 hs (5 d.). Verif. 20 d. → Inf. Indiv. 20 d. → Res. 10 d. → Inf. Gral. 20 d. (obs. 10 d. / 30 d. CDF). Inf. Final a 10 d. de última enajenación → Edictos 2 d. → Clausura → 2 años a Conclusión.'],
+        ['Concurso del Consumidor (CPCCyT, pág. 113)', 'Sin etapa verificatoria. Apertura 5 d. (suspende descuentos y acciones), edictos 5 d., conformidades 25 d. Oposición en 4 bloques de 10 d. (Oposición → Vista → Prueba → Resolución). Sistema: Iurix ADF.']
       ],
-      trap: 'Acordate del trío 5–5–10 de la Quiebra (Conversión = 10 días) y que en Concurso del Consumidor no hay etapa verificatoria (25 días conformidades).',
-      links: [{ label: 'PDF M2 pág. 62 ↗', href: PDF_M2 + '#page=62' }, { label: 'Gráfico Quiebra pág. 112 ↗', href: PDF_M2 + '#page=112' }]
+      trap: 'Trío de la Quiebra (5–5–10): Reposición 5 d., Incompetencia 5 d., Conversión 10 d. Ojo: en el gráfico oficial de Quiebra NO está impreso el plazo de 4 meses para liquidar bienes.',
+      links: [
+        { label: 'PDF M2 pág. 62 ↗', href: PDF_M2 + '#page=62' },
+        { label: 'Gráficos págs. 111–113 ↗', href: PDF_M2 + '#page=111' }
+      ]
     },
     familia: {
-      badge: 'Ley 9120 / Ley 9609 · M2 págs. 63–70',
+      badge: 'Ley 9120 / Ley 9609 (feb. 2025) · M2 págs. 63–70',
       title: 'Fuero de Familia y Violencia Familiar',
       items: [
-        ['Sistema Informático Exclusivo', 'Es el ÚNICO fuero de Mendoza que utiliza Iurix Flex (complementado por Agenda Electrónica, Portal, SINEJ y Bus Federal).'],
-        ['Organización y 4 Procesos', 'GEJUAF + Juzgados Unipersonales (departamentalizados) + Paz residual en 2ª y 3ª Circ. → 2ª Inst.: Cámara de Familia y VF. 4 procesos: ordinario por audiencias, abreviado, urgente y especiales.'],
-        ['Reforma Ley 9609 (febrero 2025)', 'Fin principal: agilizar procesos de adopción, incorporar nuevas tecnologías de notificación y priorizar protección de derechos de NNA.']
+        ['Sistema Informático Exclusivo', 'Es el ÚNICO fuero del Poder Judicial de Mendoza que utiliza Iurix Flex (junto con Agenda Electrónica, Portal de Gestión, SINEJ, Bus Federal y correo oficial).'],
+        ['Estructura Departamentalizada (M2 pág. 65)', '1ª Instancia: GEJUAF + Juzgados Unipersonales (en 1ª Circ. solo Lavalle es unipersonal; en 2ª, 3ª y 4ª hay GEJUAF en cabeceras + unipersonales en el resto) + Paz residual en 2ª y 3ª Circ. 2ª Instancia: Cámara de Familia y VF.'],
+        ['Los 4 Procesos y Reforma Ley 9609 (pág. 69)', 'Procesos: ordinario por audiencias, abreviado, urgente y especiales. Reforma Ley 9609 (feb. 2025): agilizar procesos de adopción, sumar nuevas tecnologías de notificación y priorizar protección de NNA.'],
+        ['Ministerios Públicos y Abogado del Niño', 'MPF = Fiscalías Civiles. MPD y Pupilar = Co-defensores de Familia + Asesorías de NNA y Cap. Restringida (art. 103 CCCN). Abogado/a del Niño (art. 12 CIDN / art. 26 CCCN): Registro llevado por Oficina de Profesionales de la SCJ (Res. 35.565).']
       ],
-      trap: 'MPF = Fiscalías Civiles. MPD = Co-defensores + Asesorías NNA. Abogados Ad-Hoc = paga el Poder Judicial. Registro Abogados del Niño = Oficina de Profesionales SCJ.',
-      links: [{ label: 'PDF M2 pág. 65 ↗', href: PDF_M2 + '#page=65' }, { label: 'PDF M2 pág. 69 ↗', href: PDF_M2 + '#page=69' }]
+      trap: 'Los 4 cruces más preguntados: MPF = Fiscalías Civiles; Equipo VF del CAI = médica, psicología y trabajo social; Abogados Ad-Hoc = paga el Poder Judicial; Abogado del Niño = Oficina de Profesionales SCJ.',
+      links: [
+        { label: 'PDF M2 pág. 65 ↗', href: PDF_M2 + '#page=65' },
+        { label: 'PDF M2 pág. 69 ↗', href: PDF_M2 + '#page=69' }
+      ]
     },
     laboral: {
-      badge: 'CPL · M2 págs. 70–86',
+      badge: 'CPL · Leyes 8990, 9017 y 26.844 · M2 págs. 70–86',
       title: 'Fuero Laboral (Instancia Única)',
       items: [
-        ['12 Cámaras en Instancia Única', '7 en 1ª Circ., 2 en 2ª, 2 en 3ª y 1 en 4ª. Integradas por 3 jueces (fallan en colegiada o sala unipersonal); sus sentencias solo se recurren ante la SCJM.'],
-        ['Sistema y Resoluciones', 'Iurix ADF + MECLA (sorteo y poder apud acta gratuito) + SINEJ + BNA Net + ReDAM. 4 resoluciones: Constancias, Decretos, Autos y Sentencia.'],
-        ['Plazos y Gratuidad', 'Contestación demanda: 8 días hábiles + 3 días traslado al actor. En costas, el trabajador paga todo EXCEPTO Tasa de Justicia.']
+        ['12 Cámaras en Instancia Única (M2 pág. 75)', 'Distribución: 7 en 1ª Circ., 2 en 2ª, 2 en 3ª y 1 en 4ª. Integradas por 3 jueces que fallan en forma colegiada o en sala unipersonal (en ambos casos, instancia única: solo recurrible ante la SCJM).'],
+        ['Principios, Gratuidad y Poder Apud Acta', 'Principio protectorio (3 reglas: in dubio pro operario, norma más favorable, condición más beneficiosa) + irrenunciabilidad (nulidad absoluta). Gratuidad inicial para ambas partes; en costas el trabajador paga todo EXCEPTO Tasa de Justicia. Poder apud acta: gratuito ante MECLA para un solo juicio.'],
+        ['Proceso Ordinario y 4 Resoluciones (págs. 80–83)', '4 períodos: introductorio, probatorio, discusorio y decisorio. Contestación demanda: 8 días hábiles → Traslado actor: 3 días → Audiencia Inicial indelegable (en accidentes puede anticiparse pericia médica) → Prueba (impulso compartido art. 19) → Vista de Causa + Alegatos → Sentencia. 4 resoluciones: Constancias, Decretos, Autos y Sentencia.'],
+        ['Sistemas Informáticos', 'Iurix ADF + Portal de Gestión + MECLA + SINEJ + BNA Net (fondos y transferencias) + ReDAM.']
       ],
-      trap: 'Que una Cámara Laboral falle en sala unipersonal (1 solo juez) NO cambia nada: sigue siendo instancia única recurrible solo ante la SCJM.',
-      links: [{ label: 'PDF M2 pág. 75 ↗', href: PDF_M2 + '#page=75' }]
+      trap: 'Que una Cámara Laboral falle con 1 solo juez (sala unipersonal) NO habilita apelación a otra cámara: sigue siendo instancia única recurrible solo ante la SCJM.',
+      links: [
+        { label: 'PDF M2 pág. 75 ↗', href: PDF_M2 + '#page=75' },
+        { label: 'PDF M2 pág. 83 ↗', href: PDF_M2 + '#page=83' }
+      ]
     },
     penal: {
-      badge: 'Ley 6730 · 9040 · 9106 · M2 págs. 86–101',
+      badge: 'Ley 6730 · Ley 9040 · Ley 9106 · M2 págs. 86–101',
       title: 'Fuero Penal Colegiado',
       items: [
-        ['Colegios de Jueces + OGAP', 'Sistema acusatorio (quien investiga no juzga). JPC y TPC como colegios de jueces; OGAP asume toda la gestión administrativa.'],
-        ['Juicio por Jurados (Ley 9106)', 'Delitos consumados arts. 79, 79+41 bis, 80, 124, 165, 166 inc. 1 CP + conexos. 12 titulares + 4 suplentes (18–75 años, paridad, carga pública).'],
-        ['Reglas del Debate y Cesura', 'Ni juez ni jurado pueden preguntar. Veredicto unánime (2.º estancamiento = absolución). Condena sin prisión perpetua → audiencia de cesura sin el jurado.']
+        ['Sistema Acusatorio y Colegios de Jueces', 'Separación estricta entre investigar/acusar (MPF) y juzgar (JPC y TPC). Garantías: legalidad, ley penal más benigna, inocencia, juez natural, defensa y prohibición de autoincriminación. En 4ª Circ. actúan los TPC de 1ª Circ.'],
+        ['OGAP (Ley 9040)', 'Oficina de Gestión Administrativa Penal: asume toda la administración (agenda, salas, videograbación, reemplazos de jueces, traslados, atención al público) para que los jueces se dediquen solo a resolver.'],
+        ['Juicio por Jurados (Ley 9106, págs. 96–99)', 'Delitos consumados arts. 79, 79+41 bis, 80, 124, 165 y 166 inc. 1 CP + conexos. 12 titulares + 4 suplentes (18–75 años, paridad de género, carga pública). Sorteo ≥ 48 ciudadanos → Voir Dire (4 recusaciones sin causa) → Debate (ni juez ni jurado preguntan) → Veredicto UNÁNIME (2.º estancamiento = absolución). Condena sin perpetua → audiencia de cesura sin jurado.'],
+        ['Sistemas Informáticos', 'LeD (Res. 55/2020) + Agenda Electrónica + Teams/Kenos (Protocolo Ac. 32.182) + MeeD + SINEJ.']
       ],
-      trap: 'Sistema informático: LeD (audiencias videograbadas con Teams/Kenos por Ac. 32.182). En 4ª Circ. intervienen los TPC de 1ª Circ.',
-      links: [{ label: 'PDF M2 pág. 95 ↗', href: PDF_M2 + '#page=95' }, { label: 'PDF M2 pág. 98 ↗', href: PDF_M2 + '#page=98' }]
+      trap: 'En Juicio por Jurados: ni el juez técnico ni los jurados pueden hacer preguntas en el debate; la audiencia de cesura es SIN el jurado; y el 2.º estancamiento equivale a absolución.',
+      links: [
+        { label: 'PDF M2 pág. 95 ↗', href: PDF_M2 + '#page=95' },
+        { label: 'PDF M2 pág. 98 ↗', href: PDF_M2 + '#page=98' }
+      ]
     },
     juvenil: {
-      badge: 'Ley 27.801 + Ley 9735 · M2 págs. 102–109',
+      badge: 'Ley Nac. 27.801 + Ley Prov. 9735 · M2 págs. 102–109',
       title: 'Fuero Penal Juvenil',
       items: [
-        ['Punibilidad y Sistema', '14 años hasta las 0 hs. del día que cumplen 18 (todos los delitos, incluso leves y tentados). Sistema: LeD Penal Juvenil (SIEMPRE PRIVADO).'],
-        ['7 Juzgados + 2 Tribunales', 'Juzgados unipersonales: 3 (1ª), 2 (2ª: S. Rafael y Alvear), 1 (3ª: S. Martín), 1 (4ª: Tunuyán) + Malargüe multifuero. 2 Tribunales (3 jueces): Mendoza (1ª+3ª) y San Rafael (2ª+4ª).'],
-        ['5 Principios Específicos', 'Legalidad, excepcionalidad de la privación de libertad, especialización, igualdad y no discriminación, y no regresividad.']
+        ['Punibilidad (Ley 27.801, pág. 102)', 'Adolescentes desde los 14 años hasta las cero (0) horas del día en que cumplen 18 años, por TODOS los delitos tipificados (incluso leves y tentados). En desuso la vieja expresión «penal de menores».'],
+        ['Estructura Judicial (págs. 103–104)', '• 7 Juzgados unipersonales: 3 en 1ª (Mza), 2 en 2ª (San Rafael y Alvear), 1 en 3ª (San Martín), 1 en 4ª (Tunuyán) + Malargüe multifuero.\n• 2 Tribunales Penales Juveniles (3 jueces, colegiado o individual): Mendoza (1ª y 3ª Circ.) y San Rafael (2ª y 4ª Circ.).'],
+        ['Ministerios Especializados y 5 Principios', 'Fiscalías Penales de Menores (fiscalías de adultos solo si participan mayores y menores en el mismo hecho) y Defensores Penales Juveniles especializados. 5 Principios (pág. 106): legalidad, excepcionalidad de privación de libertad, especialización, igualdad/no discriminación y no regresividad.'],
+        ['Sistema Informático (pág. 108)', 'LeD Penal Juvenil (Ac. 31.782): a diferencia del legajo de adultos, es SIEMPRE PRIVADO. Complementado por Agenda Electrónica, Teams/Kenos, MeeD y SINEJ.']
       ],
-      trap: 'Fiscalías de adultos solo intervienen si en un mismo hecho se investiga participación conjunta de mayores y menores.',
-      links: [{ label: 'PDF M2 pág. 103 ↗', href: PDF_M2 + '#page=103' }, { label: 'PDF M2 pág. 108 ↗', href: PDF_M2 + '#page=108' }]
+      trap: 'Recordá la regla del mapa: Tribunal Penal Juvenil de Mendoza atiende 1ª y 3ª; el de San Rafael atiende 2ª y 4ª. Y el legajo LeD Penal Juvenil es SIEMPRE PRIVADO.',
+      links: [
+        { label: 'PDF M2 pág. 103 ↗', href: PDF_M2 + '#page=103' },
+        { label: 'PDF M2 pág. 108 ↗', href: PDF_M2 + '#page=108' }
+      ]
     },
     'soporte-civil': {
-      badge: 'BLSG y Apremio · M2 págs. 17–20 y 43–52',
-      title: 'Mesas, BLSG Automatizado y Apremio',
+      badge: 'Notificaciones, BLSG y Apremio · M2 págs. 15–20 y 43–52',
+      title: 'Mesas, Notificaciones, BLSG Automatizado y Apremio',
       items: [
-        ['BLSG vía SINTyS (5 parámetros excluyentes)', 'Se deniega si: supera 8 SMVM, tiene ≥2 inmuebles, ≥3 automotores <7 años, aeronaves o embarcaciones → Incidente de BLSG.'],
-        ['Recaudadores Fiscales (Apremio)', 'Honorarios solo al ejecutado con tope del 20%. Hasta 2 Oficiales de Justicia Ad-Hoc + 2 Receptores Ad-Hoc, vigencia 2 años.']
+        ['BLSG Automatizado vía SINTyS (art. 96 y Ac. 32.299)', 'Consulta automática en blsg.pjm.gob.ar. Se deniega si supera cualquiera de los 5 parámetros: > 8 SMVM, ≥ 2 inmuebles, ≥ 3 automotores < 7 años, aeronaves o embarcaciones → decreto denegatorio + emplazamiento gabelas + Incidente de BLSG.'],
+        ['Notificaciones art. 68 CPCCyT (págs. 16–17)', '• Domicilio real/legal/especial: emplazamiento y traslado de demanda, citación a comparendo/audiencias, precautorias cumplidas.\n• Domicilio electrónico: conciliación, audiencia inicial y final, sentencia.\n• Domicilio procesal: todo lo del inc. 2 + admisión de prueba, alegar, dictámenes periciales, subastas y 1.ª providencia tras paralización (6 meses).'],
+        ['Recaudadores Fiscales en Apremio (págs. 50–51)', 'Honorarios solo a cargo del ejecutado con tope del 20%. Cada recaudador puede proponer hasta 2 Oficiales de Justicia Ad-Hoc y 2 Receptores Ad-Hoc, con vigencia de 2 años.'],
+        ['Herramientas Digitales Civil/Paz', 'MEV (demandas, ficha desde 31/07/97), MeeD (escritos), Portal de Gestión, SINEJ y Bus Federal (Ac. 31.732).']
       ],
-      trap: 'Notificación en domicilio real (art. 68 inc. 1): traslado de demanda, citación a comparendo/audiencias y medidas precautorias una vez cumplidas.',
-      links: [{ label: 'PDF M2 pág. 20 ↗', href: PDF_M2 + '#page=20' }]
+      trap: 'La 1.ª providencia tras 6 meses de paralización va al domicilio PROCESAL (inc. 3 ap. i), mientras el traslado de la demanda va al domicilio REAL (inc. 1 ap. a).',
+      links: [
+        { label: 'PDF M2 pág. 16 ↗', href: PDF_M2 + '#page=16' },
+        { label: 'PDF M2 pág. 20 ↗', href: PDF_M2 + '#page=20' }
+      ]
     },
     'aux-familia': {
-      badge: 'Dependencia SCJ · M2 págs. 65–67',
-      title: 'Los 5 Organismos Auxiliares de Familia',
+      badge: 'Dependencia SCJM · M2 págs. 65–67',
+      title: 'Los 5 Organismos Auxiliares de Familia (SCJ)',
       items: [
-        ['1) CAI + Equipo Especializado en VF', 'Dependiente de SCJ. El Equipo de Violencia Familiar se integra con área médica, psicología y trabajo social.'],
-        ['2) RPA · 3) Mediadores', 'RPA (Adopción): asiento en Ciudad de Mendoza + delegación en San Rafael. Cuerpo de Mediadores: previo y obligatorio (art. 23 Ley 9120).'],
-        ['4) Abogados Ad-Hoc · 5) Personas de Apoyo', 'Abogados del foro local cuyos honorarios están a cargo del Poder Judicial. Personas de Apoyo para capacidad restringida sin entorno familiar.']
+        ['1) Cuerpo Auxiliar Interdisciplinario (CAI) + Equipo VF', 'Depende de la SCJ y asiste al juez en NNA, conflictos familiares y violencia. Su Equipo Especializado en Violencia Familiar se compone de 3 áreas: área médica, psicología y trabajo social.'],
+        ['2) Registro Provincial de Adopción (RPA)', 'Depende de la SCJ; competencia en toda la provincia; asiento físico en Ciudad de Mendoza (1ª Circ.) y delegación en San Rafael. Con Coordinadora Provincial y Equipo Interdisciplinario (arts. 9–11 Ley 9120).'],
+        ['3) Cuerpo de Mediadores', 'Depende de la SCJ; actúa en forma previa a la instancia judicial buscando acuerdos consensuados. El art. 23 de la Ley 9120 fija las acciones con mediación previa y obligatoria.'],
+        ['4) Registro de Abogados Ad-Hoc · 5) Personas de Apoyo', '• Ad-Hoc: abogados del foro local inscriptos (según acordadas SCJ) para asistencia técnica en Familia/VF; sus honorarios están a cargo del Poder Judicial.\n• Personas de Apoyo: colaboran en la administración de persona y bienes de personas con capacidad restringida sin entorno familiar/socioafectivo.']
       ],
-      trap: 'Todos estos 5 organismos dependen jerárquica y funcionalmente de la SCJM.',
+      trap: 'Todos estos 5 organismos dependen jerárquica y funcionalmente de la SCJM — y recordá que el Registro de Abogados/as del Niño (figura aparte) lo lleva la Oficina de Profesionales de la SCJ.',
       links: [{ label: 'PDF M2 pág. 66 ↗', href: PDF_M2 + '#page=66' }]
     },
     'prev-laboral': {
-      badge: 'Instancias Previas · M2 págs. 76–77',
-      title: 'Los 4 Caminos Previos en Laboral',
+      badge: 'Instancias Previas Obligatorias · M2 págs. 76–77',
+      title: 'Los 4 Caminos Previos en Conflictos Laborales',
       items: [
-        ['Despido común (Ley 8990)', 'OCL obligatoria → Cámara Laboral (instancia única).'],
-        ['Accidente / Enfermedad (Ley 9017)', 'Comisión Médica SRT obligatoria (CM N° 4 Capital · CM N° 27 San Rafael; deleg. adm. San Martín y Tunuyán) → Cámara Laboral.'],
-        ['Servicio Doméstico (Ley 26.844)', 'OCL → si no concilian, Subsecretaría de Trabajo de Mendoza → Cámara Laboral SOLO en grado de apelación.']
+        ['1) Despido y reclamos laborales comunes (Ley 8990)', 'Instancia previa y obligatoria ante la Oficina de Conciliación Laboral (OCL). Si fracasa, se habilita la demanda ante la Cámara Laboral (instancia única).'],
+        ['2) Accidente de trabajo / Enfermedad profesional (Ley 9017)', 'Instancia previa obligatoria ante Comisión Médica de la SRT. En Mendoza hay 2: CM N° 4 (Ciudad de Mendoza) y CM N° 27 (San Rafael), más delegaciones administrativas en San Martín y Tunuyán.'],
+        ['3) Servicio Doméstico (Ley Nacional 26.844)', 'Primero ante la OCL → si no concilian, pasa a la Subsecretaría de Trabajo de Mendoza (que dicta resolución definitiva) → la Cámara Laboral SOLO interviene en grado de apelación.'],
+        ['4) Empleo Público Provincial', 'NO va a OCL ni a Cámara Laboral: por ser materia administrativa y no existir fuero contencioso-administrativo, se ventila directo ante la SCJM en instancia única.']
       ],
-      trap: 'En servicio doméstico la Cámara Laboral NO interviene en instancia única tras la OCL: primero resuelve la Subsecretaría de Trabajo.',
+      trap: 'En servicio doméstico (Ley 26.844) la Cámara Laboral NO es instancia única: recién interviene en apelación después de la resolución de la Subsecretaría de Trabajo.',
       links: [{ label: 'PDF M2 pág. 77 ↗', href: PDF_M2 + '#page=77' }]
     },
     ogap: {
       badge: 'Ley 9040 · M2 págs. 94–95',
       title: 'Oficinas de Gestión Administrativa Penal (OGAP)',
       items: [
-        ['Misión central', 'Separar la gestión administrativa de la función jurisdiccional para que los jueces se concentren en escuchar, controlar legalidad y resolver.'],
-        ['Funciones', 'Agenda de audiencias, organización de salas/tecnología (Teams/Kenos), asignación y reemplazo de jueces, coordinación de traslados, RRHH y atención al público.']
+        ['Principio rector (Ley 9040)', 'Consolida la separación entre función jurisdiccional (jueces) y gestión administrativa (OGAP). Los jueces actúan en colegios y se dedican exclusivamente a escuchar, controlar legalidad y resolver.'],
+        ['Funciones operativas concretas (M2 pág. 95)', '1) Administración de la agenda de audiencias; 2) Organización de salas y recursos tecnológicos (Teams/Kenos); 3) Asignación y eventual reemplazo de jueces; 4) Coordinación de traslados y logística; 5) Gestión de RRHH y materiales; 6) Atención e información al público y profesionales.']
       ],
-      trap: 'Los jueces penales ya no administran un juzgado tradicional: actúan como colegios de jueces asistidos por la OGAP.',
+      trap: 'Las solicitudes de audiencias se canalizan a la OGAP mediante la Agenda Electrónica de Audiencias, vinculada con el sistema LeD.',
       links: [{ label: 'PDF M2 pág. 95 ↗', href: PDF_M2 + '#page=95' }]
     },
     'ejec-juvenil': {
       badge: 'Circuito Ejecutivo · M2 págs. 104–105',
-      title: 'UPANA, Ex COSE y Medidas Alternativas',
+      title: 'UPANA, Ex COSE y Dirección de Medidas Alternativas',
       items: [
-        ['UPANA (Min. Seguridad y Justicia)', 'Comisarías especializadas en Godoy Cruz (ex DINAF), San Rafael, Alvear y Junín. SOLO para detención temporaria o provisoria.'],
-        ['Dirección de Internación («Ex COSE»)', 'Dependiente de la Dirección de Responsabilidad Penal Juvenil: único lugar para privación de libertad institucionalizada.'],
-        ['Dirección de Medidas Alternativas', 'Ejecuta y sigue medidas de proyecto de vida y penas no privativas de libertad.']
+        ['UPANA — Unidad de Procedimientos y Abordaje de la Niñez', 'Comisarías especializadas (dependen del Min. de Seguridad y Justicia) en Godoy Cruz (predio ex DINAF), San Rafael, General Alvear y Junín. Límite estricto: SOLO detención temporaria o provisoria de jóvenes (donde no hay, quedan en comisaría de adultos inevitablemente separados).'],
+        ['Dirección de Internación («Ex COSE»)', 'Dependiente de la Dirección General de Responsabilidad Penal Juvenil (Subsec. Infancias, Min. Educación/DGE): único establecimiento para privación de libertad institucionalizada.'],
+        ['Dirección de Medidas Alternativas a la privación de libertad', 'También dependiente de la Dir. Provincial de Responsabilidad Penal Juvenil: ejecuta y hace seguimiento de medidas alternativas de proyecto de vida o de penas no privativas dispuestas por los jueces.']
       ],
-      trap: 'Nunca pongas que las UPANA alojan condenados: solo sirven para detención temporaria/provisoria.',
+      trap: 'Nunca pongas que las UPANA alojan condenados: solo sirven para detención temporaria/provisoria; la privación institucionalizada es exclusivamente en la Dirección de Internación («Ex COSE»).',
       links: [{ label: 'PDF M2 pág. 105 ↗', href: PDF_M2 + '#page=105' }]
     }
   };

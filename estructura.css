@@ -591,6 +591,7 @@ body.memory-mode .mem-item.revealed .mem-mask {
   padding: 9px 11px;
   font-size: 13.5px;
   line-height: 1.5;
+  white-space: pre-line;
 }
 .ins-list li strong {
   display: block;
