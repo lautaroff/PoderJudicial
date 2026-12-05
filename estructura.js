@@ -159,8 +159,8 @@
       items: [
         ['¿Quién atiende Concursos y Quiebras en Mendoza? (pág. 62)', 'En casi todo el país los concursos los llevan jueces Civiles comunes; Mendoza es una de las solo 5 provincias con juzgados exclusivos (junto a Córdoba, Chaco, Salta y San Juan).\n• 1ª Circ. (Gran Mza) y 4ª Circ. (Valle de Uco): tienen 3 juzgados exclusivos en Ciudad de Mendoza (1°, 2° y 3° Juzgados de Procesos Concursales). Valle de Uco no tiene propio y va a la 1ª.\n• 2ª Circ. (Sur): no hay exclusivos; los atienden juzgados Civiles: el Tribunal de Gestión Asociada Civil N° 1 (TGA N° 1) en San Rafael y el 3° Juzgado Civil en General Alvear.\n• 3ª Circ. (Este): no hay exclusivos; los atiende el 4° Juzgado Civil (San Martín).'],
         ['Rol del Síndico', 'En Concurso Preventivo vigila (el deudor conserva administración y legitimación). En Quiebra hay desapoderamiento: el síndico desplaza al fallido, administra y liquida los bienes (art. 110 LCQ).'],
-        ['Concurso Preventivo (Gráfico pág. 111)', 'Prórroga requisitos: 10 d. · Apertura art. 14: 5 d. · Edictos: 5 d. (libros 2 d.) · Verificación tempestiva: 15–20 d. · Obs.: 10 d. + 48 hs síndico · Inf. Individual: 20 d. · Sentencia: 10 d. (Revisión 20 d., Dolo 90 d.) · Exclusividad: 90–120 d. (propuesta 20 d. antes) · Existencia 5 d. · Impugn. 5 d. · Homolog. 10 d. · Edicto 1 d.'],
-        ['Quiebra (Gráfico pág. 112)', 'Sentencia art. 88 → Deudor: Reposición (5 d.), Incompetencia (5 d.), Conversión (10 d.). Edictos dentro de 24 hs (5 d.). Verif. 20 d. → Inf. Indiv. 20 d. → Res. 10 d. → Inf. Gral. 20 d. (obs. 10 d. / 30 d. CDF). Inf. Final a 10 d. de última enajenación → Edictos 2 d. → Clausura → 2 años a Conclusión.'],
+        ['Concurso Preventivo (Gráfico pág. 111)', '• Prórroga de requisitos: 10 días · Resolución de apertura (art. 14): 5 días · Edictos: 5 días (libros: 2 días).\n• Verificación tempestiva: 15–20 días · Observaciones: 10 días (+ 48 hs del síndico) · Informe Individual: 20 días · Sentencia verificatoria: 10 días (Revisión: 20 días; Dolo: 90 días).\n• Período de exclusividad: 90–120 días (propuesta 20 días antes) → Existencia 5 días → Impugnaciones 5 días → Homologación 10 días → Edicto 1 día.'],
+        ['Quiebra (Gráfico pág. 112)', '• Tras la sentencia de quiebra (art. 88), el deudor tiene: Reposición (5 días), Incompetencia (5 días) y Conversión en concurso preventivo (10 días).\n• Edictos dentro de 24 hs (publicación 5 días). Verificación 20 días → Informe Individual 20 días → Resolución 10 días → Informe General 20 días (observaciones: 10 días / 30 días Comité).\n• Informe Final a los 10 días de la última enajenación → Edictos 2 días → Clausura → 2 años para Conclusión.'],
         ['Concurso del Consumidor (CPCCyT, pág. 113)', 'Sin etapa verificatoria. Apertura 5 d. (suspende descuentos y acciones), edictos 5 d., conformidades 25 d. Oposición en 4 bloques de 10 d. (Oposición → Vista → Prueba → Resolución). Sistema: Iurix ADF.']
       ],
       trap: 'Trío de la Quiebra (5–5–10): Reposición 5 d., Incompetencia 5 d., Conversión 10 d. Ojo: en el gráfico oficial de Quiebra NO está impreso el plazo de 4 meses para liquidar bienes.',
@@ -174,7 +174,7 @@
       title: 'Fuero de Familia y Violencia Familiar',
       items: [
         ['Sistema Informático Exclusivo', 'Es el ÚNICO fuero del Poder Judicial de Mendoza que utiliza Iurix Flex (junto con Agenda Electrónica, Portal de Gestión, SINEJ, Bus Federal y correo oficial).'],
-        ['Estructura Departamentalizada (M2 pág. 65)', '1ª Instancia: GEJUAF + Juzgados Unipersonales (en 1ª Circ. solo Lavalle es unipersonal; en 2ª, 3ª y 4ª hay GEJUAF en cabeceras + unipersonales en el resto) + Paz residual en 2ª y 3ª Circ. 2ª Instancia: Cámara de Familia y VF.'],
+        ['Estructura Departamentalizada (M2 pág. 65)', '1ª Instancia: Tribunales de Gestión Judicial Asociada de Familia y Violencia Familiar (GEJUAF) + Juzgados Unipersonales de Familia (en 1ª Circ. solo Lavalle es unipersonal) + Juzgados de Paz con competencia residual donde no hay Juzgado de Familia (2ª y 3ª Circ.).\n2ª Instancia: Cámara de Familia y Violencia Familiar.'],
         ['Los 4 Procesos y Reforma Ley 9609 (pág. 69)', 'Procesos: ordinario por audiencias, abreviado, urgente y especiales. Reforma Ley 9609 (feb. 2025): agilizar procesos de adopción, sumar nuevas tecnologías de notificación y priorizar protección de NNA.'],
         ['Ministerios Públicos y Abogado del Niño', 'MPF = Fiscalías Civiles. MPD y Pupilar = Co-defensores de Familia + Asesorías de NNA y Cap. Restringida (art. 103 CCCN). Abogado/a del Niño (art. 12 CIDN / art. 26 CCCN): Registro llevado por Oficina de Profesionales de la SCJ (Res. 35.565).']
       ],
@@ -188,10 +188,10 @@
       badge: 'CPL · Leyes 8990, 9017 y 26.844 · M2 págs. 70–86',
       title: 'Fuero Laboral (Instancia Única)',
       items: [
-        ['12 Cámaras en Instancia Única (M2 pág. 75)', 'Distribución: 7 en 1ª Circ., 2 en 2ª, 2 en 3ª y 1 en 4ª. Integradas por 3 jueces que fallan en forma colegiada o en sala unipersonal (en ambos casos, instancia única: solo recurrible ante la SCJM).'],
-        ['Principios, Gratuidad y Poder Apud Acta', 'Principio protectorio (3 reglas: in dubio pro operario, norma más favorable, condición más beneficiosa) + irrenunciabilidad (nulidad absoluta). Gratuidad inicial para ambas partes; en costas el trabajador paga todo EXCEPTO Tasa de Justicia. Poder apud acta: gratuito ante MECLA para un solo juicio.'],
+        ['¿Por qué es Instancia Única si antes hay OCL o SRT? (M2 págs. 74–75)', 'La OCL (Oficina de Conciliación Laboral) y las Comisiones Médicas de la SRT son filtros ADMINISTRATIVOS previos (no son jueces). Una vez que entrás al Poder Judicial, NO existen juzgados laborales de 1ª instancia: el juicio nace y termina en una de las 12 Cámaras Laborales (7 en 1ª Circ., 2 en 2ª, 2 en 3ª y 1 en 4ª). Integradas por 3 jueces (fallan en colegiada o sala unipersonal), sus sentencias solo pueden recurrirse ante la SCJM.'],
+        ['Principios, Gratuidad y Poder Apud Acta', 'Principio protectorio (3 reglas: in dubio pro operario, norma más favorable, condición más beneficiosa) + irrenunciabilidad (nulidad absoluta). Gratuidad inicial para ambas partes; en costas el trabajador paga todo EXCEPTO Tasa de Justicia. Poder apud acta: gratuito ante la Mesa de Entradas Central Laboral (MECLA) para un solo juicio.'],
         ['Proceso Ordinario y 4 Resoluciones (págs. 80–83)', '4 períodos: introductorio, probatorio, discusorio y decisorio. Contestación demanda: 8 días hábiles → Traslado actor: 3 días → Audiencia Inicial indelegable (en accidentes puede anticiparse pericia médica) → Prueba (impulso compartido art. 19) → Vista de Causa + Alegatos → Sentencia. 4 resoluciones: Constancias, Decretos, Autos y Sentencia.'],
-        ['Sistemas Informáticos', 'Iurix ADF + Portal de Gestión + MECLA + SINEJ + BNA Net (fondos y transferencias) + ReDAM.']
+        ['Sistemas Informáticos', 'Iurix ADF + Portal de Gestión + MECLA (Mesa de Entradas Central Laboral) + SINEJ (notificaciones electrónicas) + BNA Net (fondos y transferencias) + ReDAM.']
       ],
       trap: 'Que una Cámara Laboral falle con 1 solo juez (sala unipersonal) NO habilita apelación a otra cámara: sigue siendo instancia única recurrible solo ante la SCJM.',
       links: [
@@ -203,7 +203,7 @@
       badge: 'Ley 6730 · Ley 9040 · Ley 9106 · M2 págs. 86–101',
       title: 'Fuero Penal Colegiado',
       items: [
-        ['Sistema Acusatorio y Colegios de Jueces', 'Separación estricta entre investigar/acusar (MPF) y juzgar (JPC y TPC). Garantías: legalidad, ley penal más benigna, inocencia, juez natural, defensa y prohibición de autoincriminación. En 4ª Circ. actúan los TPC de 1ª Circ.'],
+        ['Sistema Acusatorio y Colegios de Jueces', 'Separación estricta entre investigar/acusar (Ministerio Público Fiscal) y juzgar: Juzgados Penales Colegiados (JPC, control/garantías) y Tribunales Penales Colegiados (TPC, juicios orales). Garantías: legalidad, ley penal más benigna, inocencia, juez natural, defensa y no autoincriminación. En 4ª Circ. los juicios de TPC los atienden los TPC de 1ª Circ.'],
         ['OGAP (Ley 9040)', 'Oficina de Gestión Administrativa Penal: asume toda la administración (agenda, salas, videograbación, reemplazos de jueces, traslados, atención al público) para que los jueces se dediquen solo a resolver.'],
         ['Juicio por Jurados (Ley 9106, págs. 96–99)', 'Delitos consumados arts. 79, 79+41 bis, 80, 124, 165 y 166 inc. 1 CP + conexos. 12 titulares + 4 suplentes (18–75 años, paridad de género, carga pública). Sorteo ≥ 48 ciudadanos → Voir Dire (4 recusaciones sin causa) → Debate (ni juez ni jurado preguntan) → Veredicto UNÁNIME (2.º estancamiento = absolución). Condena sin perpetua → audiencia de cesura sin jurado.'],
         ['Sistemas Informáticos', 'LeD (Res. 55/2020) + Agenda Electrónica + Teams/Kenos (Protocolo Ac. 32.182) + MeeD + SINEJ.']
@@ -233,10 +233,10 @@
       badge: 'Notificaciones, BLSG y Apremio · M2 págs. 15–20 y 43–52',
       title: 'Mesas, Notificaciones, BLSG Automatizado y Apremio',
       items: [
-        ['BLSG Automatizado vía SINTyS (art. 96 y Ac. 32.299)', 'Consulta automática en blsg.pjm.gob.ar. Se deniega si supera cualquiera de los 5 parámetros: > 8 SMVM, ≥ 2 inmuebles, ≥ 3 automotores < 7 años, aeronaves o embarcaciones → decreto denegatorio + emplazamiento gabelas + Incidente de BLSG.'],
-        ['Notificaciones art. 68 CPCCyT (págs. 16–17)', '• Domicilio real/legal/especial: emplazamiento y traslado de demanda, citación a comparendo/audiencias, precautorias cumplidas.\n• Domicilio electrónico: conciliación, audiencia inicial y final, sentencia.\n• Domicilio procesal: todo lo del inc. 2 + admisión de prueba, alegar, dictámenes periciales, subastas y 1.ª providencia tras paralización (6 meses).'],
+        ['BLSG (Beneficio de Litigar Sin Gastos) vía SINTyS (Ac. 32.299)', 'Consulta automática en blsg.pjm.gob.ar. Se deniega si supera cualquiera de los 5 parámetros: más de 8 Salarios Mínimos Vitales y Móviles (SMVM), 2 o más inmuebles, 3 o más automotores con menos de 7 años, aeronaves o embarcaciones → decreto denegatorio + emplazamiento de gabelas + Incidente de BLSG.'],
+        ['Notificaciones art. 68 CPCCyT (págs. 16–17)', '• Domicilio real/legal/especial: emplazamiento y traslado de demanda, citación a comparendo/audiencias y medidas precautorias una vez cumplidas.\n• Domicilio electrónico: conciliación, audiencia inicial y final, sentencia.\n• Domicilio procesal: todo lo del inc. 2 + admisión de prueba, alegar, dictámenes periciales, subastas y 1.ª providencia tras paralización (6 meses).'],
         ['Recaudadores Fiscales en Apremio (págs. 50–51)', 'Honorarios solo a cargo del ejecutado con tope del 20%. Cada recaudador puede proponer hasta 2 Oficiales de Justicia Ad-Hoc y 2 Receptores Ad-Hoc, con vigencia de 2 años.'],
-        ['Herramientas Digitales Civil/Paz', 'MEV (demandas, ficha desde 31/07/97), MeeD (escritos), Portal de Gestión, SINEJ y Bus Federal (Ac. 31.732).']
+        ['Herramientas Digitales Civil y Paz', 'MEV (Mesa de Entradas Virtual para demandas, ficha desde 31/07/97), MeeD (Mesa de Entradas de Escritos Digitales), Portal de Gestión, SINEJ (notificaciones electrónicas) y Bus Federal (Ac. 31.732).']
       ],
       trap: 'La 1.ª providencia tras 6 meses de paralización va al domicilio PROCESAL (inc. 3 ap. i), mientras el traslado de la demanda va al domicilio REAL (inc. 1 ap. a).',
       links: [
@@ -260,10 +260,10 @@
       badge: 'Instancias Previas Obligatorias · M2 págs. 76–77',
       title: 'Los 4 Caminos Previos en Conflictos Laborales',
       items: [
-        ['1) Despido y reclamos laborales comunes (Ley 8990)', 'Instancia previa y obligatoria ante la Oficina de Conciliación Laboral (OCL). Si fracasa, se habilita la demanda ante la Cámara Laboral (instancia única).'],
-        ['2) Accidente de trabajo / Enfermedad profesional (Ley 9017)', 'Instancia previa obligatoria ante Comisión Médica de la SRT. En Mendoza hay 2: CM N° 4 (Ciudad de Mendoza) y CM N° 27 (San Rafael), más delegaciones administrativas en San Martín y Tunuyán.'],
+        ['1) Despido y reclamos laborales comunes (Ley 8990)', 'Instancia administrativa previa obligatoria ante la Oficina de Conciliación Laboral (OCL). Si no hay acuerdo, recién ahí arranca el juicio judicial en instancia única ante la Cámara Laboral.'],
+        ['2) Accidente de trabajo / Enfermedad profesional (Ley 9017)', 'Instancia administrativa previa obligatoria ante Comisión Médica de la Superintendencia de Riesgos del Trabajo (SRT). En Mendoza hay 2: CM N° 4 (Ciudad de Mendoza) y CM N° 27 (San Rafael), más delegaciones administrativas en San Martín y Tunuyán. Luego, Cámara Laboral.'],
         ['3) Servicio Doméstico (Ley Nacional 26.844)', 'Primero ante la OCL → si no concilian, pasa a la Subsecretaría de Trabajo de Mendoza (que dicta resolución definitiva) → la Cámara Laboral SOLO interviene en grado de apelación.'],
-        ['4) Empleo Público Provincial', 'NO va a OCL ni a Cámara Laboral: por ser materia administrativa y no existir fuero contencioso-administrativo, se ventila directo ante la SCJM en instancia única.']
+        ['4) Empleo Público Provincial', 'NO va a OCL ni a Cámara Laboral: por ser materia administrativa y no existir fuero contencioso-administrativo, tras agotar el reclamo administrativo se demanda directo ante la SCJM en instancia única.']
       ],
       trap: 'En servicio doméstico (Ley 26.844) la Cámara Laboral NO es instancia única: recién interviene en apelación después de la resolución de la Subsecretaría de Trabajo.',
       links: [{ label: 'PDF M2 pág. 77 ↗', href: PDF_M2 + '#page=77' }]
@@ -337,47 +337,47 @@
     laboral: {
       badge: 'Capa Territorial · Laboral + SRT',
       title: '12 Cámaras Laborales y Comisiones Médicas SRT',
-      c1: ['7 Cámaras Laborales', 'CM N° 4 (Capital)'],
-      c2: ['2 Cámaras Laborales', 'CM N° 27 (San Rafael)'],
+      c1: ['7 Cámaras Laborales', 'Comisión Méd. N° 4 (Mza)'],
+      c2: ['2 Cámaras Laborales', 'Comisión Méd. N° 27 (SR)'],
       c3: ['2 Cámaras Laborales', 'Deleg. adm. SRT (S. Martín)'],
       c4: ['1 Cámara Laboral', 'Deleg. adm. SRT (Tunuyán)'],
       arrows: [],
       items: [
-        ['12 Cámaras en Instancia Única', 'Distribución exacta: 7 en 1ª · 2 en 2ª · 2 en 3ª · 1 en 4ª. Ninguna circunscripción es absorbida.'],
-        ['Comisiones Médicas SRT (solo 2)', 'CM N° 4 en Ciudad de Mendoza y CM N° 27 en San Rafael. En San Martín y Tunuyán hay delegaciones administrativas.']
+        ['12 Cámaras en Instancia Única Judicial', 'Distribución exacta: 7 en 1ª · 2 en 2ª · 2 en 3ª · 1 en 4ª. Ninguna circunscripción es absorbida. OCL y SRT son filtros administrativos previos; adentro del Poder Judicial hay una sola instancia (Cámara Laboral → recurso extraordinario ante SCJM).'],
+        ['Comisiones Médicas SRT (solo 2 en Mendoza)', 'Comisión Médica N° 4 (Ciudad de Mendoza) y Comisión Médica N° 27 (San Rafael). En San Martín y Tunuyán hay solo delegaciones administrativas de la SRT.']
       ],
-      trap: 'No confundas Comisiones Médicas (solo 2: N° 4 y N° 27) con delegaciones administrativas (San Martín y Tunuyán).'
+      trap: 'No confundas Comisiones Médicas (solo 2: N° 4 y N° 27) con delegaciones administrativas (San Martín y Tunuyán). Y recordá: OCL/SRT son administrativas, no son una 1ª instancia judicial.'
     },
     penal: {
       badge: 'Capa Territorial · Penal Colegiado',
       title: 'Fuero Penal Colegiado (Adultos)',
-      c1: ['JPC y TPC propios', 'TPC atienden también 4ª'],
-      c2: ['JPC y TPC propios', 'Zona Sur'],
-      c3: ['JPC y TPC propios', 'Zona Este'],
-      c4: ['JPC en Tunuyán', 'Juicios TPC → 1ª Circ.'],
+      c1: ['Juzg. y Trib. propios', 'Tribunales atienden 4ª'],
+      c2: ['Juzg. y Trib. propios', 'Zona Sur'],
+      c3: ['Juzg. y Trib. propios', 'Zona Este'],
+      c4: ['Juzgado en Tunuyán', 'Juicios orales → 1ª Circ.'],
       arrows: [
-        { d: 'M 340 236 Q 308 194 353 159', color: '#285dab', marker: 'url(#map-arr-north)', label: '4ª → TPC de 1ª Circ.', lx: 124, ly: 196 }
+        { d: 'M 340 236 Q 308 194 353 159', color: '#285dab', marker: 'url(#map-arr-north)', label: '4ª → Trib. Penal 1ª Circ.', lx: 112, ly: 196 }
       ],
       items: [
-        ['Absorción de Tribunales (TPC)', 'En la 4ª Circunscripción, cuando interviene Tribunal Penal Colegiado, actúan los TPC de la 1ª Circunscripción.'],
-        ['Gestión administrativa', 'En todas las circunscripciones las OGAP (Ley 9040) organizan audiencias, salas y reemplazos.']
+        ['Juzgados (JPC) vs. Tribunales (TPC)', 'En Penal de adultos existen Juzgados Penales Colegiados (JPC: garantías/control) y Tribunales Penales Colegiados (TPC: juicios orales). En el Valle de Uco (4ª Circ.) hay JPC en Tunuyán, pero cuando corresponde juicio ante Tribunal (TPC) intervienen los TPC de la 1ª Circunscripción.'],
+        ['Gestión administrativa (OGAP — Ley 9040)', 'En todas las circunscripciones las Oficinas de Gestión Administrativa Penal (OGAP) organizan audiencias, salas, videograbación y reemplazos de jueces.']
       ],
-      trap: 'Penal Adultos (TPC) y Concursal suben de 4ª → 1ª. Solo Penal Juvenil baja de 4ª → 2ª (San Rafael).'
+      trap: 'Penal Adultos (TPC) y Concursal suben desde 4ª → 1ª (Norte). Solo Penal Juvenil baja desde 4ª → 2ª (San Rafael, Sur).'
     },
     familia: {
-      badge: 'Capa Territorial · Familia + RPA',
+      badge: 'Capa Territorial · Familia y Adopción',
       title: 'Fuero de Familia Departamentalizado y RPA',
-      c1: ['6 GEJUAF + Unip. Lavalle', 'Sede Central RPA'],
-      c2: ['GEJUAF SR + Mal./Alv.', 'Delegación RPA + Paz'],
-      c3: ['GEJUAF SM + Rivadavia', '+ Paz residual'],
-      c4: ['GEJUAF Tunuyán', '+ Tupungato y S. Carlos'],
+      c1: ['6 GEJUAF + Unip. Lavalle', 'Sede Central Adopción'],
+      c2: ['GEJUAF S. Rafael + 2 Unip.', 'Deleg. Adopción + Paz'],
+      c3: ['GEJUAF S. Martín + Rivad.', '+ Paz residual'],
+      c4: ['GEJUAF Tunuyán + 2 Unip.', '(Tupungato y S. Carlos)'],
       arrows: [],
       items: [
-        ['1ª Circ. (7 deptos.)', 'GEJUAF en Capital, Guaymallén, Godoy Cruz, Las Heras, Maipú y Luján + Juzgado Unipersonal en Lavalle.'],
-        ['2ª, 3ª y 4ª Circ.', '2ª: GEJUAF San Rafael + Unip. Malargüe/Alvear. 3ª: GEJUAF San Martín + Unip. Rivadavia. 4ª: GEJUAF Tunuyán + Unip. Tupungato/San Carlos.'],
-        ['RPA y Paz residual', 'RPA: asiento en Ciudad de Mendoza y delegación en San Rafael. Juzgados de Paz con competencia familiar residual en 2ª y 3ª Circ.']
+        ['Qué es GEJUAF vs. Juzgado Unipersonal', 'Los GEJUAF son Tribunales de Gestión Judicial Asociada de Familia (varios jueces comparten oficina de gestión) ubicados en los departamentos más poblados; en los demás hay Juzgados Unipersonales de Familia.'],
+        ['Distribución en las 4 Circunscripciones', '• 1ª Circ.: GEJUAF en Capital, Guaymallén, Godoy Cruz, Las Heras, Maipú y Luján + Juzgado Unipersonal en Lavalle.\n• 2ª Circ.: GEJUAF en San Rafael + Unipersonales en Malargüe y General Alvear.\n• 3ª Circ.: GEJUAF en San Martín (San Martín, La Colonia Junín, Santa Rosa y La Paz) + Unipersonal en Rivadavia (Rivadavia y Junín).\n• 4ª Circ.: GEJUAF en Tunuyán + Unipersonales en Tupungato y San Carlos.'],
+        ['Registro Provincial de Adopción (RPA) y Paz residual', 'El RPA tiene sede central en Ciudad de Mendoza (1ª Circ.) y delegación en San Rafael (2ª Circ.). Donde no hay Juzgado de Familia, actúan Juzgados de Paz con competencia familiar residual (2ª y 3ª Circ.).']
       ],
-      trap: 'Lavalle es el único departamento de 1ª Circ. con Juzgado Unipersonal de Familia (los otros 6 tienen GEJUAF).'
+      trap: 'Lavalle es el único departamento de la 1ª Circunscripción con Juzgado Unipersonal de Familia (los otros 6 tienen GEJUAF).'
     }
   };
 
