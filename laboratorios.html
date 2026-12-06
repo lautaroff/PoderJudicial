@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17304d">
+  <title>Laboratorios Visuales · Plazos, Sistemas (M2), DD.HH. (M3) y Atención (M5) · PJM 2026</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230b7274'/%3E%3Cpath d='M20 7L8 14h24L20 7zm-9 9v10h4V16h-4zm7 0v10h4V16h-4zm7 0v10h4V16h-4zM7 28v3h26v-3H7z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="modulo1.css?v=20261206b">
+  <link rel="stylesheet" href="laboratorios.css?v=20261206b">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="home-link" href="index.html">← Volver al cuaderno</a>
+    <span class="edition">Laboratorios Visuales · M2 · M3 · M5 · PJM 2026</span>
+  </div>
+  <div class="topbar-right">
+    <button id="memoryToggle" class="tool-btn" type="button" aria-pressed="false" title="Tapa cifras, sistemas, leyes y conceptos clave para repasar de memoria">🧠 Modo memoria</button>
+    <button id="revealAllBtn" class="tool-btn hide" type="button">Destapar todo</button>
+    <button id="printBtn" class="tool-btn" type="button">🖨️ Imprimir</button>
+    <a class="tool-btn" href="modulo1.html">⚖️ Lab M1 ↗</a>
+    <a class="tool-btn" href="estructura.html">🏛️ Estructura PJM ↗</a>
+    <a class="tool-btn" href="hoja-de-oro.html">★ Hoja de Oro ↗</a>
+  </div>
+</header>
+
+<section class="hero hero-labs">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-eyebrow">Entrenamiento interactivo · Módulos 2, 3 y 5 oficiales 2026</p>
+      <h1>Gimnasio de Plazos, Sistemas, DD.HH. y Atención Judicial</h1>
+      <p class="hero-lead">Mapas interactivos, botones <strong>ⓘ</strong> con link directo al PDF oficial, desplegables para profundizar, juegos de mazo y <strong>modo sin opciones</strong> para plazos.</p>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-chip"><strong>M2 · Plazos y Sistemas</strong>5 familias · Escritura libre</div>
+      <div class="meta-chip"><strong>M3 · DD.HH. (23 págs.)</strong>Barreras · 75 inc. 22 · Corte IDH</div>
+      <div class="meta-chip"><strong>M5 · Atención (32 págs.)</strong>Maslow · Iceberg · Ética</div>
+    </div>
+  </div>
+</section>
+
+<div class="control-strip">
+  <div class="control-box">
+    <div class="view-tabs" role="tablist" aria-label="Laboratorios M2, M3 y M5">
+      <button id="tab-plazos" class="view-tab active" data-view="plazos" role="tab" aria-selected="true" aria-controls="view-plazos" type="button">1. Gimnasio de Plazos (M2)</button>
+      <button id="tab-sistemas" class="view-tab" data-view="sistemas" role="tab" aria-selected="false" aria-controls="view-sistemas" type="button">2. Sistemas y Competencias (M2)</button>
+      <button id="tab-ddhh" class="view-tab" data-view="ddhh" role="tab" aria-selected="false" aria-controls="view-ddhh" type="button">3. DD.HH. y Barreras (M3)</button>
+      <button id="tab-atencion" class="view-tab" data-view="atencion" role="tab" aria-selected="false" aria-controls="view-atencion" type="button">4. Competencias y Atención (M5)</button>
+    </div>
+    <span id="memCounter" class="mem-counter hide">Destapadas 0 / 0</span>
+  </div>
+</div>
+
+<main class="workspace">
+
+  <!-- PESTAÑA 1: GIMNASIO DE PLAZOS POR FAMILIAS (M2) -->
+  <section id="view-plazos" class="view-panel" role="tabpanel" aria-labelledby="tab-plazos">
+    <div class="subtoolbar">
+      <div class="pills-row">
+        <span class="pills-label">Modo:</span>
+        <button class="pill active" data-sub="plazos-visual" type="button">🗺️ Mapa por 5 Familias</button>
+        <button class="pill pill-game" data-sub="plazos-game" type="button">🎮 Juego: 5 Cajones de Tiempo</button>
+        <button class="pill pill-game" data-sub="plazos-free" type="button">✍️ Sin Opciones (Escribir Plazo)</button>
+      </div>
+      <a class="source-link" href="biblioteca/2026/programa/Concurso-Ingreso-2026-SCJM-Modulo-2-El-Poder-Judicial-de-Mendoza-Material-de-Estudio.pdf#page=4" target="_blank" rel="noopener">PDF M2 oficial 2026 ↗</a>
+    </div>
+
+    <div id="sub-plazos-visual" class="sub-panel is-visual stack-14"></div>
+    <div id="sub-plazos-game" class="sub-panel hide"></div>
+    <div id="sub-plazos-free" class="sub-panel hide"></div>
+  </section>
+
+  <!-- PESTAÑA 2: SISTEMAS Y DESTINO DE CASOS (M2) -->
+  <section id="view-sistemas" class="view-panel hide" role="tabpanel" aria-labelledby="tab-sistemas">
+    <div class="subtoolbar">
+      <div class="pills-row">
+        <span class="pills-label">Modo:</span>
+        <button class="pill active" data-sub="sistemas-visual" type="button">🗺️ Ecosistema Digital y Destinos</button>
+        <button class="pill pill-game" data-sub="sistemas-game-sw" type="button">🖥️ Juego: ¿Qué Sistema uso?</button>
+        <button class="pill pill-game" data-sub="sistemas-game-comp" type="button">⚖️ Juego: ¿A qué Juzgado va?</button>
+      </div>
+      <a class="source-link" href="biblioteca/2026/programa/Concurso-Ingreso-2026-SCJM-Modulo-2-El-Poder-Judicial-de-Mendoza-Material-de-Estudio.pdf#page=24" target="_blank" rel="noopener">PDF M2 págs. 24–109 ↗</a>
+    </div>
+
+    <div id="sub-sistemas-visual" class="sub-panel is-visual stack-14"></div>
+    <div id="sub-sistemas-game-sw" class="sub-panel hide"></div>
+    <div id="sub-sistemas-game-comp" class="sub-panel hide"></div>
+  </section>
+
+  <!-- PESTAÑA 3: DERECHOS HUMANOS Y ACCESO A JUSTICIA (M3) -->
+  <section id="view-ddhh" class="view-panel hide" role="tabpanel" aria-labelledby="tab-ddhh">
+    <div class="subtoolbar">
+      <div class="pills-row">
+        <span class="pills-label">Modo:</span>
+        <button class="pill active" data-sub="ddhh-visual" type="button">🗺️ Mapa M3 y Casos Mendoza</button>
+        <button class="pill pill-game" data-sub="ddhh-game-bar" type="button">🧱 Barreras 3+1</button>
+        <button class="pill pill-game" data-sub="ddhh-game-75" type="button">📜 ¿Art. 75 inc. 22?</button>
+        <button class="pill pill-game" data-sub="ddhh-duel" type="button">⚡ Duelo M3</button>
+      </div>
+      <a class="source-link" href="biblioteca/2026/programa/Concurso-Ingreso-2026-SCJM-Modulo-3-Derechos-Humanos-Material-de-Estudio.pdf#page=2" target="_blank" rel="noopener">PDF M3 (23 págs.) ↗</a>
+    </div>
+
+    <div id="sub-ddhh-visual" class="sub-panel is-visual stack-14"></div>
+    <div id="sub-ddhh-game-bar" class="sub-panel hide"></div>
+    <div id="sub-ddhh-game-75" class="sub-panel hide"></div>
+    <div id="sub-ddhh-duel" class="sub-panel hide"></div>
+  </section>
+
+  <!-- PESTAÑA 4: COMPETENCIAS, EMOCIONES Y ATENCIÓN (M5) -->
+  <section id="view-atencion" class="view-panel hide" role="tabpanel" aria-labelledby="tab-atencion">
+    <div class="subtoolbar">
+      <div class="pills-row">
+        <span class="pills-label">Modo:</span>
+        <button class="pill active" data-sub="atencion-visual" type="button">🗺️ Maslow, Iceberg y Ética</button>
+        <button class="pill pill-game" data-sub="atencion-game-maslow" type="button">🪜 4 Competencias</button>
+        <button class="pill pill-game" data-sub="atencion-game-etica" type="button">🧭 Ética, Moral y Conciencia</button>
+        <button class="pill pill-game" data-sub="atencion-duel" type="button">⚡ Casos de Oficina</button>
+      </div>
+      <a class="source-link" href="biblioteca/2026/programa/Concurso-Ingreso-2026-SCJM-Modulo-5-Atencion-para-un-Servicio-de-Justicia-Material-de-Estudio.pdf#page=2" target="_blank" rel="noopener">PDF M5 (32 págs.) ↗</a>
+    </div>
+
+    <div id="sub-atencion-visual" class="sub-panel is-visual stack-14"></div>
+    <div id="sub-atencion-game-maslow" class="sub-panel hide"></div>
+    <div id="sub-atencion-game-etica" class="sub-panel hide"></div>
+    <div id="sub-atencion-duel" class="sub-panel hide"></div>
+  </section>
+
+</main>
+
+<!-- POPOVER SINGLETON ACCESIBLE PARA TODOS LOS BOTONES ⓘ -->
+<div id="popoverBackdrop" class="popover-backdrop hide" aria-hidden="true"></div>
+<aside id="m1Popover" class="m1-popover hide" role="dialog" aria-modal="false" aria-labelledby="popTitle" tabindex="-1">
+  <div class="pop-head">
+    <h4 id="popTitle" class="pop-title"></h4>
+    <button id="popClose" type="button" class="pop-close" aria-label="Cerrar aclaración">✕</button>
+  </div>
+  <p id="popBody" class="pop-body"></p>
+  <div id="popTrap" class="pop-trap hide"></div>
+  <a id="popSrc" class="pop-src" href="#" target="_blank" rel="noopener"></a>
+</aside>
+
+<footer class="page-foot">
+  <span>Laboratorios Visuales M2 · M3 · M5 · 100% offline · Auditado sobre PDFs oficiales SCJM 2026.</span>
+  <span><a href="index.html">Cuaderno</a> · <a href="modulo1.html">Laboratorio M1</a> · <a href="estructura.html">Estructura PJM (M2)</a> · <a href="hoja-de-oro.html">Hoja de Oro</a></span>
+</footer>
+
+<script src="laboratorios.js?v=20261206b"></script>
+</body>
+</html>

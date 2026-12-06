@@ -1,0 +1,251 @@
+/* Complementos específicos de laboratorios.html sobre modulo1.css */
+
+.hero-labs {
+  background: linear-gradient(135deg, #163247 0%, #0b5a63 58%, #285dab 100%);
+  padding: 15px clamp(14px, 3vw, 34px) 17px;
+}
+
+abbr[title] {
+  text-decoration: underline dotted #6e889b;
+  text-underline-offset: 2px;
+  cursor: help;
+}
+
+/* Filtro de "Solo tramposos" */
+.pill-fire {
+  border-color: #e4aeb7;
+  background: #fdf0f2;
+  color: #a63749;
+}
+.pill-fire.active {
+  background: #a63749;
+  border-color: #a63749;
+  color: #fff;
+}
+
+/* Grid de 5 familias de plazos */
+.plazos-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.fam-col {
+  background: var(--surface);
+  border: 1.5px solid var(--f-border, var(--line));
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(28, 53, 74, 0.05);
+}
+.fam-head {
+  background: var(--f-tint, var(--paper));
+  border-bottom: 1.5px solid var(--f-border, var(--line));
+  padding: 10px 12px;
+}
+.fam-head h3 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--f-accent, var(--ink));
+  font-weight: 800;
+}
+.fam-head p {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.fam-list {
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.pz-item {
+  background: #fafcfd;
+  border: 1px solid var(--line);
+  border-left: 3.5px solid var(--f-accent, var(--m1));
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 12.5px;
+  line-height: 1.38;
+}
+.pz-item.is-trap {
+  background: #fffcf5;
+  border-color: #e6cf93;
+  border-left-color: #a63749;
+}
+.pz-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+.pz-num {
+  font-family: Consolas, monospace;
+  font-weight: 800;
+  font-size: 12.5px;
+  color: var(--f-accent, var(--ink));
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.pz-item.is-trap .pz-num {
+  color: #a63749;
+}
+.pz-fire {
+  font-size: 11px;
+  line-height: 1;
+}
+.pz-fuero {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  text-align: right;
+}
+.pz-desc {
+  color: var(--ink);
+}
+
+/* Destaque sutil del Inspector al cambiar selección SVG */
+.inspector-panel.ins-pulse {
+  border-color: var(--m1);
+  box-shadow: 0 0 0 3px rgba(40, 93, 171, 0.14);
+}
+
+/* Zona con 0 fichas en juego filtrado */
+.drop-zone.is-zero {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Modo Sin Opciones (Escritura libre de plazos) */
+.free-card {
+  max-width: 780px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 5px 18px rgba(28, 53, 74, 0.08);
+}
+.free-q {
+  margin: 12px 0 10px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.free-sub {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.free-form {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.free-input {
+  flex: 1 1 240px;
+  padding: 11px 14px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  color: var(--ink);
+  background: #f8fbfd;
+  border: 2px solid var(--line-strong);
+  border-radius: 10px;
+}
+.free-input:focus {
+  outline: none;
+  border-color: var(--m1);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(40, 93, 171, 0.16);
+}
+.free-input:disabled {
+  opacity: 0.72;
+  background: #eef3f7;
+}
+
+/* Tarjetas de 4 casos Corte IDH y grillas compactas */
+.case-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+}
+.case-card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-top: 3.5px solid var(--radar);
+  border-radius: 10px;
+  padding: 11px 13px;
+}
+.case-card h4 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.case-card p {
+  margin: 0;
+  font-size: 12.8px;
+  color: var(--ink-soft);
+  line-height: 1.42;
+}
+
+.grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Chips compactos de aclaraciones puntuales cuando no pertenecen a una tarjeta */
+.quick-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+.qdot-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1280px) {
+  .plazos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .plazos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-chip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .plazos-grid, .case-chip-grid, .grid-5 { grid-template-columns: 1fr; }
+}
+
+@media print {
+  #pzVisTrapBtn, .quick-dots { display: none !important; }
+  .hero-labs {
+    background: #fff !important;
+    color: var(--ink) !important;
+    border-bottom: 2px solid #1c354a;
+  }
+  .hero-labs h1, .hero-labs p, .hero-labs .hero-eyebrow {
+    color: var(--ink) !important;
+  }
+  body.memory-mode .k {
+    background: #e7f0fb !important;
+    color: #173c73 !important;
+  }
+  .canvas-shell { overflow: visible !important; }
+  .canvas-shell svg { min-width: 0 !important; width: 100% !important; height: auto !important; }
+  .view-panel:last-of-type { page-break-after: auto !important; break-after: auto !important; }
+  .card, .fam-col, .pz-item, .case-card { break-inside: avoid; page-break-inside: avoid; }
+}
