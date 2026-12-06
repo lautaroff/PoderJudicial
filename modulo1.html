@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17304d">
+  <title>Laboratorio Visual · Módulo 1 (Estado, Poderes, SCJM y Acto Adm.) · PJM 2026</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23285dab'/%3E%3Cpath d='M20 7L8 14h24L20 7zm-9 9v10h4V16h-4zm7 0v10h4V16h-4zm7 0v10h4V16h-4zM7 28v3h26v-3H7z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="modulo1.css?v=20261206b">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="home-link" href="index.html">← Volver al cuaderno</a>
+    <span class="edition">Laboratorio Visual · Módulo 1 · PJM 2026</span>
+  </div>
+  <div class="topbar-right">
+    <button id="memoryToggle" class="tool-btn" type="button" aria-pressed="false" title="Tapa cifras, leyes y conceptos clave para repasar de memoria">🧠 Modo memoria</button>
+    <button id="revealAllBtn" class="tool-btn hide" type="button">Destapar todo</button>
+    <button id="printBtn" class="tool-btn" type="button">🖨️ Imprimir</button>
+    <a class="tool-btn" href="estructura.html">🏛️ Estructura PJM ↗</a>
+    <a class="tool-btn" href="hoja-de-oro.html#mod1">★ Hoja de Oro ↗</a>
+    <a class="tool-btn primary" href="index.html#practica">Practicar ↗</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-eyebrow">Laboratorio interactivo · Módulo 1 + Ley 9423 oficiales 2026</p>
+      <h1>Organización del Estado, SCJM y Acto Administrativo</h1>
+      <p class="hero-lead">Cuatro espacios visuales sin paredes de texto: tocá cualquier estación o botón <strong>ⓘ</strong> para aclaraciones en criollo con link a la página exacta del PDF, abrí desplegables para profundizar y practicá con juegos de mazo y casos reales.</p>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-chip"><strong>39 págs.</strong>Módulo 1 oficial 2026</div>
+      <div class="meta-chip"><strong>Ley 9423</strong>7 Ministros · 3 modos</div>
+      <div class="meta-chip"><strong>Ley 9003 · DL 560</strong>Acto, Vicios y Estatuto</div>
+    </div>
+  </div>
+</section>
+
+<div class="control-strip">
+  <div class="control-box">
+    <div class="view-tabs" role="tablist" aria-label="Bloques del Módulo 1">
+      <button class="view-tab active" data-view="estado" role="tab" aria-selected="true" type="button">1. Estado y Pirámide</button>
+      <button class="view-tab" data-view="poderes" role="tab" aria-selected="false" type="button">2. Poderes: Nación vs. Mendoza</button>
+      <button class="view-tab" data-view="scjm" role="tab" aria-selected="false" type="button">3. SCJM y Ley 9423</button>
+      <button class="view-tab" data-view="acto" role="tab" aria-selected="false" type="button">4. Acto Adm. y Estatuto</button>
+    </div>
+    <span id="memCounter" class="mem-counter hide">Destapadas 0 / 0</span>
+  </div>
+</div>
+
+<main class="workspace">
+
+  <!-- ========================================================= -->
+  <!-- PESTAÑA 1: ESTADO, FORMA DE GOBIERNO Y PIRÁMIDE           -->
+  <!-- ========================================================= -->
+  <section id="view-estado" class="view-panel">
+    <div class="subtoolbar">
+      <div class="pills-row">
+        <span class="pills-label">Modo:</span>
+        <button class="pill active" data-sub="estado-visual" type="button">🗺️ Mapa y Pirámide</button>
+        <button class="pill pill-game" data-sub="estado-pyr" type="button">🧱 Juego: Armar la Pirámide</button>
+        <button class="pill pill-game" data-sub="estado-duel" type="button">⚡ Duelo Rápido (Conceptos)</button>
+      </div>
+      <a class="source-link" href="biblioteca/2026/programa/Concurso-Ingreso-2026-SCJM-Modulo-1-Organizacion-del-Estado-Material-de-Estudio.pdf#page=2" target="_blank" rel="noopener">PDF M1 págs. 2–10 ↗</a>
+    </div>
+
+    <div id="sub-estado-visual" class="sub-panel is-visual stack-14"></div>
+    <div id="sub-estado-pyr" class="sub-panel hide"></div>
+    <div id="sub-estado-duel" class="sub-panel hide"></div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PESTAÑA 2: PODERES (NACIÓN · MENDOZA · MUNICIPIOS)        -->
+  <!-- ========================================================= -->
+  <section id="view-poderes" class="view-panel hide">
+    <div class="subtoolbar">
+      <div class="pills-row">
+        <span class="pills-label">Modo:</span>
+        <button class="pill active" data-sub="poderes-visual" type="button">⚖️ Comparador 3 Niveles</button>
+        <button class="pill pill-game" data-sub="poderes-game-niv" type="button">🎮 Juego: ¿Nación, Mendoza o Municipio?</button>
+        <button class="pill pill-game" data-sub="poderes-game-nom" type="button">✍️ Juego: Nombramientos y Remoción</button>
+      </div>
+      <a class="source-link" href="biblioteca/2026/programa/Concurso-Ingreso-2026-SCJM-Modulo-1-Organizacion-del-Estado-Material-de-Estudio.pdf#page=10" target="_blank" rel="noopener">PDF M1 págs. 10–30 ↗</a>
+    </div>
+
+    <div id="sub-poderes-visual" class="sub-panel is-visual stack-14"></div>
+    <div id="sub-poderes-game-niv" class="sub-panel hide"></div>
+    <div id="sub-poderes-game-nom" class="sub-panel hide"></div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PESTAÑA 3: SCJM (LEY 9423) Y MINISTERIOS PÚBLICOS         -->
+  <!-- ========================================================= -->
+  <section id="view-scjm" class="view-panel hide">
+    <div class="subtoolbar">
+      <div class="pills-row">
+        <span class="pills-label">Modo:</span>
+        <button class="pill active" data-sub="scjm-visual" type="button">🏛️ Radiografía SCJM y Ley 9423</button>
+        <button class="pill pill-game" data-sub="scjm-game-9423" type="button">🎮 Juego: Mesa de Entradas Ley 9423</button>
+        <button class="pill pill-game" data-sub="scjm-game-func" type="button">🧭 Juego: 3 Funciones SCJM</button>
+      </div>
+      <div class="pills-row">
+        <a class="source-link" href="biblioteca/2026/programa/Concurso-Ingreso-2026-SCJM-Modulo-1-Organizacion-del-Estado-Material-de-Estudio.pdf#page=25" target="_blank" rel="noopener">PDF M1 págs. 25–30 ↗</a>
+        <a class="source-link" href="biblioteca/2026/referencias/Ley-9423.pdf" target="_blank" rel="noopener">Ley 9423 completa ↗</a>
+      </div>
+    </div>
+
+    <div id="sub-scjm-visual" class="sub-panel is-visual stack-14"></div>
+    <div id="sub-scjm-game-9423" class="sub-panel hide"></div>
+    <div id="sub-scjm-game-func" class="sub-panel hide"></div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PESTAÑA 4: ACTO ADMINISTRATIVO, VICIOS Y ESTATUTO         -->
+  <!-- ========================================================= -->
+  <section id="view-acto" class="view-panel hide">
+    <div class="subtoolbar">
+      <div class="pills-row">
+        <span class="pills-label">Modo:</span>
+        <button class="pill active" data-sub="acto-visual" type="button">🏭 Fábrica del Acto</button>
+        <button class="pill pill-game" data-sub="acto-game-car" type="button">🎮 5 Caracteres</button>
+        <button class="pill pill-game" data-sub="acto-game-vic" type="button">🌡️ Vicios</button>
+        <button class="pill pill-game" data-sub="acto-game-fig" type="button">🧩 Figuras</button>
+        <button class="pill" data-sub="acto-estatuto" type="button">🪪 Estatuto</button>
+      </div>
+      <a class="source-link" href="biblioteca/2026/programa/Concurso-Ingreso-2026-SCJM-Modulo-1-Organizacion-del-Estado-Material-de-Estudio.pdf#page=30" target="_blank" rel="noopener">PDF M1 págs. 30–39 ↗</a>
+    </div>
+
+    <div id="sub-acto-visual" class="sub-panel is-visual stack-14"></div>
+    <div id="sub-acto-game-car" class="sub-panel hide"></div>
+    <div id="sub-acto-game-vic" class="sub-panel hide"></div>
+    <div id="sub-acto-game-fig" class="sub-panel hide"></div>
+    <div id="sub-acto-estatuto" class="sub-panel hide"></div>
+  </section>
+
+</main>
+
+<!-- POPOVER SINGLETON ACCESIBLE PARA TODOS LOS BOTONES ⓘ -->
+<div id="popoverBackdrop" class="popover-backdrop hide" aria-hidden="true"></div>
+<aside id="m1Popover" class="m1-popover hide" role="dialog" aria-modal="false" aria-labelledby="popTitle" tabindex="-1">
+  <div class="pop-head">
+    <h4 id="popTitle" class="pop-title"></h4>
+    <button id="popClose" type="button" class="pop-close" aria-label="Cerrar aclaración">✕</button>
+  </div>
+  <p id="popBody" class="pop-body"></p>
+  <div id="popTrap" class="pop-trap hide"></div>
+  <a id="popSrc" class="pop-src" href="#" target="_blank" rel="noopener"></a>
+</aside>
+
+<footer class="page-foot">
+  <span>Laboratorio Visual Módulo 1 · 100% offline · Auditado sobre Módulo 1 oficial SCJM 2026 y Ley 9423.</span>
+  <span><a href="index.html">Cuaderno</a> · <a href="hoja-de-oro.html">Hoja de Oro</a> · <a href="estructura.html">Estructura PJM (M2)</a> · <a href="memoria.html">Mapas y tarjetas</a></span>
+</footer>
+
+<script src="modulo1.js?v=20261206b"></script>
+</body>
+</html>
