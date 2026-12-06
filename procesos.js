@@ -44,17 +44,17 @@
         { y: 244, h: 162, title: 'CARRIL B · PEQUEÑAS CAUSAS (Justicia de Paz · Consumo ≤ 3 JUS y vecinales · Gratuito)', color: '#0b7274' }
       ],
       nodes: [
-        // Carril A (gaps: 100, 100, 104, 96)
-        { id: 'c-dem', kind: 'start', x: 30, y: 106, w: 158, h: 82, title: 'Demanda MEV', sub: 'Notifica domicilio\nreal / legal / especial', fuero: 'civil',
+        // Carril A (completo y explícito según M2 págs. 8-10 y 34)
+        { id: 'c-dem', kind: 'start', x: 26, y: 106, w: 154, h: 88, title: 'Demanda MEV', sub: 'Notifica domicilio\nreal / legal / especial', fuero: 'civil',
           info: ['Inicio digital (art. 55 CPCCyT)', 'Se presenta en Mesa de Entradas Virtual (MEV) con ficha (Auto Adm. 31/07/97) y se sortea juzgado. El traslado de demanda se notifica en el domicilio real, legal, especial o social (art. 68 inc. 1).', 'Resoluciones del juez (art. 86): Decretos 2 días · Autos 10 días · Sentencias 30 días.'] },
-        { id: 'c-con', kind: 'step', x: 288, y: 104, w: 166, h: 86, head: 'DEFENSA', title: 'Contestación', sub: 'Demanda completa\ny ofrece prueba', fuero: 'civil',
+        { id: 'c-con', kind: 'step', x: 274, y: 104, w: 158, h: 92, head: 'DEFENSA', title: 'Contestación', sub: 'Responde demanda\ny ofrece toda prueba', fuero: 'civil',
           info: ['Contestación de demanda', 'El demandado dispone de 20 días para contestar y ofrecer toda su prueba. A diferencia de Laboral (8 días hábiles), aquí rige el plazo amplio de 20 días.'] },
-        { id: 'c-ini', kind: 'step', x: 552, y: 104, w: 176, h: 86, head: 'INDELEGABLE', title: 'Audiencia Inicial', sub: 'Admite prueba y fija\nprueba escrita / oral', fuero: 'civil',
-          info: ['Audiencia Inicial (M2 pág. 34)', 'Se fija a los 20 días de contestar la demanda (regla general de citación a audiencias: 5 días antes). El juez intenta conciliación, depura hechos y admite prueba (testigos > 13 años; pliego por exhorto: 2 días).'] },
-        { id: 'c-fin', kind: 'step', x: 850, y: 104, w: 192, h: 86, head: 'PRUEBA ORAL', title: 'Audiencia Final', sub: 'Alegatos: 20 min por parte\n(sin fecha previa: 10 días)', fuero: 'civil',
-          info: ['Audiencia Final y Alegatos (M2 págs. 8–9)', 'Si su fecha no se fijó de común acuerdo en la Inicial (art. 173 inc. h), debe fijarse con un plazo mínimo de 10 días (excepción a la regla general de 5 días). Cada parte alega oralmente hasta 20 minutos.'] },
-        { id: 'c-sen', kind: 'final', x: 1134, y: 102, w: 236, h: 90, head: 'DOBLE INSTANCIA', title: 'Sentencia → Cámara', sub: 'Cámara Civil y luego\nrecurso ante SCJM', fuero: 'civil',
-          info: ['Sentencia y Doble Instancia', 'El juez dicta sentencia en 30 días. Es apelable ante la Cámara de Apelaciones Civil (2ª instancia) y luego recurrible extraordinariamente ante la SCJM.'] },
+        { id: 'c-ini', kind: 'step', x: 526, y: 100, w: 200, h: 100, head: 'INDELEGABLE (ART. 172)', title: 'Audiencia Inicial', sub: 'Concilia y admite prueba\nFija fecha Audiencia Final\n(notifica real y electrónico)', fuero: 'civil',
+          info: ['Audiencia Inicial (art. 172 · M2 págs. 8 y 34)', 'Se fija a los 20 días de contestar la demanda (notificación por cédula al domicilio real, dirección electrónica y domicilio procesal electrónico). El juez la dirige en forma indelegable: intenta conciliación, sanea el proceso, admite prueba y fija de común acuerdo con las partes la fecha de la Audiencia Final.'] },
+        { id: 'c-fin', kind: 'step', x: 894, y: 100, w: 204, h: 100, head: 'PRUEBA ORAL · VIDEO', title: 'Audiencia Final', sub: 'Concilia · Testigos y peritos\nAlegatos orales: 20 min c/u\nLlama autos para Sentencia', fuero: 'civil',
+          info: ['Audiencia Final y regla de los 10 días (M2 págs. 9 y 34)', 'Si en la Audiencia Inicial NO se fijó la fecha de común acuerdo (art. 173 inc. h), luego debe fijarse en un plazo mínimo de 10 días (excepción a la regla general de 5 días para audiencias). Es oral, pública, continua y videograbada: se intenta conciliar, se produce la prueba oral, se alega (hasta 20 min por parte) y se llaman autos para sentencia.'] },
+        { id: 'c-sen', kind: 'final', x: 1188, y: 100, w: 186, h: 100, head: 'DOBLE INSTANCIA', title: 'Sentencia → Cámara', sub: 'Desde llamamiento firme\nCámara Civil → SCJM', fuero: 'civil',
+          info: ['Sentencia y Doble Instancia (art. 86)', 'El juez dicta sentencia en 30 días desde que queda firme el decreto de llamamiento de autos. Es apelable ante la Cámara de Apelaciones Civil (2ª instancia) y luego recurrible extraordinariamente ante la SCJM.'] },
 
         // Carril B: Pequeñas causas
         { id: 'p-rec', kind: 'start', x: 30, y: 298, w: 168, h: 80, title: 'Reclamo ≤ 3 JUS', sub: 'Consumo individual\no conflicto vecinal', fuero: 'concursal',
@@ -65,10 +65,10 @@
           info: ['Sentencia en la misma audiencia', 'El juez de Paz dicta sentencia inmediatamente al cerrar la audiencia única (sin esperar los 30 días del proceso ordinario).'] }
       ],
       arrows: [
-        { from: [188, 147], to: [286, 147], pill: '20 días', fam: 'medio', quizQ: '¿Plazo para contestar demanda en proceso civil de conocimiento?', quizOpts: ['8 días', '15 días', '20 días', '30 días'], quizAns: '20 días', quizExp: 'Familia del 20: contestar una demanda civil completa lleva 20 días.' },
-        { from: [454, 147], to: [550, 147], pill: '20 días', fam: 'medio', quizQ: '¿A cuántos días de contestar la demanda se fija la Audiencia Inicial civil?', quizOpts: ['5 días', '10 días', '20 días', '30 días'], quizAns: '20 días', quizExp: 'Audiencia Inicial a los 20 días de contestar (M2 pág. 34).' },
-        { from: [728, 147], to: [848, 147], pill: 'Etapa prueba', fam: 'paso' },
-        { from: [1042, 147], to: [1132, 147], pill: '30 días', fam: 'largo', quizQ: '¿Plazo del juez civil para dictar Sentencia de conocimiento (art. 86)?', quizOpts: ['10 días', '15 días', '20 días', '30 días'], quizAns: '30 días', quizExp: 'Escalera del art. 86 CPCCyT: Decretos 2 días · Autos 10 días · Sentencias 30 días.' },
+        { from: [180, 150], to: [272, 150], pill: '20 días', fam: 'medio', quizQ: '¿Plazo para contestar demanda en proceso civil de conocimiento?', quizOpts: ['8 días', '15 días', '20 días', '30 días'], quizAns: '20 días', quizExp: 'Familia del 20: contestar una demanda civil completa lleva 20 días.' },
+        { from: [432, 150], to: [524, 150], pill: '20 días', fam: 'medio', quizQ: '¿A cuántos días de contestar la demanda se fija la Audiencia Inicial civil?', quizOpts: ['5 días', '10 días', '20 días', '30 días'], quizAns: '20 días', quizExp: 'Audiencia Inicial a los 20 días de contestar (M2 pág. 34).' },
+        { from: [726, 150], to: [892, 150], pill: 'Si no fijó: ≥ 10 días', fam: 'medio', quizQ: 'Si en la Audiencia Inicial NO se fijó fecha de Audiencia Final (art. 173 inc. h), ¿en qué plazo mínimo debe fijarse?', quizOpts: ['Mínimo 3 días', 'Mínimo 5 días', 'Mínimo 10 días', 'Mínimo 20 días'], quizAns: 'Mínimo 10 días', quizExp: 'Regla general de audiencias: 5 días antes. Excepción de Audiencia Final sin fecha previa en la Inicial: plazo mínimo de 10 días (M2 pág. 9).' },
+        { from: [1098, 150], to: [1186, 150], pill: '30 días', fam: 'largo', quizQ: '¿Plazo del juez civil para dictar Sentencia de conocimiento (art. 86)?', quizOpts: ['10 días', '15 días', '20 días', '30 días'], quizAns: '30 días', quizExp: 'Escalera del art. 86 CPCCyT: Decretos 2 días · Autos 10 días · Sentencias 30 días desde el llamamiento firme.' },
         { from: [198, 338], to: [314, 338], pill: '15 a 30 días', fam: 'largo', quizQ: '¿En qué rango de días se fija la audiencia única de Pequeñas Causas?', quizOpts: ['3 a 5 días', '5 a 10 días', '10 a 20 días', '15 a 30 días'], quizAns: '15 a 30 días', quizExp: 'No confundir el monto (≤ 3 JUS) con el plazo de la audiencia (15 a 30 días).' },
         { from: [542, 338], to: [644, 338], pill: 'En el acto', fam: 'paso' }
       ],
