@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#1c354a">
   <title>Estructura Visual del Poder Judicial · Mendoza 2026</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230b7274'/%3E%3Cpath d='M20 8L8 15h24L20 8zm-9 9v10h4V17h-4zm7 0v10h4V17h-4zm7 0v10h4V17h-4zM7 29v3h26v-3H7z' fill='white'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="estructura.css?v=20261205">
+  <link rel="stylesheet" href="estructura.css?v=20261206c">
 </head>
 <body>
 
@@ -30,7 +30,7 @@
     <div>
       <p class="hero-eyebrow">Mapa interactivo · Módulos 1 y 2 oficiales 2026</p>
       <h1>Estructura Interna del Poder Judicial de Mendoza</h1>
-      <p class="hero-lead">Tres diagramas visuales con pan/zoom, silueta territorial de las 4 Circunscripciones y circuitos anti-cruces de Familia y Penal Juvenil. Tocá cualquier órgano para abrir su ficha o activá <strong>Desafío: ¿Dónde va?</strong> para fijarlo jugando.</p>
+      <p class="hero-lead">Cuatro vistas interactivas: árbol jerárquico con pan/zoom, mapa territorial de las 4 Circunscripciones, circuitos anti-cruces de Familia y Juvenil, y <strong>recorridos paso a paso de todos los procesos</strong> con plazos sobre las flechas y comparadores de gemelos tramposos.</p>
     </div>
     <div class="hero-meta">
       <div class="meta-chip"><strong>1 SCJM</strong>Mín. 7 Ministros + 1 Proc.</div>
@@ -46,6 +46,7 @@
       <button class="view-tab active" data-view="tree" role="tab" aria-selected="true" type="button">1. Árbol Jerárquico</button>
       <button class="view-tab" data-view="map" role="tab" aria-selected="false" type="button">2. Mapa de Mendoza (4 Circ.)</button>
       <button class="view-tab" data-view="flows" role="tab" aria-selected="false" type="button">3. Circuitos Familia y Juvenil</button>
+      <button class="view-tab" data-view="processes" role="tab" aria-selected="false" type="button">4. Procesos Paso a Paso</button>
     </div>
     <span id="memCounter" class="mem-counter hide">Destapadas 0 / 0</span>
   </div>
@@ -779,6 +780,71 @@
     </div>
   </section>
 
+  <!-- ========================================================= -->
+  <!-- VISTA 4: PROCESOS PASO A PASO (9 PROCESOS + 3 GEMELOS)    -->
+  <!-- ========================================================= -->
+  <section id="view-processes" class="view-panel hide">
+    <div class="proc-toolbar">
+      <div class="proc-selector-wrap">
+        <div class="proc-main-row">
+          <span class="pills-label">Recorridos:</span>
+          <div id="procPillsMain" class="pills-row" aria-label="Elegir proceso judicial"></div>
+        </div>
+        <div class="proc-twins-row">
+          <span class="pills-label" style="color:#9a6e14;">Comparar gemelos:</span>
+          <div id="procPillsTwins" class="pills-row" aria-label="Comparadores lado a lado"></div>
+        </div>
+      </div>
+      <div class="zoom-controls">
+        <button id="procQuizBtn" class="zoom-btn fs-btn" type="button" title="Practicar plazos y claves directamente sobre este recorrido">⏱️ Practicar recorrido</button>
+        <button id="procMemBtn" class="zoom-btn fs-btn" type="button" aria-pressed="false" title="Tapar plazos sobre las flechas para repasar de memoria">🧠 Memoria</button>
+        <span class="zoom-sep" aria-hidden="true"></span>
+        <button id="procToggleInspectorBtn" class="zoom-btn fs-btn" type="button" aria-expanded="false">📋 Ficha</button>
+        <button id="procFsBtn" class="zoom-btn fs-btn" type="button" title="Expandir a pantalla completa">⛶ Pantalla completa</button>
+      </div>
+    </div>
+
+    <div id="procQuizBar" class="challenge-bar hide" role="status" aria-live="polite">
+      <div style="flex:1;min-width:240px;">
+        <div class="challenge-eyebrow">⏱️ Entrenamiento sobre el diagrama</div>
+        <p id="procQuizPrompt" class="challenge-prompt"></p>
+        <p id="procQuizFb" class="challenge-feedback"></p>
+      </div>
+      <div class="challenge-right">
+        <span id="procQuizScore" class="challenge-score">0/0</span>
+        <div id="procQuizOpts" class="quiz-chips-row"></div>
+        <button id="procQuizExit" class="tool-btn" type="button">Salir</button>
+      </div>
+    </div>
+
+    <div class="proc-header-bar">
+      <h2 id="procTitle"></h2>
+      <div class="proc-header-right">
+        <span id="procBadge" class="flow-tag"></span>
+        <a id="procPdfLink" class="flow-tag flow-tag-link" href="#" target="_blank" rel="noopener">PDF M2 ↗</a>
+      </div>
+    </div>
+
+    <div class="proc-legend" aria-label="Código de colores de los plazos en flechas">
+      <span class="proc-leg-label">Plazos en flechas:</span>
+      <span class="proc-leg-pill leg-express">● Hasta 3 días / 24 hs</span>
+      <span class="proc-leg-pill leg-corto">● 5 a 8 días</span>
+      <span class="proc-leg-pill leg-medio">● 10 a 20 días</span>
+      <span class="proc-leg-pill leg-largo">● 25 días, meses o años</span>
+      <span class="proc-leg-pill leg-paso">● Paso sin plazo</span>
+    </div>
+
+    <div id="procGrid" class="inspector-grid inspector-collapsed">
+      <div class="proc-canvas-col">
+        <div class="canvas-shell flow-scroll" style="padding: 10px;">
+          <div id="procCanvasHost"></div>
+        </div>
+        <p class="canvas-caption">Clic en cualquier estación para abrir su ficha normativa · Usá <strong>🧠 Memoria</strong> para tapar los plazos · ← Deslizá en móvil →</p>
+      </div>
+      <aside id="procInspector" class="inspector-card" aria-live="polite"></aside>
+    </div>
+  </section>
+
 </main>
 
 <footer class="page-foot">
@@ -786,6 +852,7 @@
   <span><a href="index.html">Cuaderno</a> · <a href="hoja-de-oro.html">Hoja de Oro</a> · <a href="memoria.html">Mapas y tarjetas</a> · <a href="taller.html">Taller</a></span>
 </footer>
 
-<script src="estructura.js?v=20261205"></script>
+<script src="estructura.js?v=20261206c"></script>
+<script src="procesos.js?v=20261206c"></script>
 </body>
 </html>

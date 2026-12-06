@@ -720,6 +720,7 @@
     memCounter.textContent = 'Destapadas ' + rev + ' / ' + items.length;
     memCounter.classList.remove('hide');
   }
+  window.__updateStructureMemoryCounter = updateMemoryCounter;
 
   memoryToggle.addEventListener('click', () => {
     memoryMode = !memoryMode;
