@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17304d">
-  <title>Laboratorios Visuales · Plazos, Sistemas (M2), DD.HH. (M3) y Atención (M5) · PJM 2026</title>
+  <title>Laboratorios Visuales · Plazos, Sistemas, Casos M2, DD.HH. (M3) y Atención (M5) · PJM 2026</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230b7274'/%3E%3Cpath d='M20 7L8 14h24L20 7zm-9 9v10h4V16h-4zm7 0v10h4V16h-4zm7 0v10h4V16h-4zM7 28v3h26v-3H7z' fill='white'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="modulo1.css?v=20261206b">
-  <link rel="stylesheet" href="laboratorios.css?v=20261206b">
+  <link rel="stylesheet" href="laboratorios.css?v=20261206d">
 </head>
 <body>
 
@@ -30,11 +30,11 @@
   <div class="hero-inner">
     <div>
       <p class="hero-eyebrow">Entrenamiento interactivo · Módulos 2, 3 y 5 oficiales 2026</p>
-      <h1>Gimnasio de Plazos, Sistemas, DD.HH. y Atención Judicial</h1>
-      <p class="hero-lead">Mapas interactivos, botones <strong>ⓘ</strong> con link directo al PDF oficial, desplegables para profundizar, juegos de mazo y <strong>modo sin opciones</strong> para plazos.</p>
+      <h1>Gimnasio de Plazos, Sistemas, Casos Prácticos, DD.HH. y Atención</h1>
+      <p class="hero-lead">Mapas interactivos, botones <strong>ⓘ</strong> con link al PDF oficial, juegos de mazo, <strong>escritura libre de plazos</strong> y <strong>22 expedientes prácticos con cuentas</strong> + simuladores en vivo (Art. 45 LCQ, JUS y BLSG).</p>
     </div>
     <div class="hero-meta">
-      <div class="meta-chip"><strong>M2 · Plazos y Sistemas</strong>5 familias · Escritura libre</div>
+      <div class="meta-chip"><strong>M2 · Plazos, Sistemas y Casos</strong>33 plazos · 22 expedientes · 3 simuladores</div>
       <div class="meta-chip"><strong>M3 · DD.HH. (23 págs.)</strong>Barreras · 75 inc. 22 · Corte IDH</div>
       <div class="meta-chip"><strong>M5 · Atención (32 págs.)</strong>Maslow · Iceberg · Ética</div>
     </div>
@@ -48,6 +48,7 @@
       <button id="tab-sistemas" class="view-tab" data-view="sistemas" role="tab" aria-selected="false" aria-controls="view-sistemas" type="button">2. Sistemas y Competencias (M2)</button>
       <button id="tab-ddhh" class="view-tab" data-view="ddhh" role="tab" aria-selected="false" aria-controls="view-ddhh" type="button">3. DD.HH. y Barreras (M3)</button>
       <button id="tab-atencion" class="view-tab" data-view="atencion" role="tab" aria-selected="false" aria-controls="view-atencion" type="button">4. Competencias y Atención (M5)</button>
+      <button id="tab-casos" class="view-tab" data-view="casos" role="tab" aria-selected="false" aria-controls="view-casos" type="button">5. Casos y Cuentas (M2)</button>
     </div>
     <span id="memCounter" class="mem-counter hide">Destapadas 0 / 0</span>
   </div>
@@ -127,6 +128,21 @@
     <div id="sub-atencion-duel" class="sub-panel hide"></div>
   </section>
 
+  <!-- PESTAÑA 5: CASOS PRÁCTICOS CON CUENTAS Y DECISIONES (M2) -->
+  <section id="view-casos" class="view-panel hide" role="tabpanel" aria-labelledby="tab-casos">
+    <div class="subtoolbar">
+      <div class="pills-row">
+        <span class="pills-label">Modo:</span>
+        <button class="pill pill-game active" data-sub="casos-play" type="button">⚖️ Resolver Expedientes (22 casos)</button>
+        <button class="pill" data-sub="casos-sim" type="button">🎛️ Simulador en Vivo (Art. 45 · JUS · BLSG)</button>
+      </div>
+      <a class="source-link" href="estructura.html#procesos">🏛️ Ver diagramas de procesos ↗</a>
+    </div>
+
+    <div id="sub-casos-play" class="sub-panel stack-14"></div>
+    <div id="sub-casos-sim" class="sub-panel is-visual hide stack-14"></div>
+  </section>
+
 </main>
 
 <!-- POPOVER SINGLETON ACCESIBLE PARA TODOS LOS BOTONES ⓘ -->
@@ -146,6 +162,7 @@
   <span><a href="index.html">Cuaderno</a> · <a href="modulo1.html">Laboratorio M1</a> · <a href="estructura.html">Estructura PJM (M2)</a> · <a href="hoja-de-oro.html">Hoja de Oro</a></span>
 </footer>
 
-<script src="laboratorios.js?v=20261206b"></script>
+<script src="laboratorios.js?v=20261206c"></script>
+<script src="casos-m2.js?v=20261206b"></script>
 </body>
 </html>

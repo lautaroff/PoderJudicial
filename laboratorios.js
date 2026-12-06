@@ -1836,6 +1836,12 @@
   }
   if (printBtn) printBtn.addEventListener('click', () => window.print());
 
+  // Exponer puente limpio para módulos hermanos (ej. casos-m2.js)
+  window.M2Labs = {
+    registerInteractive: (h) => interactiveRegistry.push(h),
+    switchView
+  };
+
   // Boot
   buildPlazosVisual();
   buildFreePlazosGame();
@@ -1845,5 +1851,5 @@
   initAllGames();
 
   const h = (location.hash || '').replace('#', '');
-  if (['plazos', 'sistemas', 'ddhh', 'atencion'].includes(h)) switchView(h);
+  if (['plazos', 'sistemas', 'ddhh', 'atencion', 'casos'].includes(h)) switchView(h);
 })();
