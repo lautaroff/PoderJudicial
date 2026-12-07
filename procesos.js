@@ -65,10 +65,10 @@
           info: ['Sentencia en la misma audiencia', 'El juez de Paz dicta sentencia inmediatamente al cerrar la audiencia única (sin esperar los 30 días del proceso ordinario).'] }
       ],
       arrows: [
-        { from: [180, 152], to: [272, 152], pill: '20 días', fam: 'medio', quizQ: '¿Plazo para contestar demanda en proceso civil de conocimiento?', quizOpts: ['8 días', '15 días', '20 días', '30 días'], quizAns: '20 días', quizExp: 'Familia del 20: contestar una demanda civil completa lleva 20 días.' },
-        { from: [432, 152], to: [524, 152], pill: '20 días', fam: 'medio', quizQ: '¿A cuántos días de contestar la demanda se fija la Audiencia Inicial civil?', quizOpts: ['5 días', '10 días', '20 días', '30 días'], quizAns: '20 días', quizExp: 'Audiencia Inicial a los 20 días de contestar (M2 pág. 34).' },
-        { from: [730, 152], to: [894, 152], pill: 'Si no fijó: ≥ 10 días', fam: 'medio', quizQ: 'Si en la Audiencia Inicial NO se fijó fecha de Audiencia Final (art. 173 inc. h), ¿en qué plazo mínimo debe fijarse?', quizOpts: ['Mínimo 3 días', 'Mínimo 5 días', 'Mínimo 10 días', 'Mínimo 20 días'], quizAns: 'Mínimo 10 días', quizExp: 'Regla general de audiencias: 5 días antes. Excepción de Audiencia Final sin fecha previa en la Inicial: plazo mínimo de 10 días (M2 pág. 9).' },
-        { from: [1100, 152], to: [1186, 152], pill: '30 días', fam: 'largo', quizQ: '¿Plazo del juez civil para dictar Sentencia de conocimiento (art. 86)?', quizOpts: ['10 días', '15 días', '20 días', '30 días'], quizAns: '30 días', quizExp: 'Escalera del art. 86 CPCCyT: Decretos 2 días · Autos 10 días · Sentencias 30 días desde el llamamiento firme.' },
+        { from: [180, 152], to: [272, 152], pill: '20 días', subPill: 'desde notif.', fam: 'medio', quizQ: '¿Plazo para contestar demanda en proceso civil de conocimiento?', quizOpts: ['8 días', '15 días', '20 días', '30 días'], quizAns: '20 días', quizExp: 'Familia del 20: contestar una demanda civil completa lleva 20 días desde la notificación.' },
+        { from: [432, 152], to: [524, 152], pill: '20 días', fam: 'medio', quizQ: '¿A cuántos días de contestar la demanda se fija la Audiencia Inicial civil?', quizOpts: ['5 días', '10 días', '20 días', '30 días'], quizAns: '20 días', quizExp: 'Audiencia Inicial a los 20 días de contestar (M2 pág. 34; en Ley 9001 art. 165 media traslado de 10 días al actor).' },
+        { from: [730, 152], to: [894, 152], pill: 'Si no fijó: ≥ 10 días', subPill: 'tras prueba no oral', fam: 'medio', quizQ: 'Si en la Audiencia Inicial NO se fijó fecha de Audiencia Final (art. 173 inc. h), ¿en qué plazo mínimo debe fijarse?', quizOpts: ['Mínimo 3 días', 'Mínimo 5 días', 'Mínimo 10 días', 'Mínimo 20 días'], quizAns: 'Mínimo 10 días', quizExp: 'Regla general de audiencias: 5 días antes. Excepción de Audiencia Final sin fecha previa en la Inicial: plazo mínimo de 10 días (M2 pág. 9; 10 a 20 d. en art. 200 I).' },
+        { from: [1100, 152], to: [1186, 152], pill: '30 días', subPill: 'llam. firme', fam: 'largo', quizQ: '¿Plazo del juez civil para dictar Sentencia de conocimiento (art. 86)?', quizOpts: ['10 días', '15 días', '20 días', '30 días'], quizAns: '30 días', quizExp: 'Escalera del art. 86 CPCCyT: Decretos 2 días · Autos 10 días · Sentencias 30 días desde el llamamiento firme.' },
         { from: [240, 350], to: [348, 350], pill: '15 a 30 días', fam: 'largo', quizQ: '¿En qué rango de días se fija la audiencia única de Pequeñas Causas?', quizOpts: ['3 a 5 días', '5 a 10 días', '10 a 20 días', '15 a 30 días'], quizAns: '15 a 30 días', quizExp: 'No confundir el monto de consumo (≤ 3 JUS) con el plazo de la audiencia (15 a 30 días).' },
         { from: [566, 350], to: [660, 350], pill: 'En el acto', fam: 'paso' }
       ],
@@ -121,16 +121,16 @@
       ],
       arrows: [
         { from: [196, 165], to: [282, 165], pill: '5 días', fam: 'corto', quizQ: '¿En qué plazo dicta el juez la sentencia monitoria inicial?', quizOpts: ['2 días', '5 días', '10 días', '15 días'], quizAns: '5 días', quizExp: 'En todos los monitorios (común y desalojo), la sentencia monitoria inicial se dicta en 5 días sin oír antes al demandado.' },
-        { from: [488, 165], to: [562, 165], pill: '5 días', fam: 'corto', quizQ: '¿Plazo del demandado para oponerse en un Monitorio Común?', quizOpts: ['3 días', '5 días', '10 días', '15 días'], quizAns: '5 días', quizExp: 'Monitorio Común = 5 días (solo Desalojo sube a 15 días).' },
-        { from: [656, 152], to: [758, 129], pill: 'SÍ: 5 días', fam: 'corto', color: '#226a4a', quizQ: 'Si hay oposición en Monitorio, ¿qué plazo tiene el actor para contestar?', quizOpts: ['3 días', '5 días', '10 días', '15 días'], quizAns: '5 días', quizExp: 'Familia del 5: traslado al actor en monitorio = 5 días.' },
+        { from: [488, 165], to: [562, 165], pill: '5 días', subPill: 'desde notif.', fam: 'corto', quizQ: '¿Plazo del demandado para oponerse en un Monitorio Común?', quizOpts: ['3 días', '5 días', '10 días', '15 días'], quizAns: '5 días', quizExp: 'Monitorio Común = 5 días desde la notificación de la sentencia monitoria (solo Desalojo sube a 15 días).' },
+        { from: [656, 152], to: [758, 129], pill: 'SÍ: 5 días', fam: 'corto', color: '#226a4a', quizQ: 'Si hay oposición en Monitorio, ¿qué plazo tiene el actor para contestar?', quizOpts: ['3 días', '5 días', '10 días', '15 días'], quizAns: '5 días', quizExp: 'Familia del 5: traslado al actor en monitorio = 5 días (solo si pasa el filtro de admisibilidad art. 235 III).' },
         { from: [656, 178], to: [758, 220], pill: 'NO', fam: 'paso', color: '#a63749' },
-        { from: [964, 129], to: [1062, 129], pill: '10 días', fam: 'medio', quizQ: '¿Plazo del juez para dictar la Sentencia Definitiva en proceso monitorio?', quizOpts: ['5 días', '10 días', '20 días', '30 días'], quizAns: '10 días', quizExp: '¡Cuidado con el 30! 30 días es conocimiento civil; la sentencia definitiva monitoria es en 10 días.' },
+        { from: [964, 129], to: [1062, 129], pill: '10 días', subPill: 'en estado', fam: 'medio', quizQ: '¿Plazo del juez para dictar la Sentencia Definitiva en proceso monitorio?', quizOpts: ['5 días', '10 días', '20 días', '30 días'], quizAns: '10 días', quizExp: '¡Cuidado con el 30! 30 días es conocimiento civil; la sentencia definitiva monitoria es en 10 días desde que queda en estado (tras prueba si hubo).' },
 
         { from: [196, 391], to: [282, 391], pill: '5 días', fam: 'corto' },
-        { from: [488, 391], to: [562, 391], pill: '15 días', fam: 'medio', color: '#a63749', quizQ: '¿Plazo del demandado para oponerse en el Monitorio de Desalojo?', quizOpts: ['5 días', '10 días', '15 días', '20 días'], quizAns: '15 días', quizExp: 'Desalojo (arts. 237–238, contrato escrito de locación o comodato) es la gran excepción: otorga 15 días.' },
+        { from: [488, 391], to: [562, 391], pill: '15 días', subPill: 'desde notif.', fam: 'medio', color: '#a63749', quizQ: '¿Plazo del demandado para oponerse en el Monitorio de Desalojo?', quizOpts: ['5 días', '10 días', '15 días', '20 días'], quizAns: '15 días', quizExp: 'Desalojo (arts. 237–238, contrato escrito de locación o comodato) es la gran excepción: otorga 15 días desde la notificación por Oficial.' },
         { from: [656, 378], to: [758, 355], pill: 'SÍ: 5 días', fam: 'corto', color: '#226a4a' },
         { from: [656, 404], to: [758, 446], pill: 'NO', fam: 'paso', color: '#a63749' },
-        { from: [964, 355], to: [1062, 355], pill: '10 días', fam: 'medio' }
+        { from: [964, 355], to: [1062, 355], pill: '10 días', subPill: 'autos firme', fam: 'medio' }
       ],
       flags: [
         { x: 26, y: 510, w: 1346, h: 78, kind: 'gold', title: '⚡ Pagaré de Consumo (art. 245 CPCCyT · «Título complejo» · M2 págs. 30–31)', text: 'Si se presume relación de consumo, el juez —de oficio o a pedido de parte— exige integrar el pagaré con la documentación causal (ej. mutuo) formando un «título complejo».\nHace prevalecer el art. 42 CN, art. 36 LDC y arts. 1097/1119/1120 CCCN (derecho de información) frente a la abstracción cambiaria.' }
@@ -181,11 +181,11 @@
           info: ['Recaudadores, Registro y Emergencia (art. 248, 250 III y 258 VI · págs. 43–48 y 51)', '• Registro de Recaudadores (público, gratuito, internet): a cargo de Oficina de Profesionales en 1ª Circ. y Delegaciones de la SCJ en las restantes.\n• Incompatibilidad y límites: recaudadores de entes FISCALES no pueden litigar contra Estado/Municipios (NO rige para recaudadores de entes NO fiscales como Cajas o Colegios). No pueden cobrar fuera del juicio ni desistir/transar sin autorización escrita; son personalmente responsables si el crédito prescribe por su dolo o culpa. Honorarios: tope 20% solo al ejecutado.\n• Auxiliares (2-2-2): hasta 2 Oficiales + 2 Receptores Ad-Hoc por recaudador, vigencia 2 años renovable con caución art. 112 inc. III.\n• Emergencia provincial: hasta 1 año desde declaración adm. (certificado damnificado + propiedad) para inembargabilidad/levantamiento, pero NO suspende el juicio.'] }
       ],
       arrows: [
-        { from: [218, 152], to: [304, 152], pill: '5 días', fam: 'corto', quizQ: '¿Plazo del ejecutado para oponer excepciones en Apremio?', quizOpts: ['3 días', '5 días', '10 días', '15 días'], quizAns: '5 días', quizExp: 'Familia del 5 en Apremio: oposición = 5 días (solo 10 excepciones taxativas).' },
-        { from: [504, 152], to: [584, 152], pill: '5 días', fam: 'corto' },
-        { from: [750, 152], to: [836, 152], pill: '30 días', fam: 'largo', quizQ: '¿Plazo total máximo para producir TODA la prueba admitida en Apremio?', quizOpts: ['10 días', '15 días', '20 días', '30 días'], quizAns: '30 días', quizExp: 'Familia del 30: toda la prueba admitida en Apremio debe producirse en 30 días (la sentencia remite al art. 235 inc. III).' },
-        { from: [1030, 152], to: [1124, 152], pill: '3 días', fam: 'express', quizQ: '¿Plazo para apelar la sentencia en el proceso de Apremio?', quizOpts: ['2 días', '3 días', '5 días', '10 días'], quizAns: '3 días', quizExp: 'Las dos «A» de Apremio son de 3 días: Apelación (3 días) y Ampliación (3 días).' },
-        { from: [238, 351], to: [328, 351], pill: '6 meses', fam: 'largo', quizQ: '¿En cuánto tiempo caduca la cautelar previa de Apremio si no se inicia demanda (sin recursos adm.)?', quizOpts: ['2 meses', '3 meses', '6 meses', '1 año'], quizAns: '6 meses', quizExp: 'Caduca a los 6 meses automáticamente, salvo recursos administrativos (en cuyo caso corre 6 meses desde su firmeza).' }
+        { from: [218, 152], to: [304, 152], pill: '5 días', subPill: 'tras notif. SM', fam: 'corto', quizQ: '¿Plazo del ejecutado para oponer excepciones en Apremio?', quizOpts: ['3 días', '5 días', '10 días', '15 días'], quizAns: '5 días', quizExp: 'Familia del 5 en Apremio: oposición = 5 días desde notificada la sentencia monitoria (solo 10 excepciones taxativas).' },
+        { from: [504, 152], to: [584, 152], pill: '5 días', subPill: 'si admite', fam: 'corto' },
+        { from: [750, 152], to: [836, 152], pill: '30 días', subPill: 'auto prueba', fam: 'largo', quizQ: '¿Plazo total máximo para producir TODA la prueba admitida en Apremio?', quizOpts: ['10 días', '15 días', '20 días', '30 días'], quizAns: '30 días', quizExp: 'Familia del 30: toda la prueba admitida en Apremio debe producirse en 30 días desde el auto admisorio (sentencia: 10 días, art. 236 inc. III).' },
+        { from: [1030, 152], to: [1124, 152], pill: '3 días', subPill: 'desde notif.', fam: 'express', quizQ: '¿Plazo para apelar la sentencia en el proceso de Apremio?', quizOpts: ['2 días', '3 días', '5 días', '10 días'], quizAns: '3 días', quizExp: 'Las dos «A» de Apremio son de 3 días: Apelación (3 días) y Ampliación (3 días).' },
+        { from: [238, 351], to: [328, 351], pill: '6 meses', subPill: 'desde traba*', fam: 'largo', quizQ: '¿En cuánto tiempo caduca la cautelar previa de Apremio si no se inicia demanda (sin recursos adm.)?', quizOpts: ['2 meses', '3 meses', '6 meses', '1 año'], quizAns: '6 meses', quizExp: 'Caduca a los 6 meses automáticamente desde la traba, salvo recursos administrativos (en cuyo caso corre 6 meses desde su firmeza).' }
       ],
       flags: [
         { x: 26, y: 454, w: 1346, h: 76, kind: 'red', title: '🚫 Trampas clásicas de Apremio (art. 250 incs. VI–VII y art. 258 inc. VI)', text: '1) Prohibido cuestionar inconstitucionalidad u origen del tributo · *Acción Procesal Administrativa (APA) NO impide apremio salvo resolución de la SCJM.\n2) La emergencia provincial (hasta 1 año desde declaración adm.) permite inembargabilidad o levantar embargos, pero NO suspende la tramitación del juicio.' }
@@ -224,9 +224,9 @@
           info: ['Acción por Dolo (art. 38 LCQ)', 'Si hubo fraude o dolo en la verificación de un crédito, el plazo para atacar la sentencia verificatoria es de 90 días.'] }
       ],
       arrows: [
-        { from: [218, 158], to: [304, 158], pill: '15–20 días', fam: 'medio', quizQ: '¿Plazo de verificación tempestiva de créditos en Concurso Preventivo?', quizOpts: ['5–10 días', '10–15 días', '15–20 días', '20–30 días'], quizAns: '15–20 días', quizExp: 'Verificación tempestiva en Concurso Preventivo = 15 a 20 días (en Quiebra = 20 días).' },
-        { from: [504, 158], to: [588, 158], pill: '10 días', fam: 'medio', quizQ: 'Tras el Informe Individual (20 d.), ¿en cuánto dicta el juez la Sentencia Verificatoria?', quizOpts: ['5 días', '10 días', '15 días', '20 días'], quizAns: '10 días', quizExp: 'Familia del 10: Sentencia verificatoria = 10 días.' },
-        { from: [794, 158], to: [884, 158], pill: '90–120 días', fam: 'largo', quizQ: '¿Cuánto dura el Período de Exclusividad en el Concurso Preventivo?', quizOpts: ['30–60 días', '60–90 días', '90–120 días', '20–40 días'], quizAns: '90–120 días', quizExp: 'Negociar con todos los acreedores dura de 3 a 4 meses: 90 a 120 días.' },
+        { from: [218, 158], to: [304, 158], pill: '15–20 días', subPill: 'tras edictos', fam: 'medio', quizQ: '¿Plazo de verificación tempestiva de créditos en Concurso Preventivo?', quizOpts: ['5–10 días', '10–15 días', '15–20 días', '20–30 días'], quizAns: '15–20 días', quizExp: 'Verificación tempestiva en Concurso Preventivo = 15 a 20 días desde el día estimado de fin de edictos (en Quiebra = 20 días).' },
+        { from: [504, 158], to: [588, 158], pill: '10 días', subPill: 'tras Inf. Ind.', fam: 'medio', quizQ: 'Tras el Informe Individual (20 d.), ¿en cuánto dicta el juez la Sentencia Verificatoria?', quizOpts: ['5 días', '10 días', '15 días', '20 días'], quizAns: '10 días', quizExp: 'Familia del 10: Sentencia verificatoria = 10 días DESPUÉS de presentado el Informe Individual del síndico.' },
+        { from: [794, 158], to: [884, 158], pill: '90–120 días', subPill: 'tras art. 42', fam: 'largo', quizQ: '¿Cuánto dura el Período de Exclusividad en el Concurso Preventivo?', quizOpts: ['30–60 días', '60–90 días', '90–120 días', '20–40 días'], quizAns: '90–120 días', quizExp: 'Dura 90 a 120 días contados desde notificada por ministerio de la ley la Resolución de Categorización (art. 42).' },
         { from: [1078, 158], to: [1176, 158], pill: 'Con mayorías', fam: 'paso' },
         { from: [656, 208], to: [586, 306], pill: '20 días', fam: 'medio', quizQ: '¿Plazo del recurso de Revisión (art. 37) contra la sentencia verificatoria?', quizOpts: ['5 días', '10 días', '20 días', '90 días'], quizAns: '20 días', quizExp: 'Revisión = 20 días (familia del 20); Dolo = 90 días.' },
         { from: [734, 208], to: [846, 306], pill: '90 días', fam: 'largo', quizQ: '¿Plazo de la acción por Dolo (art. 38) en Concurso Preventivo?', quizOpts: ['20 días', '30 días', '60 días', '90 días'], quizAns: '90 días', quizExp: 'Descubrir un fraude lleva tiempo: acción por Dolo = 90 días.' }
@@ -277,16 +277,16 @@
           info: ['Salida sin mayorías', 'El juez puede citar a audiencia conciliatoria (art. 370), disponer homologación parcial (art. 365) o concluir el concurso (art. 372).'] }
       ],
       arrows: [
-        { from: [244, 157], to: [332, 157], pill: '20 días', fam: 'medio', quizQ: 'En Quiebra, ¿cuál es el plazo para la verificación tempestiva de créditos ante el síndico?', quizOpts: ['5 días', '10 días', '15 días', '20 días'], quizAns: '20 días', quizExp: 'En Quiebra la verificación es de 20 días (en Concurso Preventivo es de 15 a 20 días). Recordá también el trío del deudor: Reposición 5 d., Incompetencia 5 d., Conversión 10 d.' },
-        { from: [548, 157], to: [644, 157], pill: 'Liquidación', fam: 'paso' },
+        { from: [244, 157], to: [332, 157], pill: '20 días', subPill: 'tras edictos', fam: 'medio', quizQ: 'En Quiebra, ¿cuál es el plazo para la verificación tempestiva de créditos ante el síndico?', quizOpts: ['5 días', '10 días', '15 días', '20 días'], quizAns: '20 días', quizExp: 'En Quiebra la verificación es de 20 días desde el fin estimado de edictos (en Concurso Preventivo es de 15 a 20 días).' },
+        { from: [548, 157], to: [644, 157], pill: 'Paralela (203)', subPill: 'desde Incaut.', fam: 'paso' },
         { from: [860, 157], to: [964, 157], pill: 'Dividendos', fam: 'paso' },
-        { from: [1098, 157], to: [1186, 157], pill: '2 años', fam: 'largo', quizQ: 'En Quiebra, ¿cuánto tiempo pasa desde la Clausura hasta la Conclusión?', quizOpts: ['6 meses', '1 año', '2 años', '5 años'], quizAns: '2 años', quizExp: 'Clausura (pausa) + 2 años sin nuevos bienes → Conclusión definitiva.' },
+        { from: [1098, 157], to: [1186, 157], pill: '2 años', subPill: 'desde Clausura', fam: 'largo', quizQ: 'En Quiebra, ¿cuánto tiempo pasa desde la Clausura hasta la Conclusión?', quizOpts: ['6 meses', '1 año', '2 años', '5 años'], quizAns: '2 años', quizExp: 'Clausura (pausa) + 2 años sin nuevos bienes → Conclusión definitiva.' },
 
-        { from: [230, 395], to: [318, 395], pill: '25 días', fam: 'largo', quizQ: '¿Plazo para juntar conformidades en el Concurso del Consumidor?', quizOpts: ['10 días', '15 días', '20 días', '25 días'], quizAns: '25 días', quizExp: 'Es el único plazo de 25 días de todo el Módulo 2 (apertura 5 + edictos 5 + conformidades 25).' },
+        { from: [230, 395], to: [318, 395], pill: '25 días', subPill: 'tras edictos', fam: 'largo', quizQ: '¿Plazo para juntar conformidades en el Concurso del Consumidor?', quizOpts: ['10 días', '15 días', '20 días', '25 días'], quizAns: '25 días', quizExp: 'Es el único plazo de 25 días de todo el Módulo 2 (5 d. edictos + 25 d. = 30 d. desde orden de edictos en art. 363 CPCCyT).' },
         { from: [500, 395], to: [584, 395], pill: 'Mayorías', fam: 'paso' },
         { from: [680, 382], to: [772, 347], pill: 'SÍ (45)', fam: 'paso', color: '#226a4a' },
         { from: [680, 408], to: [772, 443], pill: 'NO', fam: 'paso', color: '#a63749' },
-        { from: [1018, 347], to: [1124, 347], pill: '4 × 10 días', fam: 'medio', quizQ: 'En Concurso del Consumidor, ¿cómo son los 4 bloques de la Oposición (art. 366) antes de homologar?', quizOpts: ['4 × 5 días', '4 × 10 días', '4 × 15 días', '4 × 20 días'], quizAns: '4 × 10 días', quizExp: 'Oposición 10 d. → Vista 10 d. → Prueba 10 d. → Resolución 10 d. (previo a homologar por art. 364).' }
+        { from: [1018, 347], to: [1124, 347], pill: '4 × 10 días', subPill: 'solo si opone', fam: 'medio', quizQ: 'En Concurso del Consumidor, ¿cómo son los 4 bloques de la Oposición (art. 366) antes de homologar?', quizOpts: ['4 × 5 días', '4 × 10 días', '4 × 15 días', '4 × 20 días'], quizAns: '4 × 10 días', quizExp: 'Solo si hay oposición corren 4 × 10 días (Oposición → Vista → Prueba → Resolución); sin oposición, homologa directo (art. 364).' }
       ],
       flags: [
         { x: 26, y: 512, w: 1348, h: 64, kind: 'red', title: '⚠️ Aclaraciones clave de los gráficos oficiales (M2 págs. 112–113)', text: '1) En Quiebra, los 30 días de observaciones son a la Fecha de Cesación de Pagos (CDF), NO del Comité.  2) En el gráfico de Quiebra NO está impreso un plazo de 4 meses para liquidar.' }
@@ -337,10 +337,10 @@
       ],
       arrows: [
         { from: [204, 153], to: [298, 153], pill: 'Sin acuerdo', fam: 'paso' },
-        { from: [462, 153], to: [574, 153], pill: '8 días hábiles', fam: 'corto', quizQ: '¿Plazo para contestar demanda en el proceso ordinario Laboral (desde notificación real/social)?', quizOpts: ['5 días', '8 días hábiles', '10 días', '20 días'], quizAns: '8 días hábiles', quizExp: 'Fórmula laboral 8 + 3: contestación en 8 días hábiles desde notificación real/social, traslado al actor en 3 días.' },
-        { from: [746, 153], to: [842, 153], pill: '3 días actor', fam: 'express', quizQ: 'En Laboral, ¿qué plazo tiene el actor para el traslado de la contestación?', quizOpts: ['2 días', '3 días', '5 días', '8 días'], quizAns: '3 días', quizExp: 'Fórmula laboral 8 + 3: traslado al actor = 3 días.' },
+        { from: [462, 153], to: [574, 153], pill: '8 días hábiles', subPill: 'notif. real/soc.', fam: 'corto', quizQ: '¿Plazo para contestar demanda en el proceso ordinario Laboral (desde notificación real/social)?', quizOpts: ['5 días', '8 días hábiles', '10 días', '20 días'], quizAns: '8 días hábiles', quizExp: 'Fórmula laboral 8 + 3: contestación en 8 días hábiles desde notificación real/social, traslado al actor en 3 días.' },
+        { from: [746, 153], to: [842, 153], pill: '3 días actor', subPill: 'trasl. contest.', fam: 'express', quizQ: 'En Laboral, ¿qué plazo tiene el actor para el traslado de la contestación?', quizOpts: ['2 días', '3 días', '5 días', '8 días'], quizAns: '3 días', quizExp: 'Fórmula laboral 8 + 3: los 3 días son el traslado a la actora para responder la contestación (no el plazo a la audiencia).' },
         { from: [1048, 153], to: [1144, 153], pill: 'Inst. única', fam: 'paso', color: '#9a6e14' },
-        { from: [188, 349], to: [266, 349], pill: 'Pasa a', fam: 'paso' },
+        { from: [188, 349], to: [266, 349], pill: 'Sin acuerdo', fam: 'paso' },
         { from: [474, 349], to: [550, 349], pill: 'Apela', fam: 'paso' },
         { from: [1014, 349], to: [1112, 349], pill: 'Directo', fam: 'paso', color: '#9a6e14' }
       ],
@@ -441,7 +441,7 @@
         { from: [594, 152], to: [682, 152], pill: 'Elevación', fam: 'paso' },
         { from: [928, 152], to: [1018, 152], pill: 'Recurso', fam: 'paso' },
 
-        { from: [230, 369], to: [324, 369], pill: '4 sin causa', fam: 'paso', memKey: true, quizQ: '¿Cuántas recusaciones SIN causa admite el Voir Dire en Juicio por Jurados?', quizOpts: ['2 sin causa', '4 sin causa', '6 sin causa', '12 sin causa'], quizAns: '4 sin causa', quizExp: 'En Voir Dire (tras sortear 48 o 96 ciudadanos) hay recusaciones con causa + hasta 4 sin causa por parte.' },
+        { from: [230, 369], to: [324, 369], pill: '4 sin causa', subPill: 'Voir Dire → 12+4', fam: 'paso', memKey: true, quizQ: '¿Cuántas recusaciones SIN causa admite el Voir Dire en Juicio por Jurados?', quizOpts: ['2 sin causa', '4 sin causa', '6 sin causa', '12 sin causa'], quizAns: '4 sin causa', quizExp: 'En Voir Dire (tras sortear 48 o 96 ciudadanos) hay recusaciones con causa + hasta 4 sin causa por parte, y luego Sorteo Final de 12+4.' },
         { from: [540, 369], to: [612, 369], pill: 'Unánime', fam: 'paso', memKey: true, quizQ: '¿Qué mayoría exigen los 12 jurados titulares para dictar veredicto en Mendoza?', quizOpts: ['Mayoría simple (7/12)', 'Dos tercios (8/12)', '10 de 12 votos', 'Unánime (12/12)'], quizAns: 'Unánime (12/12)', quizExp: 'En Mendoza (Ley 9106) el veredicto del jurado popular siempre exige UNANIMIDAD de los 12 titulares.' },
         { from: [708, 355], to: [802, 317], pill: 'Culpable', fam: 'paso', color: '#226a4a' },
         { from: [708, 383], to: [802, 424], pill: 'No culpable', fam: 'paso', color: '#a63749' },
@@ -554,7 +554,7 @@
       flags: [
         { x: 1102, y: 92, w: 272, h: 264, kind: 'gold', title: '🎯 Resumen visual', text: '• Común (Paz Letrado):\nSent. 5 · Op. 5 · Trasl. 5 · Fin 10\n• Desalojo (Paz Letrado):\nSent. 5 · Op. 15 · Trasl. 5 · Fin 10\n• Apremio (Tributario):\nBoleta ≥5 · 5 · 5 · Prueba 30 · 3\n\nPagaré Consumo (245):\n«título complejo».\nCautelar*: 2 d. / 6 m. (+ rec. adm.)' }
       ],
-      trap: 'En los tres el traslado al actor es 5 días, pero solo Desalojo sube la oposición a 15 días y solo Apremio tiene prueba total de 30 días y apelación en 3 días.',
+      trap: 'En los tres el traslado al actor es 5 días, pero solo Desalojo sube la oposición a 15 días y solo Apremio fija 30 días de prueba total (M2 destaca especialmente la apelación de 3 días en Apremio, aunque en Ley 9001 también rige en monitorios arts. 237 y 252).',
       pdfPage: 30
     },
 
@@ -671,6 +671,13 @@
     }
   };
 
+  function getSubflow(nodeId) {
+    const reg = window.PROC_SUBFLOWS;
+    if (!reg || !nodeId) return null;
+    const targetId = (reg.__aliases && reg.__aliases[nodeId]) ? reg.__aliases[nodeId] : nodeId;
+    return reg[targetId] || null;
+  }
+
   // ==================== RENDERIZADOR SVG EN 3 CAPAS ESTRICTAS (0 COLISIONES) ====================
   // Capa 1: Carriles, divisores y trazos de flechas (con puntas 100% libres)
   // Capa 2: Cajas (Nodos) y Banderines (con soporte multilínea \n)
@@ -761,6 +768,9 @@
             layerPills.push('<rect class="mem-mask" x="' + px + '" y="' + py + '" width="' + pw + '" height="22" rx="11"/>');
             layerPills.push('</g>');
           }
+          if (ar.subPill && isHoriz) {
+            layerPills.push('<text x="' + cx + '" y="' + (y1 + 14) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#536c7d">' + esc(ar.subPill) + '</text>');
+          }
         }
       }
     });
@@ -821,6 +831,19 @@
         layerNodes.push('<text x="' + cx + '" y="' + (n.y + 43) + '" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1c354a">' + esc(n.title) + '</text>');
         renderSubLines(n.sub, cx, n.y + 60, '#536c7d');
       }
+
+      // Pastilla visual "⤢ N etapas" en esquina superior derecha (nunca pisa subtítulos ni flechas inferiores; oculta en quiz activo)
+      const sfObj = (!(quizState && quizState.active) && n.kind !== 'diamond') ? getSubflow(n.id) : null;
+      if (sfObj && sfObj.steps && sfObj.steps.length > 0) {
+        const lbl = '⤢ ' + sfObj.steps.length + ' etapas';
+        const bw = Math.max(62, lbl.length * 6.0 + 13);
+        const bx = n.x + n.w - bw - 6;
+        const by = n.y - 9;
+        layerNodes.push('<g class="node-zoom-pill">');
+        layerNodes.push('<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="15.5" rx="7.75" fill="#1c354a" stroke="#f6e1a8" stroke-width="1.2"/>');
+        layerNodes.push('<text x="' + (bx + bw / 2) + '" y="' + (by + 10.8) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#f6e1a8">' + esc(lbl) + '</text>');
+        layerNodes.push('</g>');
+      }
       layerNodes.push('</g>');
     });
 
@@ -867,6 +890,7 @@
     const procBadge = document.getElementById('procBadge');
     const procPdfLink = document.getElementById('procPdfLink');
     const procInspector = document.getElementById('procInspector');
+    const procSubflowDrawer = document.getElementById('procSubflowDrawer');
     const procGrid = document.getElementById('procGrid');
     const procToggleIns = document.getElementById('procToggleInspectorBtn');
     const procFsBtn = document.getElementById('procFsBtn');
@@ -882,6 +906,7 @@
     if (!pillsMain || !canvasHost) return;
 
     let currentProc = 'civil';
+    let selectedNodeId = null;
     let insOpen = false;
     let isProcFs = false;
     let quiz = { active: false, queue: [], pos: 0, activeKey: null, done: {}, ok: 0 };
@@ -923,7 +948,10 @@
       procToggleIns.textContent = open ? '✕ Ocultar ficha' : '📋 Ficha';
       procToggleIns.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
-    procToggleIns.addEventListener('click', () => setInsOpen(!insOpen));
+    procToggleIns.addEventListener('click', () => {
+      if (quiz.active) return;
+      setInsOpen(!insOpen);
+    });
 
     function setProcFullscreen(on) {
       isProcFs = on;
@@ -943,35 +971,173 @@
       if (!document.fullscreenElement && isProcFs) setProcFullscreen(false);
     });
 
+    function closeSubflow() {
+      if (!procSubflowDrawer) return;
+      procSubflowDrawer.classList.add('hide');
+      procSubflowDrawer.innerHTML = '';
+      if (typeof window.__updateStructureMemoryCounter === 'function') {
+        window.__updateStructureMemoryCounter();
+      }
+    }
+
+    function renderSubflow(nodeObj, autoScroll) {
+      if (!procSubflowDrawer || quiz.active) return;
+      const sf = nodeObj ? getSubflow(nodeObj.id) : null;
+      if (!sf || !sf.steps || !sf.steps.length) {
+        closeSubflow();
+        return;
+      }
+      const P = PROCESSES[currentProc];
+      const accent = (FUERO_COL[nodeObj.fuero] || FUERO_COL.civil).stroke;
+      const pdfP = sf.pdfPage || P.pdfPage;
+
+      function renderPlazoPill(plazo, fam) {
+        if (!plazo) return '';
+        const fKey = fam || 'paso';
+        const isMask = fKey !== 'paso';
+        return '<span class="sf-plazo f-' + fKey + (isMask ? ' mem-item' : '') + '">' + esc(plazo) + '</span>';
+      }
+
+      function renderConnector(plazo, fam, trigger) {
+        let out = '<div class="sf-conn">';
+        if (plazo) out += renderPlazoPill(plazo, fam);
+        out += '<div class="sf-arrow-line" aria-hidden="true"><svg viewBox="0 0 110 14"><line x1="2" y1="7" x2="98" y2="7" stroke="#355066" stroke-width="2.2"/><polygon points="96,2 108,7 96,12" fill="#355066"/></svg></div>';
+        out += '<div class="sf-arrow-vert" aria-hidden="true">↓</div>';
+        if (trigger) out += '<div class="sf-trigger"><strong>Desde:</strong> ' + esc(trigger) + '</div>';
+        out += '</div>';
+        return out;
+      }
+
+      let html = '<div class="sf-head">';
+      html += '  <div class="sf-head-left">';
+      html += '    <span class="sf-eyebrow">' + esc(sf.eyebrow || 'ZOOM INTERNO DE LA ESTACIÓN') + '</span>';
+      html += '    <h3 class="sf-title">' + esc(sf.title) + '</h3>';
+      if (sf.subtitle) html += '    <p class="sf-subtitle">' + esc(sf.subtitle) + '</p>';
+      html += '  </div>';
+      html += '  <div class="sf-head-actions">';
+      html += '    <a class="flow-tag flow-tag-link" href="' + PDF_M2 + '#page=' + pdfP + '" target="_blank" rel="noopener">PDF M2 pág. ' + pdfP + ' ↗</a>';
+      html += '    <button type="button" class="sf-close-btn" id="closeSubflowBtn" title="Cerrar sub-flujo">✕ Cerrar desglose</button>';
+      html += '  </div>';
+      html += '</div>';
+
+      html += '<div class="sf-scroll"><div class="sf-rail">';
+      sf.steps.forEach((st, idx) => {
+        const stepAccent = st.accent || accent;
+        html += '<div class="sf-step" style="--sf-accent:' + stepAccent + '">';
+        html += '  <div class="sf-step-top"><span class="sf-num">' + esc(st.num != null ? st.num : (idx + 1)) + '</span><span class="sf-actor">' + esc(st.actor || '') + '</span></div>';
+        html += '  <div class="sf-step-title">' + esc(st.title) + '</div>';
+        if (st.badge) {
+          html += '  <div style="margin:2px 0;">' + renderPlazoPill(st.badge, st.badgeFam || 'medio') + '</div>';
+        }
+        if (st.badgeTrigger) {
+          html += '  <div class="sf-trigger" style="text-align:left;"><strong>Desde:</strong> ' + esc(st.badgeTrigger) + '</div>';
+        }
+        html += '  <div class="sf-step-desc">' + esc(st.desc) + '</div>';
+        if (st.art) html += '  <div class="sf-step-art">' + esc(st.art) + '</div>';
+        html += '</div>';
+
+        if (idx < sf.steps.length - 1) {
+          html += renderConnector(st.nextPlazo || 'Luego', st.nextFam || 'paso', st.nextTrigger || '');
+        }
+      });
+
+      if (sf.bridge) {
+        const b = sf.bridge;
+        html += renderConnector(b.plazo || 'Sigue', b.fam || 'paso', b.trigger || '');
+        const hasTarget = Boolean(b.nextNodeId && (P.nodes || []).some(n => n.id === b.nextNodeId));
+        const tag = hasTarget ? 'button type="button"' : 'div';
+        const closeTag = hasTarget ? 'button' : 'div';
+        html += '<' + tag + ' class="sf-next-card"' + (hasTarget ? ' data-sf-jump="' + esc(b.nextNodeId) + '"' : '') + '>';
+        html += '  <span class="sf-next-kicker">Siguiente estación</span>';
+        html += '  <span class="sf-next-title">' + esc(b.nextTitle) + '</span>';
+        if (b.why) html += '  <span class="sf-next-why">' + esc(b.why) + '</span>';
+        if (hasTarget) html += '  <span class="sf-next-go">Abrir estación →</span>';
+        html += '</' + closeTag + '>';
+      }
+      html += '</div></div>';
+
+      if (sf.branches && sf.branches.length > 0) {
+        html += '<div class="sf-branches">';
+        sf.branches.forEach(br => {
+          const bCls = br.kind === 'red' ? ' is-red' : (br.kind === 'ok' ? ' is-ok' : '');
+          html += '<div class="sf-branch' + bCls + '">';
+          html += '  <div class="sf-branch-head"><span class="sf-branch-title">' + esc(br.title) + '</span>' + (br.plazo ? renderPlazoPill(br.plazo, br.fam || 'largo') : '') + '</div>';
+          html += '  <div>' + esc(br.text) + '</div>';
+          html += '</div>';
+        });
+        html += '</div>';
+      }
+
+      procSubflowDrawer.innerHTML = html;
+      procSubflowDrawer.classList.remove('hide');
+
+      const closeBtn = document.getElementById('closeSubflowBtn');
+      if (closeBtn) closeBtn.addEventListener('click', closeSubflow);
+
+      procSubflowDrawer.querySelectorAll('[data-sf-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.sfJump;
+          selectNodeById(targetId, true);
+        });
+      });
+
+      if (typeof window.__updateStructureMemoryCounter === 'function') {
+        window.__updateStructureMemoryCounter();
+      }
+      if (autoScroll && procSubflowDrawer.scrollIntoView) {
+        procSubflowDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function selectNodeById(id, scrollToDrawer) {
+      if (quiz.active) return;
+      const P = PROCESSES[currentProc];
+      const nodeObj = (P.nodes || []).find(n => n.id === id);
+      if (!nodeObj) return;
+      selectedNodeId = id;
+      canvasHost.querySelectorAll('.proc-node').forEach(x => x.classList.toggle('selected', x.dataset.procNode === id));
+      renderInspector(nodeObj);
+      setInsOpen(true);
+      renderSubflow(nodeObj, Boolean(scrollToDrawer));
+    }
+
     function renderInspector(nodeObj) {
       const P = PROCESSES[currentProc];
       let html = '<div class="ins-top"><span class="ins-badge">' + esc(P.badge) + '</span><button type="button" class="ins-close" id="closeProcInsBtn" title="Ocultar ficha">✕</button></div>';
       if (nodeObj && nodeObj.info) {
         html += '<h2 class="ins-title">' + esc(nodeObj.title) + '</h2>';
+        const sf = getSubflow(nodeObj.id);
+        if (sf && sf.steps && sf.steps.length) {
+          html += '<div class="ins-subflow-cta"><span>🔎 <strong>' + sf.steps.length + ' sub-etapas internas</strong> desplegadas debajo del diagrama</span><button type="button" id="focusSubflowBtn">Ver desglose ↓</button></div>';
+        }
         const bodyHtml = esc(nodeObj.info[1] + (nodeObj.info[2] ? '\n' + nodeObj.info[2] : '')).replace(/\n/g, '<br>');
         html += '<ul class="ins-list"><li><strong>' + esc(nodeObj.info[0]) + '</strong>' + bodyHtml + '</li></ul>';
       } else {
         html += '<h2 class="ins-title">' + esc(P.title) + '</h2>';
-        html += '<ul class="ins-list"><li><strong>Cómo leer este recorrido</strong>Hacé clic en cualquier estación del diagrama para abrir sus detalles normativos y excepciones.</li></ul>';
+        html += '<ul class="ins-list"><li><strong>Cómo leer este recorrido</strong>Hacé clic en cualquier estación del diagrama para abrir sus detalles normativos. Las tarjetas con pastilla <strong>⤢ N etapas</strong> despliegan su gráfico interno paso a paso con el hito exacto desde donde corre cada plazo.</li></ul>';
       }
       html += '<div class="ins-trap"><b>⚡ Trampa clave de este proceso</b>' + esc(P.trap) + '</div>';
       html += '<div class="ins-links"><a href="' + PDF_M2 + '#page=' + P.pdfPage + '" target="_blank" rel="noopener">Abrir PDF M2 pág. ' + P.pdfPage + ' ↗</a><a href="laboratorios.html#casos">🧮 Practicar Casos ↗</a><a href="hoja-de-oro.html#mod2">Hoja de Oro M2 ↗</a></div>';
       procInspector.innerHTML = html;
       const closeBtn = document.getElementById('closeProcInsBtn');
       if (closeBtn) closeBtn.addEventListener('click', () => setInsOpen(false));
+      const focusSf = document.getElementById('focusSubflowBtn');
+      if (focusSf && nodeObj) {
+        focusSf.addEventListener('click', () => {
+          renderSubflow(nodeObj, true);
+        });
+      }
     }
 
     function paintSVG() {
       const P = PROCESSES[currentProc];
       canvasHost.innerHTML = buildProcessSVG(currentProc, quiz);
       canvasHost.querySelectorAll('.proc-node').forEach(el => {
+        if (selectedNodeId && el.dataset.procNode === selectedNodeId) el.classList.add('selected');
         el.addEventListener('click', (e) => {
           if (document.body.classList.contains('memory-mode') && e.target.closest('.mem-item')) return;
-          const id = el.dataset.procNode;
-          const nodeObj = (P.nodes || []).find(n => n.id === id);
-          canvasHost.querySelectorAll('.proc-node').forEach(x => x.classList.toggle('selected', x === el));
-          renderInspector(nodeObj);
-          setInsOpen(true);
+          if (quiz.active) return;
+          selectNodeById(el.dataset.procNode, true);
         });
       });
       if (typeof window.__updateStructureMemoryCounter === 'function') {
@@ -981,6 +1147,7 @@
 
     function selectProcess(key) {
       currentProc = key;
+      selectedNodeId = null;
       const P = PROCESSES[key];
       document.querySelectorAll('#view-processes .pill[data-proc]').forEach(b => b.classList.toggle('active', b.dataset.proc === key));
       procTitle.textContent = P.title;
@@ -991,6 +1158,7 @@
       }
       const hasQuiz = (P.arrows || []).some(a => a.quizQ) || ((P.quizCards || []).length > 0);
       procQuizBtn.classList.toggle('hide', !hasQuiz);
+      closeSubflow();
       renderInspector(null);
       paintSVG();
     }
@@ -1002,6 +1170,7 @@
       procQuizBar.classList.add('hide');
       procQuizBar.classList.remove('state-ok', 'state-err');
       procQuizBtn.classList.remove('challenge-active');
+      if (procToggleIns) procToggleIns.disabled = false;
       if (!skipPaint) paintSVG();
     }
 
@@ -1063,6 +1232,11 @@
     }
 
     function startQuiz() {
+      selectedNodeId = null;
+      closeSubflow();
+      setInsOpen(false);
+      renderInspector(null);
+      if (procToggleIns) procToggleIns.disabled = true;
       if (document.body.classList.contains('memory-mode')) {
         const memBtn = document.getElementById('memoryToggle');
         if (memBtn) memBtn.click();

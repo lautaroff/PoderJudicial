@@ -846,6 +846,394 @@ body.memory-mode .mem-item.revealed .mem-mask {
 .proc-leg-pill.leg-medio   { background: #edf3fc; border-color: #285dab; color: #285dab; }
 .proc-leg-pill.leg-largo   { background: #eaf6f6; border-color: #0b7274; color: #0b7274; }
 .proc-leg-pill.leg-paso    { background: #f1f5f8; border-color: #7b92a6; color: #355066; }
+.proc-leg-pill.leg-zoom    { background: #1c354a; border-color: #1c354a; color: #f6e1a8; }
+
+/* Indicador SVG de tarjeta con sub-flujo interno desplegable */
+.proc-node .node-zoom-pill { transition: transform .16s ease, opacity .16s ease; }
+.proc-node:hover .node-zoom-pill rect { fill: #285dab; stroke: #ffffff; }
+.proc-node.selected .node-zoom-pill rect { fill: #9a6e14; stroke: #ffffff; }
+
+/* ================================================================
+   SUB-FLUJO DESPLEGABLE (ZOOM INTERNO DE ESTACIÓN COMPRIMIDA)
+   ================================================================ */
+.subflow-drawer {
+  margin-top: 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #f7fafd 100%);
+  border: 2px solid #285dab;
+  border-radius: 14px;
+  padding: 16px 18px 18px;
+  box-shadow: 0 10px 28px rgba(28, 53, 74, 0.11);
+  animation: sfSlideIn .22s ease-out;
+}
+@keyframes sfSlideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.sf-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 11px;
+  border-bottom: 1.5px solid #dce6ef;
+  margin-bottom: 14px;
+}
+.sf-head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.sf-eyebrow {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #285dab;
+}
+.sf-title {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 17.5px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.sf-subtitle {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.sf-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sf-close-btn {
+  border: 1.5px solid #c9d8e4;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all .14s;
+}
+.sf-close-btn:hover {
+  background: #fdf0f2;
+  border-color: #a63749;
+  color: #a63749;
+}
+
+/* Carril cronológico horizontal (fluye a vertical en pantallas angostas) */
+.sf-scroll {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.sf-rail {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-width: max-content;
+}
+.sf-step {
+  width: 215px;
+  flex: 0 0 215px;
+  background: #ffffff;
+  border: 1.6px solid #c7d6e3;
+  border-top: 4px solid var(--sf-accent, #285dab);
+  border-radius: 11px;
+  padding: 10px 12px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: 0 2px 8px rgba(28, 53, 74, 0.05);
+}
+.sf-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.sf-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 999px;
+  background: var(--sf-accent, #285dab);
+  color: #ffffff;
+  font-family: Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 800;
+  flex: 0 0 auto;
+}
+.sf-actor {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #536c7d;
+  background: #eef4f9;
+  border-radius: 999px;
+  padding: 2px 7px;
+  text-align: right;
+  line-height: 1.25;
+}
+.sf-step-title {
+  font-size: 13.2px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.28;
+}
+.sf-step-desc {
+  font-size: 12px;
+  color: #3e5568;
+  line-height: 1.38;
+}
+.sf-step-art {
+  margin-top: auto;
+  padding-top: 4px;
+  font-family: Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #5c7589;
+}
+
+/* Conector con plazo + hito disparador exacto ("Desde: ...") */
+.sf-conn {
+  width: 132px;
+  flex: 0 0 132px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 5px;
+  gap: 4px;
+  position: relative;
+}
+.sf-plazo {
+  display: inline-block;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1.5px solid var(--sf-bd, #285dab);
+  background: var(--sf-bg, #edf3fc);
+  color: var(--sf-fg, #285dab);
+  text-align: center;
+  line-height: 1.2;
+}
+.sf-conn .sf-plazo { max-width: 124px; }
+.sf-plazo.f-express { --sf-bg: #fdf0f2; --sf-bd: #a63749; --sf-fg: #a63749; }
+.sf-plazo.f-corto   { --sf-bg: #fff8e6; --sf-bd: #9a6e14; --sf-fg: #9a6e14; }
+.sf-plazo.f-medio   { --sf-bg: #edf3fc; --sf-bd: #285dab; --sf-fg: #285dab; }
+.sf-plazo.f-largo   { --sf-bg: #eaf6f6; --sf-bd: #0b7274; --sf-fg: #0b7274; }
+.sf-plazo.f-paso    { --sf-bg: #f1f5f8; --sf-bd: #7b92a6; --sf-fg: #355066; }
+
+/* Soporte Modo Memoria para plazos HTML dentro del sub-flujo */
+body.memory-mode .sf-plazo.mem-item {
+  background: #1c354a !important;
+  border-color: #1c354a !important;
+  color: transparent !important;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+body.memory-mode .sf-plazo.mem-item::after {
+  content: '?';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #f6e1a8;
+  font-weight: 900;
+  font-size: 12px;
+}
+body.memory-mode .sf-plazo.mem-item:hover {
+  background: #285dab !important;
+  border-color: #285dab !important;
+}
+body.memory-mode .sf-plazo.mem-item.revealed {
+  background: var(--sf-bg) !important;
+  border-color: var(--sf-bd) !important;
+  color: var(--sf-fg) !important;
+}
+body.memory-mode .sf-plazo.mem-item.revealed::after {
+  content: none;
+}
+
+.sf-arrow-line {
+  width: 100%;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sf-arrow-line svg {
+  width: 100%;
+  height: 14px;
+  overflow: visible;
+}
+.sf-arrow-vert { display: none; font-size: 15px; font-weight: 900; color: #355066; line-height: 1; }
+.sf-trigger {
+  font-size: 10.5px;
+  line-height: 1.28;
+  color: #4b6478;
+  text-align: center;
+  background: #f1f6fa;
+  border: 1px dashed #c1d2e0;
+  border-radius: 7px;
+  padding: 3px 6px;
+  width: 100%;
+}
+.sf-trigger strong {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+/* Tarjeta puente hacia la siguiente estación del diagrama principal */
+.sf-next-card {
+  width: 210px;
+  flex: 0 0 210px;
+  background: linear-gradient(160deg, #1c354a 0%, #254866 100%);
+  border: 2px solid #9a6e14;
+  border-radius: 11px;
+  padding: 11px 13px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: default;
+  text-align: left;
+  font-family: inherit;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+button.sf-next-card { cursor: pointer; }
+button.sf-next-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(28, 53, 74, 0.25);
+}
+.sf-next-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #f6e1a8;
+}
+.sf-next-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.sf-next-why {
+  font-size: 11.5px;
+  color: #d6e5f2;
+  line-height: 1.35;
+}
+.sf-next-go {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #f6e1a8;
+}
+
+/* Ramas eventuales / excepciones / desvíos debajo del carril */
+.sf-branches {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 9px;
+}
+.sf-branch {
+  background: #fffaf0;
+  border: 1.4px solid #e3c882;
+  border-left: 4px solid #9a6e14;
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 12.2px;
+  line-height: 1.4;
+  color: #2b4255;
+}
+.sf-branch.is-red {
+  background: #fdf2f4;
+  border-color: #e4aeb7;
+  border-left-color: #a63749;
+}
+.sf-branch.is-ok {
+  background: #f1fbf6;
+  border-color: #9ed4b8;
+  border-left-color: #226a4a;
+}
+.sf-branch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.sf-branch-title {
+  font-weight: 800;
+  color: var(--ink);
+  font-size: 12.3px;
+}
+.sf-branch.is-red .sf-branch-title { color: #8c1f33; }
+.sf-branch.is-ok .sf-branch-title { color: #16593d; }
+
+/* Aviso sutil dentro del inspector invitando al sub-flujo desplegable */
+.ins-subflow-cta {
+  margin: 0 0 11px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: #edf3fc;
+  border: 1.5px solid #b6cde9;
+  font-size: 12.3px;
+  color: #1c354a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ins-subflow-cta button {
+  border: 1.4px solid #285dab;
+  background: #285dab;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ins-subflow-cta button:hover {
+  background: #1c4480;
+}
+
+@media (max-width: 760px) {
+  .sf-rail {
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sf-step, .sf-next-card {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+  .sf-conn {
+    width: 100%;
+    flex: 0 0 auto;
+    padding: 6px 0;
+  }
+  .sf-arrow-line { display: none; }
+  .sf-arrow-vert { display: block; }
+  .sf-conn .sf-plazo { max-width: none; }
+  .sf-trigger { max-width: 340px; }
+}
 .proc-canvas-col {
   min-width: 0;
 }
@@ -1366,8 +1754,10 @@ footer.page-foot {
 }
 
 @media print {
-  .topbar, .control-strip, .subtoolbar, .proc-toolbar, .notif-toolbar, .notif-tray, .challenge-bar, .canvas-hint, .canvas-caption, .ins-links, .flow-tag-link { display: none !important; }
+  .topbar, .control-strip, .subtoolbar, .proc-toolbar, .notif-toolbar, .notif-tray, .challenge-bar, .canvas-hint, .canvas-caption, .ins-links, .flow-tag-link, .sf-close-btn, .ins-subflow-cta, .sf-next-go { display: none !important; }
   body { background: #fff; }
   .view-panel { display: block !important; page-break-after: always; }
-  .canvas-shell, .inspector-card, .flow-card { box-shadow: none; border-color: #999; }
+  .canvas-shell, .inspector-card, .flow-card, .subflow-drawer { box-shadow: none; border-color: #999; break-inside: avoid; }
+  .sf-scroll { overflow: visible; }
+  .sf-rail { flex-wrap: wrap; min-width: 0; gap: 8px; }
 }

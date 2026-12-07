@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#1c354a">
   <title>Estructura Visual del Poder Judicial · Mendoza 2026</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230b7274'/%3E%3Cpath d='M20 8L8 15h24L20 8zm-9 9v10h4V17h-4zm7 0v10h4V17h-4zm7 0v10h4V17h-4zM7 29v3h26v-3H7z' fill='white'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="estructura.css?v=20261206g">
+  <link rel="stylesheet" href="estructura.css?v=20261206i">
 </head>
 <body>
 
@@ -835,6 +835,7 @@
       <span class="proc-leg-pill leg-medio">● 10 a 20 días</span>
       <span class="proc-leg-pill leg-largo">● 25 días, meses o años</span>
       <span class="proc-leg-pill leg-paso">● Paso sin plazo</span>
+      <span class="proc-leg-pill leg-zoom">⤢ Tarjeta con sub-flujo desplegable</span>
     </div>
 
     <div id="procGrid" class="inspector-grid inspector-collapsed">
@@ -842,7 +843,8 @@
         <div class="canvas-shell flow-scroll" style="padding: 10px;">
           <div id="procCanvasHost"></div>
         </div>
-        <p class="canvas-caption">Clic en cualquier estación para abrir su ficha normativa · Usá <strong>🧠 Memoria</strong> para tapar los plazos · ← Deslizá en móvil →</p>
+        <div id="procSubflowDrawer" class="subflow-drawer hide" aria-live="polite"></div>
+        <p class="canvas-caption">Clic en cualquier estación para abrir su ficha · Las marcadas con <strong>⤢</strong> despliegan su <strong>sub-flujo interno paso a paso</strong> · Usá <strong>🧠 Memoria</strong> para tapar los plazos</p>
       </div>
       <aside id="procInspector" class="inspector-card" aria-live="polite"></aside>
     </div>
@@ -863,7 +865,8 @@
 </footer>
 
 <script src="estructura.js?v=20261206g"></script>
-<script src="procesos.js?v=20261206i"></script>
+<script src="procesos-subflows.js?v=20261206b"></script>
+<script src="procesos.js?v=20261206k"></script>
 <script src="notificaciones.js?v=20261206g"></script>
 </body>
 </html>
