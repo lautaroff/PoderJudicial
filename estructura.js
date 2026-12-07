@@ -403,11 +403,82 @@
   // ==================== STATE ====================
   let activeView = 'tree';
   let activeLayer = 'juvenil';
+  let activeRoute = 'all';
+  let selectedTreeNode = 'scjm';
   let memoryMode = false;
   let challengeMode = false;
   let challengeIdx = 0;
   let challengeAnswered = false;
   let stats = loadStats();
+  let isRestoringRoute = false;
+  const subControllers = {};
+
+  const VIEW_TO_SLUG = {
+    tree: 'arbol',
+    map: 'mapa',
+    flows: 'circuitos',
+    processes: 'procesos',
+    notifications: 'notificaciones'
+  };
+  const SLUG_TO_VIEW = {
+    arbol: 'tree',
+    tree: 'tree',
+    mapa: 'map',
+    map: 'map',
+    circuitos: 'flows',
+    flows: 'flows',
+    procesos: 'processes',
+    processes: 'processes',
+    notificaciones: 'notifications',
+    notifications: 'notifications'
+  };
+
+  function syncUrl(opts) {
+    if (isRestoringRoute || !window.PJMRoute) return;
+    let segments = [VIEW_TO_SLUG[activeView] || 'arbol'];
+    let params = {};
+
+    if (activeView === 'tree') {
+      if (inspectorOpen && selectedTreeNode) segments.push(selectedTreeNode);
+      if (activeRoute && activeRoute !== 'all') params.ruta = activeRoute;
+      if (challengeMode) {
+        params.desafio = '1';
+        params.q = String(challengeIdx + 1);
+      }
+    } else if (activeView === 'map') {
+      if (activeLayer) segments.push(activeLayer);
+      if (hoveredCirc && hoveredCirc !== 1) params.circ = String(hoveredCirc);
+      if (challengeMode) {
+        params.desafio = '1';
+        params.q = String(challengeIdx + 1);
+      }
+    } else if (subControllers[activeView] && typeof subControllers[activeView].getState === 'function') {
+      const sub = subControllers[activeView].getState();
+      if (sub) {
+        if (Array.isArray(sub.segments) && sub.segments.length) segments = sub.segments;
+        if (sub.params && typeof sub.params === 'object') params = { ...sub.params };
+      }
+    }
+
+    if (memoryMode) params.mem = '1';
+    window.PJMRoute.write(segments, params, opts);
+  }
+
+  window.EstructuraRoute = {
+    sync: (opts) => syncUrl(opts),
+    isActiveView: (v) => activeView === v,
+    register(viewName, controller) {
+      subControllers[viewName] = controller;
+      if (window.PJMRoute && activeView === viewName && typeof controller.applyState === 'function') {
+        const parsed = window.PJMRoute.current();
+        if (parsed.segments.length > 0 || parsed.raw) {
+          isRestoringRoute = true;
+          try { controller.applyState(parsed); } finally { isRestoringRoute = false; }
+        }
+        syncUrl({ push: false });
+      }
+    }
+  };
 
   function loadStats() {
     try {
@@ -437,7 +508,7 @@
   const challengeScore = document.getElementById('challengeScore');
 
   // ==================== VIEW SWITCHING ====================
-  function switchView(v) {
+  function switchView(v, opts) {
     activeView = v;
     viewTabs.forEach(t => {
       const on = t.dataset.view === v;
@@ -446,25 +517,28 @@
     });
     viewPanels.forEach(p => p.classList.toggle('hide', p.id !== 'view-' + v));
     updateMemoryCounter();
+    if (!opts || opts.sync !== false) syncUrl({ push: Boolean(opts && opts.push) });
   }
-  viewTabs.forEach(t => t.addEventListener('click', () => switchView(t.dataset.view)));
+  viewTabs.forEach(t => t.addEventListener('click', () => switchView(t.dataset.view, { push: true })));
 
   // ==================== TREE INSPECTOR (OCULTABLE) ====================
   const treeGrid = document.getElementById('treeGrid');
   const toggleInspectorBtn = document.getElementById('toggleInspectorBtn');
   let inspectorOpen = false;
 
-  function setInspectorOpen(open) {
+  function setInspectorOpen(open, opts) {
     inspectorOpen = open;
     treeGrid.classList.toggle('inspector-collapsed', !open);
     toggleInspectorBtn.textContent = open ? '✕ Ocultar ficha' : '📋 Ficha';
     toggleInspectorBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!opts || opts.sync !== false) syncUrl({ push: Boolean(opts && opts.push) });
   }
   toggleInspectorBtn.addEventListener('click', () => setInspectorOpen(!inspectorOpen));
 
-  function renderTreeInspector(id, autoOpen) {
+  function renderTreeInspector(id, autoOpen, opts) {
     const d = NODE_DATA[id];
     if (!d) return;
+    selectedTreeNode = id;
     document.querySelectorAll('#svgTree .svg-node').forEach(n => n.classList.toggle('selected', n.dataset.id === id));
     treeInspector.innerHTML =
       '<div class="ins-top"><span class="ins-badge">' + d.badge + '</span><button type="button" class="ins-close" id="closeInsBtn" title="Ocultar ficha para agrandar el árbol">✕</button></div>' +
@@ -476,7 +550,8 @@
       (d.links ? '<div class="ins-links">' + d.links.map(l => '<a href="' + l.href + '" target="_blank" rel="noopener">' + l.label + '</a>').join('') + '</div>' : '');
     const closeBtn = document.getElementById('closeInsBtn');
     if (closeBtn) closeBtn.addEventListener('click', () => setInspectorOpen(false));
-    if (autoOpen) setInspectorOpen(true);
+    if (autoOpen) setInspectorOpen(true, { push: Boolean(opts && opts.push), sync: !opts || opts.sync !== false });
+    else if (!opts || opts.sync !== false) syncUrl({ push: false });
   }
 
   document.querySelectorAll('#svgTree .svg-node').forEach(node => {
@@ -487,28 +562,31 @@
         handleChallengePick(node.dataset.id, node);
         return;
       }
-      renderTreeInspector(node.dataset.id, true);
+      renderTreeInspector(node.dataset.id, true, { push: true });
     });
   });
 
   // ==================== ROUTE HIGHLIGHTING ====================
-  document.querySelectorAll('#view-tree .pill[data-route]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const route = btn.dataset.route;
-      document.querySelectorAll('#view-tree .pill[data-route]').forEach(b => b.classList.toggle('active', b === btn));
-      document.querySelectorAll('#svgTree .svg-node, #svgTree .svg-edge').forEach(el => {
-        if (route === 'all') {
-          el.classList.remove('dimmed', 'flow-anim');
-        } else {
-          const tags = (el.dataset.tags || '').split(' ');
-          const match = tags.includes(route);
-          el.classList.toggle('dimmed', !match);
-          if (el.classList.contains('edge-flow')) {
-            el.classList.toggle('flow-anim', match);
-          }
+  function applyTreeRoute(route, opts) {
+    const btn = document.querySelector('#view-tree .pill[data-route="' + route + '"]') || document.querySelector('#view-tree .pill[data-route="all"]');
+    activeRoute = btn ? btn.dataset.route : 'all';
+    document.querySelectorAll('#view-tree .pill[data-route]').forEach(b => b.classList.toggle('active', b.dataset.route === activeRoute));
+    document.querySelectorAll('#svgTree .svg-node, #svgTree .svg-edge').forEach(el => {
+      if (activeRoute === 'all') {
+        el.classList.remove('dimmed', 'flow-anim');
+      } else {
+        const tags = (el.dataset.tags || '').split(' ');
+        const match = tags.includes(activeRoute);
+        el.classList.toggle('dimmed', !match);
+        if (el.classList.contains('edge-flow')) {
+          el.classList.toggle('flow-anim', match);
         }
-      });
+      }
     });
+    if (!opts || opts.sync !== false) syncUrl({ push: Boolean(opts && opts.push) });
+  }
+  document.querySelectorAll('#view-tree .pill[data-route]').forEach(btn => {
+    btn.addEventListener('click', () => applyTreeRoute(btn.dataset.route, { push: false }));
   });
 
   // ==================== PAN & ZOOM POR VIEWBOX (NÍTIDO) ====================
@@ -598,7 +676,8 @@
   // ==================== MAPA DE MENDOZA ====================
   let hoveredCirc = 1;
 
-  function renderMapLayer(key) {
+  function renderMapLayer(key, opts) {
+    if (!MAP_LAYERS[key]) return;
     activeLayer = key;
     const L = MAP_LAYERS[key];
     document.querySelectorAll('#view-map .pill[data-layer]').forEach(b => b.classList.toggle('active', b.dataset.layer === key));
@@ -619,6 +698,7 @@
     }).join('');
 
     renderMapInspector();
+    if (!opts || opts.sync !== false) syncUrl({ push: Boolean(opts && opts.push) });
   }
 
   function renderMapInspector() {
@@ -635,7 +715,7 @@
   }
 
   document.querySelectorAll('#view-map .pill[data-layer]').forEach(btn => {
-    btn.addEventListener('click', () => renderMapLayer(btn.dataset.layer));
+    btn.addEventListener('click', () => renderMapLayer(btn.dataset.layer, { push: true }));
   });
 
   const mapHoverDepto = document.getElementById('mapHoverDepto');
@@ -702,6 +782,7 @@
         return;
       }
       renderMapInspector();
+      syncUrl({ push: false });
     });
   });
 
@@ -722,8 +803,8 @@
   }
   window.__updateStructureMemoryCounter = updateMemoryCounter;
 
-  memoryToggle.addEventListener('click', () => {
-    memoryMode = !memoryMode;
+  function setMemoryMode(on, opts) {
+    memoryMode = Boolean(on);
     document.body.classList.toggle('memory-mode', memoryMode);
     memoryToggle.classList.toggle('active', memoryMode);
     memoryToggle.setAttribute('aria-pressed', memoryMode ? 'true' : 'false');
@@ -732,7 +813,10 @@
       document.querySelectorAll('.mem-item').forEach(i => i.classList.remove('revealed'));
     }
     updateMemoryCounter();
-  });
+    if (!opts || opts.sync !== false) syncUrl({ push: false });
+  }
+
+  memoryToggle.addEventListener('click', () => setMemoryMode(!memoryMode));
 
   revealAllBtn.addEventListener('click', () => {
     getVisibleMemItems().forEach(i => i.classList.add('revealed'));
@@ -759,14 +843,14 @@
   function updateScoreUI() {
     challengeScore.textContent = 'Racha: ' + stats.streak + ' · ' + stats.ok + '/' + stats.total;
   }
-  function loadChallengeQuestion() {
+  function loadChallengeQuestion(opts) {
     clearChallengeMarks();
     challengeAnswered = false;
     const ch = CHALLENGES[challengeIdx];
-    switchView(ch.view);
-    if (ch.view === 'map' && ch.layer) renderMapLayer(ch.layer);
+    switchView(ch.view, { sync: false });
+    if (ch.view === 'map' && ch.layer) renderMapLayer(ch.layer, { sync: false });
     if (ch.view === 'tree') {
-      document.querySelector('#view-tree .pill[data-route="all"]').click();
+      applyTreeRoute('all', { sync: false });
       vb = { ...BASE_VB };
       applyVB();
     }
@@ -776,6 +860,7 @@
       ? 'Tocá directamente el órgano/bloque correcto en el Árbol Jerárquico.'
       : 'Tocá directamente la circunscripción correcta en el Mapa de Mendoza.';
     updateScoreUI();
+    if (!opts || opts.sync !== false) syncUrl({ push: false });
   }
 
   function handleChallengePick(pickedId, element) {
@@ -805,16 +890,17 @@
     updateScoreUI();
   }
 
-  function setChallengeMode(on) {
-    challengeMode = on;
-    challengeToggle.classList.toggle('challenge-active', on);
-    challengeToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-    challengeBar.classList.toggle('hide', !on);
-    if (on) {
-      if (memoryMode) memoryToggle.click();
-      loadChallengeQuestion();
+  function setChallengeMode(on, opts) {
+    challengeMode = Boolean(on);
+    challengeToggle.classList.toggle('challenge-active', challengeMode);
+    challengeToggle.setAttribute('aria-pressed', challengeMode ? 'true' : 'false');
+    challengeBar.classList.toggle('hide', !challengeMode);
+    if (challengeMode) {
+      if (memoryMode) setMemoryMode(false, { sync: false });
+      loadChallengeQuestion({ sync: !opts || opts.sync !== false });
     } else {
       clearChallengeMarks();
+      if (!opts || opts.sync !== false) syncUrl({ push: false });
     }
   }
 
@@ -828,8 +914,69 @@
   // ==================== IMPRIMIR ====================
   document.getElementById('printBtn').addEventListener('click', () => window.print());
 
+  // ==================== RESTAURAR DESDE URL SLUG ====================
+  function applyRoute(parsed, isBoot) {
+    isRestoringRoute = true;
+    try {
+      const segs = parsed.segments || [];
+      const p = parsed.params || new URLSearchParams();
+      const rawView = (segs[0] || '').toLowerCase();
+      const targetView = SLUG_TO_VIEW[rawView] || 'tree';
+
+      const wantMem = p.get('mem') === '1';
+      if (wantMem !== memoryMode) setMemoryMode(wantMem, { sync: false });
+
+      const wantChallenge = p.get('desafio') === '1';
+      if (wantChallenge) {
+        const qNum = parseInt(p.get('q') || '1', 10);
+        if (!Number.isNaN(qNum) && qNum >= 1 && qNum <= CHALLENGES.length) {
+          challengeIdx = qNum - 1;
+        }
+        setChallengeMode(true, { sync: false });
+        return;
+      } else if (challengeMode) {
+        setChallengeMode(false, { sync: false });
+      }
+
+      switchView(targetView, { sync: false });
+
+      if (targetView === 'tree') {
+        const ruta = p.get('ruta') || 'all';
+        applyTreeRoute(ruta, { sync: false });
+        const nodeSlug = segs[1] || p.get('nodo') || '';
+        if (nodeSlug && NODE_DATA[nodeSlug]) {
+          renderTreeInspector(nodeSlug, true, { sync: false });
+        } else {
+          renderTreeInspector(selectedTreeNode || 'scjm', false, { sync: false });
+          setInspectorOpen(false, { sync: false });
+        }
+      } else if (targetView === 'map') {
+        const layerSlug = segs[1] || p.get('capa') || activeLayer;
+        const circNum = parseInt(p.get('circ') || '1', 10);
+        hoveredCirc = (!Number.isNaN(circNum) && CIRC_DEPTOS[circNum]) ? circNum : 1;
+        renderMapLayer(MAP_LAYERS[layerSlug] ? layerSlug : 'juvenil', { sync: false });
+      } else if (subControllers[targetView] && typeof subControllers[targetView].applyState === 'function') {
+        subControllers[targetView].applyState(parsed);
+      }
+    } finally {
+      isRestoringRoute = false;
+    }
+    if (!isBoot && !subControllers[activeView] && (activeView === 'processes' || activeView === 'notifications')) return;
+    if (isBoot && (activeView === 'processes' || activeView === 'notifications')) return;
+    syncUrl({ push: false });
+  }
+
   // ==================== INIT ====================
-  renderTreeInspector('scjm');
-  renderMapLayer('juvenil');
+  renderTreeInspector('scjm', false, { sync: false });
+  renderMapLayer('juvenil', { sync: false });
   applyVB();
+  if (window.PJMRoute) {
+    const initial = window.PJMRoute.current();
+    if (initial.raw) {
+      applyRoute(initial, true);
+    } else {
+      syncUrl({ push: false });
+    }
+    window.PJMRoute.onChange(parsed => applyRoute(parsed, false));
+  }
 })();

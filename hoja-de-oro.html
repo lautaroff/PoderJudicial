@@ -631,6 +631,7 @@
   Hoja de Oro · Cuaderno Judicial Mendoza 2026 · Auditada sobre los 5 PDFs oficiales del Concurso SCJM 2026 · <a href="estudio-2026/HOJA-DE-ORO-SCJM-2026.md" target="_blank" rel="noopener">Ver versión Markdown ↗</a>
 </footer>
 
+<script src="rutas.js?v=20261207a"></script>
 <script>
 (function(){
   'use strict';
@@ -644,8 +645,19 @@
   const checks = [...document.querySelectorAll('#dailyChecks input[type=checkbox]')];
   const checkStatus = document.getElementById('checkStatus');
 
+  const VALID_FILTERS = ['all', 'm1', 'm2', 'm3', 'm4', 'm5', 'radar'];
+  const ANCHOR_TO_MOD = { mod1: 'm1', mod2: 'm2', mod3: 'm3', mod4: 'm4', mod5: 'm5', radar: 'radar' };
   let activeFilter = 'all';
+  let isRestoring = false;
   const todayKey = 'hojaOroChecks_' + new Date().toISOString().slice(0,10);
+
+  function syncUrl(opts){
+    if (isRestoring || !window.PJMRoute) return;
+    const q = searchInput.value.trim();
+    const mem = document.body.classList.contains('quiz-mode');
+    const segs = activeFilter !== 'all' ? [activeFilter] : ((q || mem) ? ['all'] : []);
+    window.PJMRoute.write(segs, { mem: mem ? '1' : null, q: q || null }, opts);
+  }
 
   // Daily checklist persistence
   function loadChecks(){
@@ -693,23 +705,29 @@
     searchCount.textContent = q ? (visibleBlocks + ' coincidencias') : '';
   }
 
-  pills.forEach(p => p.addEventListener('click', () => {
-    pills.forEach(x => x.classList.remove('active'));
-    p.classList.add('active');
-    activeFilter = p.dataset.filter;
+  function setFilter(f, opts){
+    activeFilter = VALID_FILTERS.includes(f) ? f : 'all';
+    pills.forEach(x => x.classList.toggle('active', x.dataset.filter === activeFilter));
     applyView();
-  }));
-  searchInput.addEventListener('input', applyView);
+    if (!opts || opts.sync !== false) syncUrl({ push: Boolean(opts && opts.push) });
+  }
+
+  function setMemory(on, opts){
+    const isOn = Boolean(on);
+    document.body.classList.toggle('quiz-mode', isOn);
+    quizToggle.classList.toggle('active', isOn);
+    quizToggle.setAttribute('aria-pressed', String(isOn));
+    quizToggle.textContent = isOn ? '🧠 Modo memoria: ACTIVO' : '🧠 Modo memoria';
+    revealAll.classList.toggle('hide', !isOn);
+    if (!isOn) document.querySelectorAll('.k.revealed').forEach(el => el.classList.remove('revealed'));
+    if (!opts || opts.sync !== false) syncUrl({ push: false });
+  }
+
+  pills.forEach(p => p.addEventListener('click', () => setFilter(p.dataset.filter, { push: true })));
+  searchInput.addEventListener('input', () => { applyView(); syncUrl({ push: false }); });
 
   // Quiz / Active Recall Mode
-  quizToggle.addEventListener('click', () => {
-    const on = document.body.classList.toggle('quiz-mode');
-    quizToggle.classList.toggle('active', on);
-    quizToggle.setAttribute('aria-pressed', String(on));
-    quizToggle.textContent = on ? '🧠 Modo memoria: ACTIVO' : '🧠 Modo memoria';
-    revealAll.classList.toggle('hide', !on);
-    if (!on) document.querySelectorAll('.k.revealed').forEach(el => el.classList.remove('revealed'));
-  });
+  quizToggle.addEventListener('click', () => setMemory(!document.body.classList.contains('quiz-mode')));
   revealAll.addEventListener('click', () => {
     document.querySelectorAll('.k').forEach(el => el.classList.add('revealed'));
   });
@@ -719,6 +737,33 @@
       k.classList.toggle('revealed');
     }
   });
+
+  function applyRoute(parsed){
+    isRestoring = true;
+    try {
+      const seg0 = (parsed.segments[0] || '').toLowerCase();
+      const p = parsed.params || new URLSearchParams();
+      searchInput.value = p.get('q') || '';
+      setMemory(p.get('mem') === '1', { sync: false });
+      if (VALID_FILTERS.includes(seg0)) {
+        setFilter(seg0, { sync: false });
+      } else if (ANCHOR_TO_MOD[seg0]) {
+        setFilter('all', { sync: false });
+        const anchorEl = document.getElementById(seg0);
+        if (anchorEl) setTimeout(() => anchorEl.scrollIntoView({ behavior: 'auto', block: 'start' }), 0);
+      } else {
+        setFilter('all', { sync: false });
+      }
+    } finally {
+      isRestoring = false;
+    }
+  }
+
+  if (window.PJMRoute) {
+    const init = window.PJMRoute.current();
+    if (init.raw) applyRoute(init);
+    window.PJMRoute.onChange(applyRoute);
+  }
 
   // Print
   printBtn.addEventListener('click', () => window.print());

@@ -295,9 +295,75 @@
   // ==================== 3. MOTORES REUTILIZABLES (TABLERO MAZO + DUELO) ====================
   const interactiveRegistry = [];
 
+  const subControllers = {};
+  let activeViewName = 'plazos';
+  const activeSubByView = {
+    plazos: 'plazos-visual',
+    sistemas: 'sistemas-visual',
+    ddhh: 'ddhh-visual',
+    atencion: 'atencion-visual',
+    casos: 'casos-play'
+  };
+  const SUB_TO_SLUG = {
+    'plazos-visual': 'visual',
+    'plazos-game': 'cajones',
+    'plazos-free': 'libre',
+    'sistemas-visual': 'visual',
+    'sistemas-game-sw': 'sistemas',
+    'sistemas-game-comp': 'juzgados',
+    'ddhh-visual': 'visual',
+    'ddhh-game-bar': 'barreras',
+    'ddhh-game-75': 'art75',
+    'ddhh-duel': 'duelo',
+    'atencion-visual': 'visual',
+    'atencion-game-maslow': 'competencias',
+    'atencion-game-etica': 'etica',
+    'atencion-duel': 'oficina',
+    'casos-play': 'expedientes',
+    'casos-sim': 'simuladores'
+  };
+  const DEFAULT_SUB_BY_VIEW = {
+    plazos: 'plazos-visual',
+    sistemas: 'sistemas-visual',
+    ddhh: 'ddhh-visual',
+    atencion: 'atencion-visual',
+    casos: 'casos-play'
+  };
+  let isRestoringRoute = false;
+
+  function resolveSubForView(v, slug) {
+    if (!slug) return DEFAULT_SUB_BY_VIEW[v];
+    const clean = String(slug).toLowerCase();
+    const panel = document.getElementById('view-' + v);
+    if (!panel) return DEFAULT_SUB_BY_VIEW[v];
+    const btns = Array.from(panel.querySelectorAll('[data-sub]'));
+    const byRaw = btns.find(b => b.dataset.sub.toLowerCase() === clean);
+    if (byRaw) return byRaw.dataset.sub;
+    const bySlug = btns.find(b => (SUB_TO_SLUG[b.dataset.sub] || '').toLowerCase() === clean);
+    if (bySlug) return bySlug.dataset.sub;
+    return DEFAULT_SUB_BY_VIEW[v];
+  }
+
+  function syncLabUrl(opts) {
+    if (isRestoringRoute || !window.PJMRoute) return;
+    const v = activeViewName;
+    const sub = activeSubByView[v] || DEFAULT_SUB_BY_VIEW[v];
+    const subSlug = SUB_TO_SLUG[sub] || sub;
+    const segs = (sub && sub !== DEFAULT_SUB_BY_VIEW[v]) ? [v, subSlug] : [v];
+    let params = {};
+    const ctrl = subControllers[sub];
+    if (ctrl && typeof ctrl.getParams === 'function') {
+      const p = ctrl.getParams();
+      if (p && typeof p === 'object') params = { ...p };
+    }
+    if (typeof memoryMode !== 'undefined' && memoryMode) params.mem = '1';
+    window.PJMRoute.write(segs, params, opts);
+  }
+
   function createBoardGame(hostId, cfg) {
     const host = document.getElementById(hostId);
     if (!host) return null;
+    const subKey = hostId.replace(/^sub-/, '');
 
     host.innerHTML =
       '<div class="gb-top"></div>' +
@@ -332,7 +398,11 @@
     function zoneById(id) { return cfg.zones.find(z => z.id === id); }
     function cardText(c) { return (deck === 'cases' && c.caseText) ? c.caseText : c.text; }
 
-    function resetStudy() {
+    function syncBoardUrl(push) {
+      if (activeSubByView[activeViewName] === subKey) syncLabUrl({ push: Boolean(push) });
+    }
+
+    function resetStudy(opts) {
       mode = 'study';
       isMissedRound = false;
       selectedId = null;
@@ -343,11 +413,12 @@
       activeCards().forEach(c => { placed[c.zone].push(c.id); });
       feedback = { kind: 'info', msg: '📖 Modo Estudiar (' + (deck === 'cases' ? 'Casos reales' : 'Reglas del Código') + (onlyTraps ? ' · 🔥 Solo tramposos' : '') + '): tocá cualquier ficha para ver su explicación o apretá «🎮 Sacar todo y jugar».' };
       render();
+      if (!opts || opts.sync !== false) syncBoardUrl(Boolean(opts && opts.push));
     }
 
-    function startGame(onlyIds) {
+    function startGame(onlyIds, opts) {
       mode = 'play';
-      hideRules = true;
+      if (!opts || opts.keepHideRules !== true) hideRules = true;
       selectedId = null;
       dragId = null;
       firstTryOk = 0;
@@ -378,6 +449,7 @@
       }
       selectedId = tray[0] || null;
       render();
+      if (!opts || opts.sync !== false) syncBoardUrl(Boolean(opts && opts.push));
     }
 
     function shakeZone(targetZoneId) {
@@ -558,11 +630,12 @@
       }));
       host.querySelectorAll('[data-g-act]').forEach(b => b.addEventListener('click', () => {
         const a = b.dataset.gAct;
-        if (a === 'start' || a === 'reset') startGame();
-        else if (a === 'study') resetStudy();
+        if (a === 'start') startGame(null, { push: true });
+        else if (a === 'reset') startGame();
+        else if (a === 'study') resetStudy({ push: true });
         else if (a === 'hint') showHint();
-        else if (a === 'rules') { hideRules = !hideRules; render(); }
-        else if (a === 'view') { playView = playView === 'deck' ? 'tray' : 'deck'; selectedId = tray[0] || null; render(); }
+        else if (a === 'rules') { hideRules = !hideRules; render(); syncBoardUrl(false); }
+        else if (a === 'view') { playView = playView === 'deck' ? 'tray' : 'deck'; selectedId = tray[0] || null; render(); syncBoardUrl(false); }
         else if (a === 'missed') startGame(Array.from(missedIds));
         else if (a === 'swapdeck') { deck = deck === 'cases' ? 'law' : 'cases'; startGame(); }
         else if (a === 'trapfilter') {
@@ -633,8 +706,34 @@
         return false;
       }
     };
+    subControllers[subKey] = {
+      getParams() {
+        return {
+          modo: mode === 'play' ? 'jugar' : null,
+          baraja: deck !== 'cases' ? deck : null,
+          vista: (mode === 'play' && playView !== 'deck') ? playView : null,
+          reglas: (mode === 'play' && !hideRules) ? '1' : null,
+          trampas: (cfg.supportsTrapFilter && onlyTraps) ? '1' : null
+        };
+      },
+      applyParams(p) {
+        const wantDeck = p.get('baraja');
+        deck = (wantDeck === 'law' || wantDeck === 'cases') ? wantDeck : 'cases';
+        const wantView = p.get('vista');
+        playView = (wantView === 'tray' || wantView === 'deck') ? wantView : 'deck';
+        hideRules = p.get('reglas') !== '1';
+        if (cfg.supportsTrapFilter) onlyTraps = p.get('trampas') === '1';
+        const wantMode = p.get('modo');
+        if (wantMode === 'jugar' || wantMode === 'play') {
+          startGame(null, { sync: false, keepHideRules: true });
+        } else {
+          resetStudy({ sync: false });
+        }
+      }
+    };
+
     interactiveRegistry.push(handle);
-    resetStudy();
+    resetStudy({ sync: false });
     return handle;
   }
 
@@ -997,8 +1096,8 @@
 
       host.innerHTML = html;
 
-      host.querySelector('#fpTrapBtn').addEventListener('click', () => { onlyTraps = true; startRound(); });
-      host.querySelector('#fpAllBtn').addEventListener('click', () => { onlyTraps = false; startRound(); });
+      host.querySelector('#fpTrapBtn').addEventListener('click', () => { onlyTraps = true; startRound(); syncLabUrl({ push: false }); });
+      host.querySelector('#fpAllBtn').addEventListener('click', () => { onlyTraps = false; startRound(); syncLabUrl({ push: false }); });
       host.querySelector('#fpResetBtn').addEventListener('click', () => startRound());
 
       const form = host.querySelector('#fpForm');
@@ -1048,6 +1147,19 @@
         return false;
       }
     });
+
+    subControllers['plazos-free'] = {
+      getParams() {
+        return { trampas: onlyTraps ? null : '0' };
+      },
+      applyParams(p) {
+        const nextTraps = p.get('trampas') !== '0';
+        if (nextTraps !== onlyTraps) {
+          onlyTraps = nextTraps;
+          startRound();
+        }
+      }
+    };
 
     startRound();
   }
@@ -1713,7 +1825,27 @@
     return document.querySelector('.view-panel:not(.hide) .sub-panel:not(.hide)');
   }
 
-  function switchView(v) {
+  function setSubPanel(viewName, subId, opts) {
+    const panel = document.getElementById('view-' + viewName);
+    if (!panel) return;
+    const btns = panel.querySelectorAll('[data-sub]');
+    const subs = panel.querySelectorAll('.sub-panel');
+    const target = subId || DEFAULT_SUB_BY_VIEW[viewName];
+    activeSubByView[viewName] = target;
+    btns.forEach(x => {
+      const on = x.dataset.sub === target;
+      x.classList.toggle('active', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    subs.forEach(s => s.classList.toggle('hide', s.id !== 'sub-' + target));
+    refreshMemory();
+    if (target === 'plazos-free' && focusFreeInputFn && (!opts || opts.focus !== false)) focusFreeInputFn();
+    if (!opts || opts.sync !== false) syncLabUrl({ push: Boolean(opts && opts.push) });
+  }
+
+  function switchView(v, opts) {
+    if (!DEFAULT_SUB_BY_VIEW[v]) v = 'plazos';
+    activeViewName = v;
     closePopover(false);
     viewTabs.forEach(t => {
       const on = t.dataset.view === v;
@@ -1722,40 +1854,32 @@
     });
     viewPanels.forEach(p => p.classList.toggle('hide', p.id !== 'view-' + v));
     refreshMemory();
+    if (!opts || opts.sync !== false) syncLabUrl({ push: Boolean(opts && opts.push) });
   }
 
   viewTabs.forEach((t, idx) => {
     t.addEventListener('click', () => {
-      switchView(t.dataset.view);
-      if (history.replaceState) history.replaceState(null, '', '#' + t.dataset.view);
+      switchView(t.dataset.view, { push: true });
     });
     t.addEventListener('keydown', e => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         e.preventDefault();
         const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + viewTabs.length) % viewTabs.length;
         const nextTab = viewTabs[nextIdx];
-        switchView(nextTab.dataset.view);
+        switchView(nextTab.dataset.view, { push: true });
         nextTab.focus();
       }
     });
   });
 
   document.querySelectorAll('.view-panel').forEach(panel => {
+    const viewName = panel.id.replace(/^view-/, '');
     const btns = panel.querySelectorAll('[data-sub]');
-    const subs = panel.querySelectorAll('.sub-panel');
     btns.forEach(b => {
       b.setAttribute('aria-pressed', b.classList.contains('active') ? 'true' : 'false');
       b.addEventListener('click', () => {
         closePopover(false);
-        const target = b.dataset.sub;
-        btns.forEach(x => {
-          const on = x === b;
-          x.classList.toggle('active', on);
-          x.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        subs.forEach(s => s.classList.toggle('hide', s.id !== 'sub-' + target));
-        refreshMemory();
-        if (target === 'plazos-free' && focusFreeInputFn) focusFreeInputFn();
+        setSubPanel(viewName, b.dataset.sub, { push: true });
       });
     });
   });
@@ -1815,17 +1939,22 @@
     }
   });
 
-  if (memBtn) {
-    memBtn.addEventListener('click', () => {
-      memoryMode = !memoryMode;
-      document.body.classList.toggle('memory-mode', memoryMode);
+  function setMemoryMode(on, opts) {
+    memoryMode = Boolean(on);
+    document.body.classList.toggle('memory-mode', memoryMode);
+    if (memBtn) {
       memBtn.classList.toggle('active', memoryMode);
       memBtn.setAttribute('aria-pressed', memoryMode ? 'true' : 'false');
-      if (revealAllBtn) revealAllBtn.classList.toggle('hide', !memoryMode);
-      if (!memoryMode) document.querySelectorAll('.k.revealed').forEach(x => x.classList.remove('revealed'));
-      syncMemoryTabIndex();
-      refreshMemory();
-    });
+    }
+    if (revealAllBtn) revealAllBtn.classList.toggle('hide', !memoryMode);
+    if (!memoryMode) document.querySelectorAll('.k.revealed').forEach(x => x.classList.remove('revealed'));
+    syncMemoryTabIndex();
+    refreshMemory();
+    if (!opts || opts.sync !== false) syncLabUrl({ push: false });
+  }
+
+  if (memBtn) {
+    memBtn.addEventListener('click', () => setMemoryMode(!memoryMode));
   }
   if (revealAllBtn) {
     revealAllBtn.addEventListener('click', () => {
@@ -1836,10 +1965,48 @@
   }
   if (printBtn) printBtn.addEventListener('click', () => window.print());
 
+  function applyRoute(parsed, isBoot) {
+    isRestoringRoute = true;
+    try {
+      const segs = parsed.segments || [];
+      const p = parsed.params || new URLSearchParams();
+      const rawView = (segs[0] || '').toLowerCase();
+      const validView = DEFAULT_SUB_BY_VIEW[rawView] ? rawView : 'plazos';
+      const subId = resolveSubForView(validView, segs[1] || p.get('sub') || '');
+
+      const wantMem = p.get('mem') === '1';
+      if (wantMem !== memoryMode) setMemoryMode(wantMem, { sync: false });
+
+      switchView(validView, { sync: false });
+      setSubPanel(validView, subId, { sync: false, focus: !isBoot });
+
+      const ctrl = subControllers[subId];
+      if (ctrl && typeof ctrl.applyParams === 'function') {
+        ctrl.applyParams(p);
+      }
+    } finally {
+      isRestoringRoute = false;
+    }
+    if (isBoot && activeViewName === 'casos' && !subControllers['casos-play']) return;
+    syncLabUrl({ push: false });
+  }
+
   // Exponer puente limpio para módulos hermanos (ej. casos-m2.js)
   window.M2Labs = {
     registerInteractive: (h) => interactiveRegistry.push(h),
-    switchView
+    switchView,
+    syncUrl: (opts) => syncLabUrl(opts),
+    registerSubController(subKey, ctrl) {
+      subControllers[subKey] = ctrl;
+      if (window.PJMRoute && activeSubByView[activeViewName] === subKey && typeof ctrl.applyParams === 'function') {
+        const parsed = window.PJMRoute.current();
+        if (parsed.raw) {
+          isRestoringRoute = true;
+          try { ctrl.applyParams(parsed.params); } finally { isRestoringRoute = false; }
+        }
+        syncLabUrl({ push: false });
+      }
+    }
   };
 
   // Boot
@@ -1850,10 +2017,10 @@
   buildAtencionVisual();
   initAllGames();
 
-  function syncHash() {
-    const h = (location.hash || '').replace('#', '');
-    if (['plazos', 'sistemas', 'ddhh', 'atencion', 'casos'].includes(h)) switchView(h);
+  if (window.PJMRoute) {
+    const initial = window.PJMRoute.current();
+    if (initial.raw) applyRoute(initial, true);
+    else syncLabUrl({ push: false });
+    window.PJMRoute.onChange(parsed => applyRoute(parsed, false));
   }
-  syncHash();
-  window.addEventListener('hashchange', syncHash);
 })();

@@ -337,7 +337,13 @@
       return deck === 'cases' ? c.caseText : c.text;
     }
 
-    function resetStudy() {
+    function syncNotifUrl(opts) {
+      if (window.EstructuraRoute && window.EstructuraRoute.isActiveView('notifications')) {
+        window.EstructuraRoute.sync(opts);
+      }
+    }
+
+    function resetStudy(opts) {
       mode = 'study';
       isMissedRound = false;
       selectedId = null;
@@ -351,9 +357,10 @@
         msg: '📖 Modo Estudiar (' + (deck === 'cases' ? 'Casos de juzgado' : 'Texto del Código') + '): hacé clic en cualquier ficha para ver el porqué, o tocá «🎮 Sacar todo y jugar».'
       };
       render();
+      if (!opts || opts.sync !== false) syncNotifUrl({ push: Boolean(opts && opts.push) });
     }
 
-    function startGame(onlyIds) {
+    function startGame(onlyIds, opts) {
       mode = 'play';
       selectedId = null;
       dragId = null;
@@ -387,6 +394,7 @@
       }
       selectedId = tray[0] || null;
       render();
+      if (!opts || opts.sync !== false) syncNotifUrl({ push: Boolean(opts && opts.push) });
     }
 
     function attemptPlace(cardId, targetZoneId) {
@@ -639,11 +647,11 @@
       });
 
       const startBtn = root.querySelector('#notifStartBtn');
-      if (startBtn) startBtn.addEventListener('click', () => startGame());
+      if (startBtn) startBtn.addEventListener('click', () => startGame(null, { push: true }));
       const resetBtn = root.querySelector('#notifResetBtn');
       if (resetBtn) resetBtn.addEventListener('click', () => startGame());
       const studyBtn = root.querySelector('#notifStudyBtn');
-      if (studyBtn) studyBtn.addEventListener('click', resetStudy);
+      if (studyBtn) studyBtn.addEventListener('click', () => resetStudy({ push: true }));
       const hintBtn = root.querySelector('#notifHintBtn');
       if (hintBtn) hintBtn.addEventListener('click', showHint);
       const viewBtn = root.querySelector('#notifViewToggle');
@@ -651,9 +659,10 @@
         playView = playView === 'deck' ? 'tray' : 'deck';
         selectedId = tray[0] || null;
         render();
+        syncNotifUrl({ push: false });
       });
       const hideBtn = root.querySelector('#notifHideRulesBtn');
-      if (hideBtn) hideBtn.addEventListener('click', () => { hideRules = !hideRules; render(); });
+      if (hideBtn) hideBtn.addEventListener('click', () => { hideRules = !hideRules; render(); syncNotifUrl({ push: false }); });
 
       const winMissed = root.querySelector('#notifWinMissed');
       if (winMissed) winMissed.addEventListener('click', () => startGame(Array.from(missedIds)));
@@ -748,7 +757,40 @@
       }
     });
 
-    resetStudy();
+    resetStudy({ sync: false });
+
+    if (window.EstructuraRoute) {
+      window.EstructuraRoute.register('notifications', {
+        getState() {
+          return {
+            segments: ['notificaciones'],
+            params: {
+              modo: mode === 'play' ? 'jugar' : null,
+              tablero: scope !== 'art68' ? scope : null,
+              baraja: deck !== 'law' ? deck : null,
+              vista: (mode === 'play' && playView !== 'deck') ? playView : null,
+              reglas: (mode === 'play' && hideRules) ? '0' : null
+            }
+          };
+        },
+        applyState(parsed) {
+          const p = parsed.params || new URLSearchParams();
+          const wantScope = p.get('tablero');
+          scope = (wantScope === 'all' || wantScope === 'art68') ? wantScope : 'art68';
+          const wantDeck = p.get('baraja');
+          deck = (wantDeck === 'cases' || wantDeck === 'law') ? wantDeck : 'law';
+          const wantView = p.get('vista');
+          playView = (wantView === 'tray' || wantView === 'deck') ? wantView : 'deck';
+          hideRules = p.get('reglas') === '0';
+          const wantMode = p.get('modo');
+          if (wantMode === 'jugar' || wantMode === 'play') {
+            startGame(null, { sync: false });
+          } else {
+            resetStudy({ sync: false });
+          }
+        }
+      });
+    }
   }
 
   window.addEventListener('DOMContentLoaded', initNotificationsGame);

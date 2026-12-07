@@ -311,9 +311,71 @@
   // ==================== 3. MOTOR REUTILIZABLE DE TABLEROS LÚDICOS ====================
   const interactiveRegistry = [];
 
+  const subControllers = {};
+  let activeViewName = 'estado';
+  const activeSubByView = {
+    estado: 'estado-visual',
+    poderes: 'poderes-visual',
+    scjm: 'scjm-visual',
+    acto: 'acto-visual'
+  };
+  const SUB_TO_SLUG = {
+    'estado-visual': 'visual',
+    'estado-pyr': 'piramide',
+    'estado-duel': 'duelo',
+    'poderes-visual': 'visual',
+    'poderes-game-niv': 'niveles',
+    'poderes-game-nom': 'nombramientos',
+    'scjm-visual': 'visual',
+    'scjm-game-9423': 'ley9423',
+    'scjm-game-func': 'funciones',
+    'acto-visual': 'visual',
+    'acto-game-car': 'caracteres',
+    'acto-game-vic': 'vicios',
+    'acto-game-fig': 'figuras',
+    'acto-estatuto': 'estatuto'
+  };
+  const DEFAULT_SUB_BY_VIEW = {
+    estado: 'estado-visual',
+    poderes: 'poderes-visual',
+    scjm: 'scjm-visual',
+    acto: 'acto-visual'
+  };
+  let isRestoringRoute = false;
+
+  function resolveSubForView(v, slug) {
+    if (!slug) return DEFAULT_SUB_BY_VIEW[v];
+    const clean = String(slug).toLowerCase();
+    const panel = document.getElementById('view-' + v);
+    if (!panel) return DEFAULT_SUB_BY_VIEW[v];
+    const btns = Array.from(panel.querySelectorAll('[data-sub]'));
+    const byRaw = btns.find(b => b.dataset.sub.toLowerCase() === clean);
+    if (byRaw) return byRaw.dataset.sub;
+    const bySlug = btns.find(b => (SUB_TO_SLUG[b.dataset.sub] || '').toLowerCase() === clean);
+    if (bySlug) return bySlug.dataset.sub;
+    return DEFAULT_SUB_BY_VIEW[v];
+  }
+
+  function syncM1Url(opts) {
+    if (isRestoringRoute || !window.PJMRoute) return;
+    const v = activeViewName;
+    const sub = activeSubByView[v] || DEFAULT_SUB_BY_VIEW[v];
+    const subSlug = SUB_TO_SLUG[sub] || sub;
+    const segs = (sub && sub !== DEFAULT_SUB_BY_VIEW[v]) ? [v, subSlug] : [v];
+    let params = {};
+    const ctrl = subControllers[sub];
+    if (ctrl && typeof ctrl.getParams === 'function') {
+      const p = ctrl.getParams();
+      if (p && typeof p === 'object') params = { ...p };
+    }
+    if (typeof memoryMode !== 'undefined' && memoryMode) params.mem = '1';
+    window.PJMRoute.write(segs, params, opts);
+  }
+
   function createBoardGame(hostId, cfg) {
     const host = document.getElementById(hostId);
     if (!host) return null;
+    const subKey = hostId.replace(/^sub-/, '');
 
     // Contenedores persistentes: mantiene viva la región aria-live entre renders
     host.innerHTML =
@@ -345,7 +407,11 @@
     function zoneById(id) { return cfg.zones.find(z => z.id === id); }
     function cardText(c) { return (deck === 'cases' && c.caseText) ? c.caseText : c.text; }
 
-    function resetStudy() {
+    function syncBoardUrl(push) {
+      if (activeSubByView[activeViewName] === subKey) syncM1Url({ push: Boolean(push) });
+    }
+
+    function resetStudy(opts) {
       mode = 'study';
       isMissedRound = false;
       selectedId = null;
@@ -356,11 +422,12 @@
       cfg.cards.forEach(c => { placed[c.zone].push(c.id); });
       feedback = { kind: 'info', msg: '📖 Modo Estudiar (' + (deck === 'cases' ? 'Casos reales' : 'Reglas del Código') + '): tocá cualquier ficha para ver su fundamento o apretá «🎮 Sacar todo y jugar».' };
       render();
+      if (!opts || opts.sync !== false) syncBoardUrl(Boolean(opts && opts.push));
     }
 
-    function startGame(onlyIds) {
+    function startGame(onlyIds, opts) {
       mode = 'play';
-      hideRules = true;
+      if (!opts || opts.keepHideRules !== true) hideRules = true;
       selectedId = null;
       dragId = null;
       firstTryOk = 0;
@@ -390,6 +457,7 @@
       }
       selectedId = tray[0] || null;
       render();
+      if (!opts || opts.sync !== false) syncBoardUrl(Boolean(opts && opts.push));
     }
 
     function shakeZone(targetZoneId) {
@@ -567,11 +635,12 @@
       }));
       host.querySelectorAll('[data-g-act]').forEach(b => b.addEventListener('click', () => {
         const a = b.dataset.gAct;
-        if (a === 'start' || a === 'reset') startGame();
-        else if (a === 'study') resetStudy();
+        if (a === 'start') startGame(null, { push: true });
+        else if (a === 'reset') startGame();
+        else if (a === 'study') resetStudy({ push: true });
         else if (a === 'hint') showHint();
-        else if (a === 'rules') { hideRules = !hideRules; render(); }
-        else if (a === 'view') { playView = playView === 'deck' ? 'tray' : 'deck'; selectedId = tray[0] || null; render(); }
+        else if (a === 'rules') { hideRules = !hideRules; render(); syncBoardUrl(false); }
+        else if (a === 'view') { playView = playView === 'deck' ? 'tray' : 'deck'; selectedId = tray[0] || null; render(); syncBoardUrl(false); }
         else if (a === 'missed') startGame(Array.from(missedIds));
         else if (a === 'swapdeck') { deck = deck === 'cases' ? 'law' : 'cases'; startGame(); }
       }));
@@ -637,8 +706,32 @@
         return false;
       }
     };
+    subControllers[subKey] = {
+      getParams() {
+        return {
+          modo: mode === 'play' ? 'jugar' : null,
+          baraja: deck !== 'cases' ? deck : null,
+          vista: (mode === 'play' && playView !== 'deck') ? playView : null,
+          reglas: (mode === 'play' && !hideRules) ? '1' : null
+        };
+      },
+      applyParams(p) {
+        const wantDeck = p.get('baraja');
+        deck = (wantDeck === 'law' || wantDeck === 'cases') ? wantDeck : 'cases';
+        const wantView = p.get('vista');
+        playView = (wantView === 'tray' || wantView === 'deck') ? wantView : 'deck';
+        hideRules = p.get('reglas') !== '1';
+        const wantMode = p.get('modo');
+        if (wantMode === 'jugar' || wantMode === 'play') {
+          startGame(null, { sync: false, keepHideRules: true });
+        } else {
+          resetStudy({ sync: false });
+        }
+      }
+    };
+
     interactiveRegistry.push(handle);
-    resetStudy();
+    resetStudy({ sync: false });
     return handle;
   }
 
@@ -1554,7 +1647,26 @@
     return document.querySelector('.view-panel:not(.hide) .sub-panel:not(.hide)');
   }
 
-  function switchView(v) {
+  function setSubPanel(viewName, subId, opts) {
+    const panel = document.getElementById('view-' + viewName);
+    if (!panel) return;
+    const btns = panel.querySelectorAll('[data-sub]');
+    const subs = panel.querySelectorAll('.sub-panel');
+    const target = subId || DEFAULT_SUB_BY_VIEW[viewName];
+    activeSubByView[viewName] = target;
+    btns.forEach(x => {
+      const on = x.dataset.sub === target;
+      x.classList.toggle('active', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    subs.forEach(s => s.classList.toggle('hide', s.id !== 'sub-' + target));
+    refreshMemory();
+    if (!opts || opts.sync !== false) syncM1Url({ push: Boolean(opts && opts.push) });
+  }
+
+  function switchView(v, opts) {
+    if (!DEFAULT_SUB_BY_VIEW[v]) v = 'estado';
+    activeViewName = v;
     closePopover(false);
     viewTabs.forEach(t => {
       const on = t.dataset.view === v;
@@ -1563,29 +1675,22 @@
     });
     viewPanels.forEach(p => p.classList.toggle('hide', p.id !== 'view-' + v));
     refreshMemory();
+    if (!opts || opts.sync !== false) syncM1Url({ push: Boolean(opts && opts.push) });
   }
 
   viewTabs.forEach(t => t.addEventListener('click', () => {
-    switchView(t.dataset.view);
-    if (history.replaceState) history.replaceState(null, '', '#' + t.dataset.view);
+    switchView(t.dataset.view, { push: true });
   }));
 
   // Sub-pestañas dentro de cada vista
   document.querySelectorAll('.view-panel').forEach(panel => {
+    const viewName = panel.id.replace(/^view-/, '');
     const btns = panel.querySelectorAll('[data-sub]');
-    const subs = panel.querySelectorAll('.sub-panel');
     btns.forEach(b => {
       b.setAttribute('aria-pressed', b.classList.contains('active') ? 'true' : 'false');
       b.addEventListener('click', () => {
         closePopover(false);
-        const target = b.dataset.sub;
-        btns.forEach(x => {
-          const on = x === b;
-          x.classList.toggle('active', on);
-          x.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        subs.forEach(s => s.classList.toggle('hide', s.id !== 'sub-' + target));
-        refreshMemory();
+        setSubPanel(viewName, b.dataset.sub, { push: true });
       });
     });
   });
@@ -1616,16 +1721,21 @@
     }
   });
 
-  if (memBtn) {
-    memBtn.addEventListener('click', () => {
-      memoryMode = !memoryMode;
-      document.body.classList.toggle('memory-mode', memoryMode);
+  function setMemoryMode(on, opts) {
+    memoryMode = Boolean(on);
+    document.body.classList.toggle('memory-mode', memoryMode);
+    if (memBtn) {
       memBtn.classList.toggle('active', memoryMode);
       memBtn.setAttribute('aria-pressed', memoryMode ? 'true' : 'false');
-      if (revealAllBtn) revealAllBtn.classList.toggle('hide', !memoryMode);
-      if (!memoryMode) document.querySelectorAll('.k.revealed').forEach(x => x.classList.remove('revealed'));
-      refreshMemory();
-    });
+    }
+    if (revealAllBtn) revealAllBtn.classList.toggle('hide', !memoryMode);
+    if (!memoryMode) document.querySelectorAll('.k.revealed').forEach(x => x.classList.remove('revealed'));
+    refreshMemory();
+    if (!opts || opts.sync !== false) syncM1Url({ push: false });
+  }
+
+  if (memBtn) {
+    memBtn.addEventListener('click', () => setMemoryMode(!memoryMode));
   }
   if (revealAllBtn) {
     revealAllBtn.addEventListener('click', () => {
@@ -1657,7 +1767,36 @@
   buildEstatutoView();
   initAllGames();
 
-  // Deep link por hash (#estado, #poderes, #scjm, #acto)
-  const h = (location.hash || '').replace('#', '');
-  if (['estado', 'poderes', 'scjm', 'acto'].includes(h)) switchView(h);
+  function applyRoute(parsed) {
+    isRestoringRoute = true;
+    try {
+      const segs = parsed.segments || [];
+      const p = parsed.params || new URLSearchParams();
+      const rawView = (segs[0] || '').toLowerCase();
+      const validView = DEFAULT_SUB_BY_VIEW[rawView] ? rawView : 'estado';
+      const subId = resolveSubForView(validView, segs[1] || p.get('sub') || '');
+
+      const wantMem = p.get('mem') === '1';
+      if (wantMem !== memoryMode) setMemoryMode(wantMem, { sync: false });
+
+      switchView(validView, { sync: false });
+      setSubPanel(validView, subId, { sync: false });
+
+      const ctrl = subControllers[subId];
+      if (ctrl && typeof ctrl.applyParams === 'function') {
+        ctrl.applyParams(p);
+      }
+    } finally {
+      isRestoringRoute = false;
+    }
+    syncM1Url({ push: false });
+  }
+
+  // Deep link por hash (#estado, #poderes/niveles?modo=jugar, #scjm/ley9423, #acto/vicios)
+  if (window.PJMRoute) {
+    const initial = window.PJMRoute.current();
+    if (initial.raw) applyRoute(initial);
+    else syncM1Url({ push: false });
+    window.PJMRoute.onChange(parsed => applyRoute(parsed));
+  }
 })();

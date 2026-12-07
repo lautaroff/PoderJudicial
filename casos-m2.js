@@ -769,9 +769,14 @@
       host.querySelectorAll('[data-cfam]').forEach(b => b.addEventListener('click', () => {
         famFilter = b.dataset.cfam;
         startRound();
+        if (window.M2Labs && window.M2Labs.syncUrl) window.M2Labs.syncUrl({ push: false });
       }));
       const ch = host.querySelector('[data-chard]');
-      if (ch) ch.addEventListener('click', () => { onlyHard = !onlyHard; startRound(); });
+      if (ch) ch.addEventListener('click', () => {
+        onlyHard = !onlyHard;
+        startRound();
+        if (window.M2Labs && window.M2Labs.syncUrl) window.M2Labs.syncUrl({ push: false });
+      });
       host.querySelectorAll('[data-crestart]').forEach(b => b.addEventListener('click', () => startRound()));
       const cr = host.querySelector('[data-cretry]');
       if (cr) cr.addEventListener('click', () => startRound(missed.slice()));
@@ -806,6 +811,27 @@
     }
 
     startRound();
+
+    if (window.M2Labs && window.M2Labs.registerSubController) {
+      window.M2Labs.registerSubController('casos-play', {
+        getParams() {
+          return {
+            fam: famFilter !== 'all' ? famFilter : null,
+            dificil: onlyHard ? '1' : null
+          };
+        },
+        applyParams(p) {
+          const wantFam = p.get('fam');
+          const nextFam = FAMILIES.some(f => f.id === wantFam) ? wantFam : 'all';
+          const nextHard = p.get('dificil') === '1';
+          if (nextFam !== famFilter || nextHard !== onlyHard) {
+            famFilter = nextFam;
+            onlyHard = nextHard;
+            startRound();
+          }
+        }
+      });
+    }
   }
 
   // ==================== 3. SIMULADORES EN VIVO (ART. 45 LCQ · CORTE JUS · BLSG/SINTyS) ====================

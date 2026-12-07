@@ -6,7 +6,28 @@
   if(!data){$('counts').textContent='Faltan los datos del taller. Conservá taller-datos.js junto a esta página.';return;}
   const labels={open:'Explicar sin opciones',cases:'Comparar casos',sequences:'Ordenar procesos',errors:'Buscar el error',diagnostics:'Diagnósticos reservados',videos:'Jornadas de video',results:'Resultados y repasos'};
   const modules=Object.fromEntries(data.modules.map(m=>[m.id,m]));
-  let state={version:1,seen:{},results:[],drafts:{},videoNotes:{},ui:{},active:null},view='open',exercise=null,timer=null,videoStage=null,ttsEnabled=false,lastSpokenScene=-1;
+  let state={version:1,seen:{},results:[],drafts:{},videoNotes:{},ui:{},active:null},view='open',exercise=null,timer=null,videoStage=null,ttsEnabled=false,lastSpokenScene=-1,isRestoringRoute=false;
+  const FREE_VIEWS=['open','cases','sequences','errors'];
+  function syncTallerUrl(opts){
+    if(isRestoringRoute||!window.PJMRoute)return;
+    let segs=[view];
+    const params={};
+    if(FREE_VIEWS.includes(view)){
+      if($('exercise')?.value)segs.push($('exercise').value);
+      if($('module')?.value&&$('module').value!=='all')params.mod=$('module').value;
+      if($('topic')?.value&&$('topic').value!=='all')params.tema=$('topic').value;
+    }else if(view==='diagnostics'){
+      if(state.active?.kind==='diagnostic'&&state.active.key)segs.push(state.active.key);
+      if($('diagMinutes')?.value&&$('diagMinutes').value!=='50')params.min=$('diagMinutes').value;
+    }else if(view==='videos'){
+      if(state.active?.kind==='video'&&state.active.id)segs.push(state.active.id);
+      else if(videoStage?.id){
+        segs.push(videoStage.id);
+        if(videoStage.mode)params.modo=videoStage.mode;
+      }
+    }
+    window.PJMRoute.write(segs,params,opts);
+  }
   try{
     const saved=JSON.parse(localStorage.getItem(KEY)||'null');
     if(saved&&typeof saved==='object'&&!Array.isArray(saved)){
@@ -61,16 +82,16 @@
   function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
   function buildOptionOrders(questions){return Object.fromEntries((questions||[]).map(q=>[q.id,shuffle(q.options.map((_,i)=>i))]));}
   function markSeen(key){const old=state.seen[key],entry={firstOpened:old?.firstOpened||Date.now(),opens:(Number(old?.opens)||0)+1};state.seen[key]=entry;save();return Boolean(old);}
-  function setView(next,preferredExercise){stopSpeech();view=next;const free=['open','cases','sequences','errors'].includes(next);document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===view;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});for(const id of ['practice','diagnostics','videos','results'])$(id).hidden=id!==(free?'practice':next);if(free)refreshExercises(preferredExercise);if(next==='diagnostics')renderDiagnosticMenu();if(next==='videos')renderVideoMenu();if(next==='results')renderResults();save();$(free?'practice':view)?.scrollIntoView({behavior:'auto',block:'start'});}
-  async function navigate(next){if(state.active&&next!==(state.active.kind==='video'?'videos':'diagnostics')){if(!(await confirmAction('Hay un cuestionario en curso. Podés volver después: el reloj seguirá corriendo. ¿Cambiar de sección?')))return;}setView(next);}
+  function setView(next,preferredExercise,opts){if(!labels[next])next='open';stopSpeech();view=next;const free=FREE_VIEWS.includes(next);document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===view;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});for(const id of ['practice','diagnostics','videos','results'])$(id).hidden=id!==(free?'practice':next);if(free)refreshExercises(preferredExercise,{sync:false});if(next==='diagnostics')renderDiagnosticMenu();if(next==='videos')renderVideoMenu();if(next==='results')renderResults();save();if(!opts||opts.sync!==false)syncTallerUrl({push:Boolean(opts&&opts.push)});$(free?'practice':view)?.scrollIntoView({behavior:'auto',block:'start'});}
+  async function navigate(next){if(state.active&&next!==(state.active.kind==='video'?'videos':'diagnostics')){if(!(await confirmAction('Hay un cuestionario en curso. Podés volver después: el reloj seguirá corriendo. ¿Cambiar de sección?')))return;}setView(next,null,{push:true});}
   const pool=()=>data[view]||[];
-  function refreshExercises(preferred){const module=$('module').value,oldTopic=$('topic').value,topics=[...new Set(pool().filter(x=>module==='all'||String(x.module)===module).map(x=>x.topic))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));$('topic').innerHTML='<option value="all">Todos los apartados</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');$('topic').value=topics.includes(oldTopic)?oldTopic:'all';const topic=$('topic').value,items=pool().filter(x=>(module==='all'||String(x.module)===module)&&(topic==='all'||x.topic===topic));$('exercise').innerHTML=items.map(x=>'<option value="'+esc(x.id)+'">'+esc('M'+x.module+' · '+x.topic+' · '+x.title)+'</option>').join('');if(preferred&&items.some(x=>x.id===preferred))$('exercise').value=preferred;showExercise();}
+  function refreshExercises(preferred,opts){const module=$('module').value,oldTopic=$('topic').value,topics=[...new Set(pool().filter(x=>module==='all'||String(x.module)===module).map(x=>x.topic))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));$('topic').innerHTML='<option value="all">Todos los apartados</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');$('topic').value=topics.includes(oldTopic)?oldTopic:'all';const topic=$('topic').value,items=pool().filter(x=>(module==='all'||String(x.module)===module)&&(topic==='all'||x.topic===topic));$('exercise').innerHTML=items.map(x=>'<option value="'+esc(x.id)+'">'+esc('M'+x.module+' · '+x.topic+' · '+x.title)+'</option>').join('');if(preferred&&items.some(x=>x.id===preferred))$('exercise').value=preferred;showExercise(opts);}
   function selected(){return pool().find(x=>x.id===$('exercise').value);}
   function badge(item){return '<span class="module-tag">M'+item.module+' · '+esc(modules[item.module].title)+' · '+esc(item.topic)+'</span>';}
   function confidence(name,value){return '<div class="confidence"><span>Antes de corregir, mi seguridad:</span>'+[['high','Alta'],['medium','Media'],['low','Baja']].map(([v,l])=>'<label><input type="radio" name="'+name+'" value="'+v+'" '+(v===value?'checked':'')+'>'+l+'</label>').join('')+'</div>';}
   function draftFor(item){const key=view+':'+item.id;if(!state.drafts[key])state.drafts[key]={id:item.id,kind:view,started:Date.now(),texts:{},confidence:'',committed:false,rating:{}};return state.drafts[key];}
   function textarea(id,label,text,disabled){return '<label class="answer-label" for="'+id+'">'+label+'</label><textarea id="'+id+'" '+(disabled?'disabled':'')+' placeholder="Escribí tu respuesta o resumí lo que explicaste en voz alta.">'+esc(text||'')+'</textarea>';}
-  function showExercise(){exercise=selected();if(!exercise){$('workarea').innerHTML='<p>No hay ejercicios en esta selección.</p>';return;}const item=exercise,draft=draftFor(item);$('workarea').style.setProperty('--accent',modules[item.module].color);let body='';
+  function showExercise(opts){exercise=selected();if(!exercise){$('workarea').innerHTML='<p>No hay ejercicios en esta selección.</p>';if(!opts||opts.sync!==false)syncTallerUrl({push:false});return;}const item=exercise,draft=draftFor(item);$('workarea').style.setProperty('--accent',modules[item.module].color);let body='';
     if(view==='cases')body='<article class="paper">'+badge(item)+'<h2>'+esc(item.title)+'</h2><p>Respondé ambos casos antes de mirar la comparación. Identificá el dato que cambia la decisión.</p></article><div class="comparison">'+[['a','Caso A'],['b','Caso B']].map(([key,title])=>'<article class="paper"><h3>'+title+'</h3><div class="bodytext">'+esc(item[key].text)+'</div><p class="prompt">'+esc(item[key].prompt)+'</p>'+textarea('answer-'+key,'Tu respuesta al '+title,draft.texts[key],draft.committed)+'</article>').join('')+'</div>';
     else if(view==='sequences'){if(!draft.order)draft.order=shuffle(item.steps.map(s=>s.id));body='<article class="paper">'+badge(item)+'<h2>'+esc(item.title)+'</h2><p class="notice">'+esc(item.scope)+'</p><p class="prompt">'+esc(item.prompt)+'</p><ol class="sequence">'+draft.order.map((id,i)=>{const step=item.steps.find(s=>s.id===id);return '<li><span class="number">'+(i+1)+'</span><span class="step-text">'+esc(step.text)+'</span><span class="moves"><button data-move="up" data-index="'+i+'" aria-label="Subir paso '+(i+1)+'" '+(draft.committed||!i?'disabled':'')+'>↑</button><button data-move="down" data-index="'+i+'" aria-label="Bajar paso '+(i+1)+'" '+(draft.committed||i===draft.order.length-1?'disabled':'')+'>↓</button></span></li>';}).join('')+'</ol>'+textarea('answer-main','Explicá el orden y el acto desde el que corre el plazo, si corresponde',draft.texts.main,draft.committed)+'</article>';}
     else body='<article class="paper">'+badge(item)+'<h2>'+esc(item.title)+'</h2><p class="prompt">'+esc(item.prompt)+'</p>'+(view==='errors'?'<div class="flawed">'+esc(item.flawed)+'</div>':'')+textarea('answer-main',view==='errors'?'Identificá el error, corregilo y justificá':'Tu explicación sin opciones',draft.texts.main,draft.committed)+'</article>';
@@ -86,7 +107,7 @@
       const targetBtn=(sameDir&&!sameDir.disabled)?sameDir:anyDir;
       targetBtn?.focus?.();
     });
-    if($('commit'))$('commit').onclick=()=>commitFree(item,draft);if($('save-rating'))$('save-rating').onclick=()=>saveRating(item,draft);if($('new-attempt'))$('new-attempt').onclick=async()=>{if(await confirmAction('La respuesta anterior seguirá en resultados. ¿Comenzar otro intento de este ejercicio?')){delete state.drafts[view+':'+item.id];save();showExercise();}};$('workarea').querySelectorAll('[data-rating]').forEach(el=>el.onchange=()=>{draft.rating[el.dataset.rating]=el.value;save();});save();}
+    if($('commit'))$('commit').onclick=()=>commitFree(item,draft);if($('save-rating'))$('save-rating').onclick=()=>saveRating(item,draft);if($('new-attempt'))$('new-attempt').onclick=async()=>{if(await confirmAction('La respuesta anterior seguirá en resultados. ¿Comenzar otro intento de este ejercicio?')){delete state.drafts[view+':'+item.id];save();showExercise();}};$('workarea').querySelectorAll('[data-rating]').forEach(el=>el.onchange=()=>{draft.rating[el.dataset.rating]=el.value;save();});save();if(!opts||opts.sync!==false)syncTallerUrl({push:Boolean(opts&&opts.push)});}
   function criteria(item){if(view==='cases')return [['a',item.a],['b',item.b]].flatMap(([prefix,x])=>x.checkpoints.map(c=>({...c,id:prefix+':'+c.id,text:'Caso '+prefix.toUpperCase()+': '+c.text})));return item.checkpoints||[];}
   function renderModel(item,draft){let out='<h3>Comparar con la respuesta de referencia</h3>';if(view==='cases')out+=[['a','A'],['b','B']].map(([k,l])=>'<h4>Caso '+l+'</h4><div class="model">'+esc(item[k].model)+'</div>'+sources(item[k].sources)).join('')+'<p><strong>Dato que cambia:</strong> '+esc(item.changed)+'</p><p>'+esc(item.keyDifference)+'</p>'+sources(item.sources);else if(view==='sequences'){const matches=draft.order.filter((id,i)=>id===item.correct[i]).length;out+='<p><strong>'+matches+' de '+item.correct.length+' pasos en su posición.</strong> Ese dato no califica tu explicación.</p><ol>'+item.correct.map(id=>'<li>'+esc(item.steps.find(s=>s.id===id).text)+'</li>').join('')+'</ol><div class="model">'+esc(item.explanation)+'</div>'+item.links.map(l=>'<p>'+esc(l.because)+'</p>').join('')+sources(item.sources)+'<p class="muted">Compará tu justificación con estos vínculos. No se interpreta la coincidencia de orden como dominio de todas las excepciones.</p>';}else out+='<div class="model">'+esc(item.model)+'</div>'+(item.explanation?'<p>'+esc(item.explanation)+'</p>':'')+sources(item.sources);
     const points=criteria(item);if(points.length)out+='<h3>Rúbrica de autoevaluación</h3><p class="muted">Marcá cada criterio después de contrastar tu primera respuesta. Una frase parecida no basta si cambia el órgano, la condición o la excepción.</p>'+points.map(c=>'<label class="criterion"><span>'+esc(c.text)+(c.critical?'<span class="critical">Criterio esencial: una confusión requiere repaso</span>':'')+'</span><select data-rating="'+esc(c.id)+'"><option value="">Elegir estado</option>'+[['0','Omitido / incorrecto'],['1','Parcial'],['2','Correcto y preciso']].map(([v,l])=>'<option value="'+v+'" '+(draft.rating[c.id]===v?'selected':'')+'>'+l+'</option>').join('')+'</select></label>').join('')+'<div class="bar"><button id="save-rating" class="primary">Guardar autoevaluación</button><button id="new-attempt">Comenzar otro intento</button></div>';else out+='<div class="bar"><button id="save-rating" class="primary">Registrar comparación</button><button id="new-attempt">Comenzar otro intento</button></div>';if(draft.assessed)out+='<p class="notice">Autoevaluación guardada. Próximo repaso sugerido: '+date(draft.due)+'. No equivale a una nota oficial.</p>';return out;}
@@ -96,7 +117,7 @@
   function completed(key){return state.results.filter(r=>r.key===key&&r.assessment==='objective');}
   function diagnosticCard(key,title,description,button,form){const seen=state.seen[key],a=completed('spec:A')[0],due=form==='B'&&a?a.finished+3*DAY:null;return '<article class="menu-card"><p class="eyebrow">'+(seen?'Exposición previa registrada':'Reservado para primera exposición')+'</p><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p>'+(seen?'<p class="chip warning">Ya abierto: '+date(seen.firstOpened)+'</p>':'')+(due?'<p class="muted">Comparación diferida sugerida desde '+date(due)+'.</p>':'')+'<button class="primary" data-diagnostic="'+key+'">'+button+'</button></article>';}
   function renderDiagnosticMenu(){$('diagnostic-menu').innerHTML=data.diagnostics.forms.map(f=>diagnosticCard('spec:'+f.id,'Específicos · forma '+f.id,'50 preguntas nuevas, cuatro opciones y confianza previa. Diez por módulo, por decisión de práctica.','Iniciar forma '+f.id,f.id)).join('')+data.diagnostics.reading.map(t=>diagnosticCard('read:'+t.id,'Lectura · '+t.title,'Texto original nuevo, diez preguntas, tres opciones y treinta minutos.','Leer y responder',t.form)).join('');$('diagnostic-menu').querySelectorAll('[data-diagnostic]').forEach(b=>b.onclick=()=>startDiagnostic(b.dataset.diagnostic));if(state.active?.kind==='diagnostic')renderQuiz('diagnostic-area');else $('diagnostic-area').innerHTML='';}
-  async function startDiagnostic(key){if(state.active&&!(await confirmAction('Hay un cuestionario en curso. Terminará como abandonado y se conservará la exposición. ¿Comenzar otro?')))return;if(state.active)abandonActive();const [type,id]=key.split(':'),obj=type==='spec'?data.diagnostics.forms.find(f=>f.id===id):data.diagnostics.reading.find(t=>t.id===id),a=completed('spec:A')[0],early=type==='spec'&&id==='B'&&a&&Date.now()<a.finished+3*DAY;if(early&&!(await confirmAction('Todavía no pasaron tres días desde la forma A. Podés continuar; quedará identificado como diagnóstico anticipado. ¿Iniciar B ahora?')))return;const repeat=markSeen(key),started=Date.now();state.active={kind:'diagnostic',key,type,id,started,deadline:started+(type==='spec'?Number($('diagMinutes').value):30)*60000,minutes:type==='spec'?Number($('diagMinutes').value):30,answers:{},confidence:{},repeat,early:Boolean(early),order:obj.questions.map(q=>q.id),optionOrders:buildOptionOrders(obj.questions)};save();renderQuiz('diagnostic-area');$('diagnostic-area').scrollIntoView({behavior:'auto'});}
+  async function startDiagnostic(key){if(state.active&&!(await confirmAction('Hay un cuestionario en curso. Terminará como abandonado y se conservará la exposición. ¿Comenzar otro?')))return;if(state.active)abandonActive();const [type,id]=key.split(':'),obj=type==='spec'?data.diagnostics.forms.find(f=>f.id===id):data.diagnostics.reading.find(t=>t.id===id),a=completed('spec:A')[0],early=type==='spec'&&id==='B'&&a&&Date.now()<a.finished+3*DAY;if(early&&!(await confirmAction('Todavía no pasaron tres días desde la forma A. Podés continuar; quedará identificado como diagnóstico anticipado. ¿Iniciar B ahora?')))return;const repeat=markSeen(key),started=Date.now();state.active={kind:'diagnostic',key,type,id,started,deadline:started+(type==='spec'?Number($('diagMinutes').value):30)*60000,minutes:type==='spec'?Number($('diagMinutes').value):30,answers:{},confidence:{},repeat,early:Boolean(early),order:obj.questions.map(q=>q.id),optionOrders:buildOptionOrders(obj.questions)};save();syncTallerUrl({push:true});renderQuiz('diagnostic-area');$('diagnostic-area').scrollIntoView({behavior:'auto'});}
   function activeQuestions(active){if(active.kind==='video'){const v=data.videos.find(v=>v.id===active.id);return {questions:v.questions,text:null,title:v.title};}if(active.type==='spec'){const f=data.diagnostics.forms.find(f=>f.id===active.id);return {questions:f.questions,text:null,title:'Específicos · forma '+f.id};}const t=data.diagnostics.reading.find(t=>t.id===active.id);return {questions:t.questions,text:t.text,title:'Lectura · '+t.title};}
   function renderQuiz(area){
     const active=state.active;if(!active)return;
@@ -138,6 +159,7 @@
     const v=data.videos.find(v=>v.id===id);if(!v)return;
     videoStage={id,mode,started:Date.now(),lastTime:0,repeat:restoring?Boolean(state.seen['video-content:'+id]):markSeen('video-content:'+id)};
     save();
+    if(!restoring)syncTallerUrl({push:true});
     $('video-area').innerHTML='<article class="paper"><h3>'+esc(v.title)+'</h3><p class="muted">'+(v.narration?'Narración sintética y subtítulos.':'Video de lectura y esquemas; podés activar la narración por voz del navegador.')+' '+(mode==='trial'?'Una visualización. Al terminar se habilita el cuestionario de quince minutos.':'Podés revisar escenas y fuentes; se registra como estudio apoyado.')+'</p><video id="training-video" class="video-player" '+(mode==='study'?'controls':'')+' playsinline preload="metadata" src="'+esc(v.file)+'"><track kind="captions" src="'+esc(v.captions)+'" srclang="es" label="Español" default></video><p id="video-status" role="status">Listo para iniciar.</p><div class="bar"><button id="play-video" class="primary">Comenzar video</button><button id="toggle-narration" type="button" aria-pressed="'+String(ttsEnabled)+'">'+(ttsEnabled?'🔊 Narración por voz: activa':'🔈 Activar narración por voz (TTS)')+'</button><button id="video-questionnaire" '+(mode==='trial'?'disabled':'')+'>Responder cuestionario</button></div><div class="video-notes-box"><label for="video-notes-input"><strong>Mis apuntes durante el video</strong> (se conservan y podrás consultarlos al responder el cuestionario)</label><textarea id="video-notes-input" placeholder="Anotá acá plazos, órganos, edades o palabras clave mientras mirás el video…">'+esc(state.videoNotes?.[id]||'')+'</textarea></div>'+(mode==='study'?'<details><summary>Escenas y fuentes para estudiar</summary>'+v.scenes.map(s=>'<div class="video-scene"><strong>'+formatSeconds(s.start)+' · '+esc(s.title)+'</strong><p>'+esc(s.text)+'</p>'+sources(s.sources)+'</div>').join('')+'</details>':'')+'</article>';
     const el=$('training-video');
     if($('video-notes-input'))$('video-notes-input').oninput=e=>{state.videoNotes[id]=e.target.value;save();};
@@ -184,9 +206,9 @@
   $('module').innerHTML='<option value="all">Los cinco módulos</option>'+data.modules.map(m=>'<option value="'+m.id+'">M'+m.id+' · '+esc(m.title)+'</option>').join('');
   $('module').onchange=()=>{$('topic').value='all';refreshExercises();save();};
   $('topic').onchange=()=>{refreshExercises();save();};
-  $('exercise').onchange=()=>{showExercise();save();};
-  if($('diagMinutes'))$('diagMinutes').onchange=()=>save();
-  $('next').onclick=()=>{const options=[...$('exercise').options],index=options.findIndex(o=>o.value===$('exercise').value);if(options.length){$('exercise').value=options[(index+1)%options.length].value;showExercise();save();}};
+  $('exercise').onchange=()=>{showExercise({push:true});save();};
+  if($('diagMinutes'))$('diagMinutes').onchange=()=>{save();syncTallerUrl({push:false});};
+  $('next').onclick=()=>{const options=[...$('exercise').options],index=options.findIndex(o=>o.value===$('exercise').value);if(options.length){$('exercise').value=options[(index+1)%options.length].value;showExercise({push:true});save();}};
   $('exportar').onclick=exportState;
   $('exportar-results').onclick=exportState;
   if($('importar')&&$('importar-file')){
@@ -230,13 +252,54 @@
     setView(pending.kind);$('module').value='all';$('topic').value='all';refreshExercises(pending.id);
   };
   $('counts').textContent=data.open.length+' preguntas abiertas · '+data.cases.length+' pares de casos · '+data.sequences.length+' secuencias · '+data.errors.length+' errores para corregir · dos formas reservadas y dos jornadas de video.';
+  function applyTallerRoute(parsed){
+    const segs=parsed.segments||[];
+    const p=parsed.params||new URLSearchParams();
+    const seg0=(segs[0]||'').toLowerCase();
+    if(!labels[seg0])return false;
+    isRestoringRoute=true;
+    try{
+      if(FREE_VIEWS.includes(seg0)){
+        const modVal=p.get('mod')||'all';
+        const topVal=p.get('tema')||'all';
+        const exVal=segs[1]||'';
+        $('module').value=(modVal==='all'||modules[modVal])?modVal:'all';
+        $('topic').value='all';
+        setView(seg0,exVal,{sync:false});
+        if(topVal!=='all'){
+          $('topic').value=topVal;
+          refreshExercises(exVal,{sync:false});
+        }
+      }else if(seg0==='diagnostics'){
+        if(p.get('min')&&$('diagMinutes'))$('diagMinutes').value=p.get('min');
+        setView('diagnostics',null,{sync:false});
+      }else if(seg0==='videos'){
+        const vidId=segs[1]||'';
+        const vidMode=p.get('modo')==='trial'?'trial':'study';
+        if(vidId&&data.videos.some(v=>v.id===vidId)&&!state.active){
+          videoStage={id:vidId,mode:vidMode};
+        }else if(!vidId&&!state.active){
+          videoStage=null;
+        }
+        setView('videos',null,{sync:false});
+      }else{
+        setView(seg0,null,{sync:false});
+      }
+    }finally{isRestoringRoute=false;}
+    syncTallerUrl({push:false});
+    return true;
+  }
   if(state.ui?.ttsEnabled!==undefined)ttsEnabled=Boolean(state.ui.ttsEnabled);
   if(state.ui?.diagMinutes&&$('diagMinutes'))$('diagMinutes').value=state.ui.diagMinutes;
   if(state.ui?.videoStage?.id)videoStage=state.ui.videoStage;
+  const initialHash=window.PJMRoute?window.PJMRoute.current():{segments:[],params:new URLSearchParams(),raw:''};
+  const hasExplicitHash=Boolean(initialHash.segments[0]&&labels[initialHash.segments[0].toLowerCase()]);
   if(state.active){
     const active=state.active;
-    if(active.kind==='diagnostic')setView('diagnostics');
-    else setView('videos');
+    if(active.kind==='diagnostic')setView('diagnostics',null,{sync:true});
+    else setView('videos',null,{sync:true});
+  }else if(hasExplicitHash){
+    applyTallerRoute(initialHash);
   }else{
     let initialView=state.ui?.view&&labels[state.ui.view]?state.ui.view:'open';
     const savedMod=state.ui?.module||'all',savedTop=state.ui?.topic||'all',savedEx=state.ui?.exercise||'';
@@ -244,24 +307,27 @@
       const params=new URLSearchParams(window.location?.search||'');
       const hasUrlParams=Boolean(params.get('view')||params.get('module')||params.get('topic'));
       if(params.get('view')&&labels[params.get('view')])initialView=params.get('view');
-      else if(params.get('module')||params.get('topic'))initialView=['open','cases','sequences','errors'].includes(initialView)?initialView:'open';
+      else if(params.get('module')||params.get('topic'))initialView=FREE_VIEWS.includes(initialView)?initialView:'open';
       if(hasUrlParams){
-        setView(initialView);
-        if(params.get('module')){$('module').value=params.get('module');refreshExercises();}
-        if(params.get('topic')){$('topic').value=params.get('topic');refreshExercises();}
+        setView(initialView,null,{sync:false});
+        if(params.get('module')){$('module').value=params.get('module');refreshExercises(null,{sync:false});}
+        if(params.get('topic')){$('topic').value=params.get('topic');refreshExercises(null,{sync:false});}
+        syncTallerUrl({push:false});
       }else{
         $('module').value=savedMod;
         $('topic').value=savedTop;
-        setView(initialView,savedEx);
-        if(['open','cases','sequences','errors'].includes(initialView)&&savedTop!=='all'){
+        setView(initialView,savedEx,{sync:false});
+        if(FREE_VIEWS.includes(initialView)&&savedTop!=='all'){
           $('topic').value=savedTop;
-          refreshExercises(savedEx);
+          refreshExercises(savedEx,{sync:false});
         }
+        syncTallerUrl({push:false});
       }
     }catch{
       setView(initialView);
     }
   }
+  if(window.PJMRoute)window.PJMRoute.onChange(applyTallerRoute);
   save();
   window.TallerTest={state:()=>state,data,finish:()=>finishQuiz(state.active?.kind==='video'?'video-area':'diagnostic-area','submitted'),latestFreeResults,dueMidnight};
 })();

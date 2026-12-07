@@ -928,6 +928,12 @@
       }
     }
 
+    function syncProcUrl(opts) {
+      if (window.EstructuraRoute && window.EstructuraRoute.isActiveView('processes')) {
+        window.EstructuraRoute.sync(opts);
+      }
+    }
+
     Object.keys(PROCESSES).forEach(k => {
       const p = PROCESSES[k];
       const btn = document.createElement('button');
@@ -936,17 +942,18 @@
       btn.className = p.group === 'twin' ? 'pill pill-twin' : 'pill';
       btn.innerHTML = (p.group === 'main' ? '<span class="proc-dot" style="background:' + p.dot + '"></span>' : '') + esc(p.label);
       btn.addEventListener('click', () => {
-        stopQuiz(true);
-        selectProcess(k);
+        stopQuiz(true, { sync: false });
+        selectProcess(k, { push: true });
       });
       (p.group === 'twin' ? pillsTwins : pillsMain).appendChild(btn);
     });
 
-    function setInsOpen(open) {
+    function setInsOpen(open, opts) {
       insOpen = open;
       procGrid.classList.toggle('inspector-collapsed', !open);
       procToggleIns.textContent = open ? '✕ Ocultar ficha' : '📋 Ficha';
       procToggleIns.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!opts || opts.sync !== false) syncProcUrl({ push: false });
     }
     procToggleIns.addEventListener('click', () => {
       if (quiz.active) return;
@@ -971,13 +978,14 @@
       if (!document.fullscreenElement && isProcFs) setProcFullscreen(false);
     });
 
-    function closeSubflow() {
+    function closeSubflow(opts) {
       if (!procSubflowDrawer) return;
       procSubflowDrawer.classList.add('hide');
       procSubflowDrawer.innerHTML = '';
       if (typeof window.__updateStructureMemoryCounter === 'function') {
         window.__updateStructureMemoryCounter();
       }
+      if (!opts || opts.sync !== false) syncProcUrl({ push: false });
     }
 
     function renderSubflow(nodeObj, autoScroll) {
@@ -1089,7 +1097,7 @@
       }
     }
 
-    function selectNodeById(id, scrollToDrawer) {
+    function selectNodeById(id, scrollToDrawer, opts) {
       if (quiz.active) return;
       const P = PROCESSES[currentProc];
       const nodeObj = (P.nodes || []).find(n => n.id === id);
@@ -1097,8 +1105,9 @@
       selectedNodeId = id;
       canvasHost.querySelectorAll('.proc-node').forEach(x => x.classList.toggle('selected', x.dataset.procNode === id));
       renderInspector(nodeObj);
-      setInsOpen(true);
+      setInsOpen(true, { sync: false });
       renderSubflow(nodeObj, Boolean(scrollToDrawer));
+      if (!opts || opts.sync !== false) syncProcUrl({ push: Boolean(opts && opts.push) });
     }
 
     function renderInspector(nodeObj) {
@@ -1137,7 +1146,7 @@
         el.addEventListener('click', (e) => {
           if (document.body.classList.contains('memory-mode') && e.target.closest('.mem-item')) return;
           if (quiz.active) return;
-          selectNodeById(el.dataset.procNode, true);
+          selectNodeById(el.dataset.procNode, true, { push: true });
         });
       });
       if (typeof window.__updateStructureMemoryCounter === 'function') {
@@ -1145,7 +1154,8 @@
       }
     }
 
-    function selectProcess(key) {
+    function selectProcess(key, opts) {
+      if (!PROCESSES[key]) key = 'civil';
       currentProc = key;
       selectedNodeId = null;
       const P = PROCESSES[key];
@@ -1158,13 +1168,14 @@
       }
       const hasQuiz = (P.arrows || []).some(a => a.quizQ) || ((P.quizCards || []).length > 0);
       procQuizBtn.classList.toggle('hide', !hasQuiz);
-      closeSubflow();
+      closeSubflow({ sync: false });
       renderInspector(null);
       paintSVG();
+      if (!opts || opts.sync !== false) syncProcUrl({ push: Boolean(opts && opts.push) });
     }
 
     // ==================== MICRO-EJERCICIO DE PLAZOS Y CLAVES (FLECHAS + ESTACIONES) ====================
-    function stopQuiz(skipPaint) {
+    function stopQuiz(skipPaint, opts) {
       quiz = { active: false, queue: [], pos: 0, activeKey: null, done: {}, ok: 0 };
       document.body.classList.remove('proc-quiz-on');
       procQuizBar.classList.add('hide');
@@ -1172,6 +1183,7 @@
       procQuizBtn.classList.remove('challenge-active');
       if (procToggleIns) procToggleIns.disabled = false;
       if (!skipPaint) paintSVG();
+      if (!opts || opts.sync !== false) syncProcUrl({ push: false });
     }
 
     function loadQuizStep() {
@@ -1231,10 +1243,10 @@
       });
     }
 
-    function startQuiz() {
+    function startQuiz(opts) {
       selectedNodeId = null;
-      closeSubflow();
-      setInsOpen(false);
+      closeSubflow({ sync: false });
+      setInsOpen(false, { sync: false });
       renderInspector(null);
       if (procToggleIns) procToggleIns.disabled = true;
       if (document.body.classList.contains('memory-mode')) {
@@ -1255,15 +1267,47 @@
       procQuizBar.classList.remove('hide');
       procQuizBtn.classList.add('challenge-active');
       loadQuizStep();
+      if (!opts || opts.sync !== false) syncProcUrl({ push: Boolean(opts && opts.push) });
     }
 
     procQuizBtn.addEventListener('click', () => {
       if (quiz.active) stopQuiz();
-      else startQuiz();
+      else startQuiz({ push: true });
     });
-    procQuizExit.addEventListener('click', stopQuiz);
+    procQuizExit.addEventListener('click', () => stopQuiz());
 
-    selectProcess('civil');
+    selectProcess('civil', { sync: false });
+
+    if (window.EstructuraRoute) {
+      window.EstructuraRoute.register('processes', {
+        getState() {
+          const sfVisible = procSubflowDrawer && !procSubflowDrawer.classList.contains('hide');
+          const segs = (selectedNodeId && (insOpen || sfVisible))
+            ? ['procesos', currentProc, selectedNodeId]
+            : ['procesos', currentProc];
+          return {
+            segments: segs,
+            params: quiz.active ? { quiz: '1' } : {}
+          };
+        },
+        applyState(parsed) {
+          const segs = parsed.segments || [];
+          const p = parsed.params || new URLSearchParams();
+          const procKey = segs[1] || p.get('proc') || 'civil';
+          const nodeSlug = segs[2] || p.get('paso') || p.get('nodo') || '';
+          const wantQuiz = p.get('quiz') === '1';
+          stopQuiz(true, { sync: false });
+          selectProcess(PROCESSES[procKey] ? procKey : 'civil', { sync: false });
+          if (wantQuiz) {
+            startQuiz({ sync: false });
+          } else if (nodeSlug) {
+            selectNodeById(nodeSlug, false, { sync: false });
+          } else {
+            setInsOpen(false, { sync: false });
+          }
+        }
+      });
+    }
   }
 
   window.addEventListener('DOMContentLoaded', initProcessesTab);

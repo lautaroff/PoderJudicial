@@ -25,23 +25,57 @@
       };
     }
   } catch { storageOK=false; }
+  const MEMORIA_VIEWS=['mapas','tarjetas','contrastes','casos'];
+  let isRestoringRoute=false;
   let moduleFilter = state.ui.moduleFilter || 'all';
   let view = state.ui.view || 'mapas';
   let currentMap = (state.ui.currentMap && data.maps.some(m=>m.id===state.ui.currentMap)) ? state.ui.currentMap : (data.maps.some(m=>m.id==='m1-estructura-judicial') ? 'm1-estructura-judicial' : data.maps[0].id);
   let switchedMapByHash = false;
+  let initialDeckFromHash = '';
   try {
-    const linked=new URLSearchParams(location.hash.slice(1)).get('map');
-    if(data.maps.some(m=>m.id===linked)){
+    const parsedInit = window.PJMRoute ? window.PJMRoute.current() : {segments:[],params:new URLSearchParams(location.hash.slice(1)),raw:''};
+    const seg0 = (parsedInit.segments[0]||'').toLowerCase();
+    const p = parsedInit.params;
+    const linked = (seg0==='mapas' && parsedInit.segments[1]) ? parsedInit.segments[1] : p.get('map');
+    const urlMod = p.get('mod');
+    if(urlMod && (urlMod==='all' || modules[urlMod])) moduleFilter = urlMod;
+    if(MEMORIA_VIEWS.includes(seg0)) view = seg0;
+    if(linked && data.maps.some(m=>m.id===linked)){
       if(linked!==state.ui.currentMap)switchedMapByHash=true;
       currentMap=linked;
       view='mapas';
+      const targetMapObj = data.maps.find(m=>m.id===linked);
+      if(targetMapObj && moduleFilter!=='all' && String(targetMapObj.module)!==moduleFilter) moduleFilter=String(targetMapObj.module);
     }
+    if(p.get('sesion') && ['due','all','review'].includes(p.get('sesion'))) initialDeckFromHash = p.get('sesion');
   } catch {}
   let mapQuery='';
   let presentation = state.ui.presentation || 'diagram';
   let groupFocus = switchedMapByHash ? 'all' : (state.ui.groupFocus || 'all');
   let mapMode = switchedMapByHash ? 'read' : (state.ui.mapMode || 'read');
   let diagramScale = switchedMapByHash ? 1 : (Number(state.ui.diagramScale) || 1);
+  try {
+    const pInit = window.PJMRoute ? window.PJMRoute.current().params : new URLSearchParams();
+    if(pInit.get('modo') && ['read','recall','build'].includes(pInit.get('modo'))) mapMode = pInit.get('modo');
+    if(pInit.get('vista') && ['diagram','list'].includes(pInit.get('vista'))) presentation = pInit.get('vista');
+    if(pInit.get('grupo')) groupFocus = pInit.get('grupo');
+  } catch {}
+
+  function syncMemoriaUrl(opts){
+    if(isRestoringRoute || !window.PJMRoute) return;
+    const segs = view === 'mapas' ? ['mapas', currentMap] : [view];
+    const params = {};
+    if(moduleFilter && moduleFilter !== 'all') params.mod = moduleFilter;
+    if(view === 'mapas'){
+      if(mapMode && mapMode !== 'read') params.modo = mapMode;
+      if(presentation && presentation !== 'diagram') params.vista = presentation;
+      if(groupFocus && groupFocus !== 'all') params.grupo = groupFocus;
+    }else if(view === 'tarjetas'){
+      const dVal = $('deck')?.value || 'due';
+      if(dVal !== 'due') params.sesion = dVal;
+    }
+    window.PJMRoute.write(segs, params, opts);
+  }
   let session=[];
   let cardIndex=0;
   let revealed=false;
@@ -81,12 +115,12 @@
     const newer=cards.filter(c=>!state.cards[c.id] || !Number(state.cards[c.id].ratings)).length;
     $('stats').textContent=`${cards.length} tarjetas · ${seen} autoevaluadas · ${due} para hoy · ${newer} nuevas`;
   }
-  function setView(next, preserveCardSession=false){
+  function setView(next, preserveCardSession=false, opts){
+    if(!MEMORIA_VIEWS.includes(next)) next='mapas';
     view=next;
     document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==next);
     document.querySelectorAll('.mode').forEach(el=>{const active=el.dataset.view===next;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active));});
-    if(next!=='mapas'){try{history.replaceState(null,'',location.pathname+location.search);}catch{}}
-    if(next==='mapas') renderMapMenu();
+    if(next==='mapas') renderMapMenu({sync:false});
     if(next==='tarjetas'){
       if(preserveCardSession && session.length){ renderCard(); }
       else startSession();
@@ -94,12 +128,13 @@
     if(next==='contrastes') renderPairs();
     if(next==='casos') renderCases();
     save();
+    if(!opts || opts.sync!==false) syncMemoriaUrl({push:Boolean(opts && opts.push)});
   }
   function availableMaps(){
     const query=mapQuery.trim().toLocaleLowerCase('es');
     return filtered(data.maps).filter(m=>!query || [m.title,m.area||'',...atlas.flatten(m).map(n=>n.label)].join(' ').toLocaleLowerCase('es').includes(query));
   }
-  function renderMapMenu(){
+  function renderMapMenu(opts){
     const available=availableMaps();
     if(available.length && !available.some(m=>m.id===currentMap)){currentMap=available[0].id;mapMode='read';groupFocus='all';diagramScale=1;}
     $('catalog-count').textContent=`${available.length} mapas disponibles · ${data.maps.length} en el atlas`;
@@ -107,7 +142,7 @@
       const items=available.filter(m=>m.module===mod.id);if(!items.length)return '';
       return `<details class="catalog-module" ${moduleFilter!=='all'||mapQuery||items.some(m=>m.id===currentMap)?'open':''}><summary>M${mod.id} · ${esc(mod.name)} <span>(${items.length})</span></summary>${items.map(m=>`<button class="map-choice ${m.id===currentMap?'selected':''}" data-map="${esc(m.id)}" style="--accent:${mod.color}" aria-pressed="${m.id===currentMap}"><small>${esc(atlas.kinds[m.kind]||'Mapa conceptual')}</small>${esc(m.title)}${m.area?`<span class="map-area">${esc(m.area)}</span>`:''}</button>`).join('')}</details>`;
     }).join('') : '<p class="catalog-empty">No hay mapas con esa búsqueda. Probá el nombre de un tema u órgano.</p>';
-    if(available.length)renderMap();else $('map-panel').innerHTML='<p class="notice">Cambiá la búsqueda para encontrar otro mapa.</p>';
+    if(available.length)renderMap(opts);else $('map-panel').innerHTML='<p class="notice">Cambiá la búsqueda para encontrar otro mapa.</p>';
   }
   function applyDiagramScale(scale){
     const surface=$('map-panel').querySelector('.flow-surface'),viewport=$('map-panel').querySelector('.flow-viewport');
@@ -129,7 +164,7 @@
       });
     });
   }
-  function renderMap(){
+  function renderMap(opts){
     const m=data.maps.find(x=>x.id===currentMap);if(!m)return;
     $('map-panel').innerHTML=atlas.render(m,{mode:mapMode,presentation,group:groupFocus,modules});
     $('map-panel').querySelectorAll('[data-related-map]').forEach(b=>{const target=data.maps.find(x=>x.id===b.dataset.relatedMap);if(target)b.textContent=`M${target.module} · ${target.title}`;else b.hidden=true;});
@@ -154,13 +189,16 @@
     }
     if(diagramScale!==1)applyDiagramScale(diagramScale);
     else{const viewport=$('map-panel').querySelector('.flow-viewport');if(viewport)viewport.scrollLeft=Math.max(0,(viewport.scrollWidth-viewport.clientWidth)/2);}
-    try {history.replaceState(null,'','#map='+encodeURIComponent(currentMap));}catch{}
+    if(!opts || opts.sync!==false) syncMemoriaUrl({push:Boolean(opts && opts.push)});
     save();
   }
-  function openMap(id){
+  function openMap(id,opts){
     const m=data.maps.find(x=>x.id===id);if(!m)return;
     if(moduleFilter!=='all'&&String(m.module)!==moduleFilter){moduleFilter=String(m.module);$('modulo').value=moduleFilter;}
-    currentMap=id;mapMode='read';groupFocus='all';diagramScale=1;mapQuery='';$('map-search').value='';renderMapMenu();updateStats();
+    currentMap=id;mapMode='read';groupFocus='all';diagramScale=1;mapQuery='';$('map-search').value='';
+    if(view!=='mapas'){setView('mapas',false,opts);}
+    else{renderMapMenu(opts);}
+    updateStats();
     $('map-panel').querySelector('h3')?.focus({preventScroll:true});
   }
   function checkMap(){
@@ -256,10 +294,10 @@
     const blob=new Blob([text],{type:'application/json;charset=utf-8'});
     const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='mis-repasos-memoria-2026.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
-  document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
-  document.querySelectorAll('[data-territory]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();moduleFilter=a.dataset.territory;$('modulo').value=moduleFilter;mapMode='read';groupFocus='all';diagramScale=1;setView('mapas');updateStats();}));
-  $('modulo').addEventListener('change',()=>{moduleFilter=$('modulo').value;mapMode='read';groupFocus='all';diagramScale=1;setView(view);updateStats();});
-  $('map-menu').addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(b)openMap(b.dataset.map);});
+  document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view,false,{push:true})));
+  document.querySelectorAll('[data-territory]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();moduleFilter=a.dataset.territory;$('modulo').value=moduleFilter;mapMode='read';groupFocus='all';diagramScale=1;setView('mapas',false,{push:true});updateStats();}));
+  $('modulo').addEventListener('change',()=>{moduleFilter=$('modulo').value;mapMode='read';groupFocus='all';diagramScale=1;setView(view,false,{push:false});updateStats();});
+  $('map-menu').addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(b)openMap(b.dataset.map,{push:true});});
   $('map-search').addEventListener('input',()=>{mapQuery=$('map-search').value;renderMapMenu();});
   $('map-panel').addEventListener('change',e=>{
     if(e.target.id==='map-group'){groupFocus=e.target.value;renderMap();}
@@ -277,7 +315,7 @@
       const kind=zoom.dataset.diagramZoom,scale=kind==='fit'?Math.max(.12,Math.min(1,(viewport.clientWidth-12)/w)):kind==='reset'?1:Math.max(.12,Math.min(1.5,old+(kind==='in'?.15:-.15)));
       diagramScale=scale;applyDiagramScale(scale);save();return;
     }
-    const related=e.target.closest('[data-related-map]');if(related){openMap(related.dataset.relatedMap);return;}
+    const related=e.target.closest('[data-related-map]');if(related){openMap(related.dataset.relatedMap,{push:true});return;}
     const drawing=e.target.closest('[data-presentation]');if(drawing){presentation=drawing.dataset.presentation;renderMap();$('map-panel').querySelector(`[data-presentation="${presentation}"]`).focus({preventScroll:true});return;}
     const expand=e.target.closest('[data-expand-levels]');if(expand){const trees=[...$('map-panel').querySelectorAll('.child-tree')];const opening=trees.some(x=>!x.open);trees.forEach(x=>x.open=opening);expand.textContent=opening?'Contraer niveles':'Desplegar niveles';return;}
     const jump=e.target.closest('[data-jump-node]');if(jump){const n=[...$('map-panel').querySelectorAll('[data-node-id]')].find(x=>x.dataset.nodeId===jump.dataset.jumpNode);if(n){let parent=n.parentElement;while(parent&&parent!==$('map-panel')){if(parent.tagName==='DETAILS')parent.open=true;parent=parent.parentElement;}n.scrollIntoView({block:'center',inline:'center',behavior:'instant'});n.classList.add('node-highlight');setTimeout(()=>n.classList.remove('node-highlight'),1800);}return;}
@@ -297,7 +335,7 @@
       }
     }
   });
-  $('deck').addEventListener('change',()=>startSession());$('mezclar').addEventListener('click',()=>startSession(true));
+  $('deck').addEventListener('change',()=>{startSession();syncMemoriaUrl({push:false});});$('mezclar').addEventListener('click',()=>startSession(true));
   $('flashcard').addEventListener('click',e=>{
     if(e.target.closest('#reveal-card')){revealed=true;save();renderCard();focusCard('.answer');return;}
     const rate=e.target.closest('[data-rate]');if(rate){rateCard(rate.dataset.rate);return;}
@@ -314,7 +352,37 @@
       renderCases();
     }
   });
-  window.addEventListener('hashchange',()=>{try{const id=new URLSearchParams(location.hash.slice(1)).get('map');if(id&&id!==currentMap)openMap(id);}catch{}});
+  function applyMemoriaRoute(parsed){
+    isRestoringRoute=true;
+    try{
+      const segs=parsed.segments||[];
+      const p=parsed.params||new URLSearchParams();
+      const seg0=(segs[0]||'').toLowerCase();
+      if(seg0 && !MEMORIA_VIEWS.includes(seg0) && !p.get('map')) return;
+      const targetView=MEMORIA_VIEWS.includes(seg0)?seg0:'mapas';
+      const urlMod=p.get('mod');
+      moduleFilter=(urlMod && (urlMod==='all'||modules[urlMod]))?urlMod:'all';
+      if($('modulo'))$('modulo').value=moduleFilter;
+      if(targetView==='mapas'){
+        const id=segs[1]||p.get('map');
+        if(id&&data.maps.some(m=>m.id===id)){
+          currentMap=id;
+          const mObj=data.maps.find(m=>m.id===id);
+          if(mObj&&moduleFilter!=='all'&&String(mObj.module)!==moduleFilter){moduleFilter=String(mObj.module);if($('modulo'))$('modulo').value=moduleFilter;}
+        }
+        mapMode=(p.get('modo')&&['read','recall','build'].includes(p.get('modo')))?p.get('modo'):'read';
+        presentation=(p.get('vista')&&['diagram','list'].includes(p.get('vista')))?p.get('vista'):'diagram';
+        groupFocus=p.get('grupo')||'all';
+      }else if(targetView==='tarjetas'){
+        const ses=p.get('sesion');
+        if($('deck'))$('deck').value=(ses&&['due','all','review'].includes(ses))?ses:'due';
+      }
+      setView(targetView,false,{sync:false});
+      updateStats();
+    }finally{isRestoringRoute=false;}
+    syncMemoriaUrl({push:false});
+  }
+  if(window.PJMRoute)window.PJMRoute.onChange(applyMemoriaRoute);
   $('exportar').addEventListener('click',exportState);
   if($('importar')&&$('importar-file')){
     $('importar').addEventListener('click',()=>$('importar-file').click());
@@ -347,7 +415,7 @@
   }
   // Restaurar estado inicial de filtros y sesión de tarjetas si existía
   if($('modulo'))$('modulo').value=moduleFilter;
-  if($('deck')&&state.ui.deck)$('deck').value=state.ui.deck;
+  if($('deck'))$('deck').value=initialDeckFromHash||state.ui.deck||'due';
   if(Array.isArray(state.ui.cardSessionIds)&&state.ui.cardSessionIds.length){
     session=state.ui.cardSessionIds.map(id=>data.cards.find(c=>c.id===id)).filter(Boolean);
     cardIndex=Math.min(Number(state.ui.cardIndex)||0,session.length);
