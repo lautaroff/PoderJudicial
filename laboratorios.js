@@ -1850,6 +1850,10 @@
   buildAtencionVisual();
   initAllGames();
 
-  const h = (location.hash || '').replace('#', '');
-  if (['plazos', 'sistemas', 'ddhh', 'atencion', 'casos'].includes(h)) switchView(h);
+  function syncHash() {
+    const h = (location.hash || '').replace('#', '');
+    if (['plazos', 'sistemas', 'ddhh', 'atencion', 'casos'].includes(h)) switchView(h);
+  }
+  syncHash();
+  window.addEventListener('hashchange', syncHash);
 })();
