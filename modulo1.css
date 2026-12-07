@@ -340,6 +340,7 @@ body.memory-mode .k.revealed {
   border-radius: 12px;
   padding: 15px 17px;
   box-shadow: 0 2px 8px rgba(28, 53, 74, 0.04);
+  min-width: 0;
 }
 .card-head {
   display: flex;
@@ -640,6 +641,24 @@ details.m1-acc[open] .acc-chev { transform: rotate(180deg); }
   color: var(--ink);
 }
 .inspector-panel p { margin: 0 0 9px; font-size: 13.5px; }
+.ins-list {
+  margin: 0 0 9px;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ins-list li strong { color: var(--ink); }
+.mobile-scroll-hint {
+  display: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 6px;
+}
 .ins-trap {
   background: var(--radar-tint);
   border: 1px solid #e4aeb7;
@@ -1035,6 +1054,65 @@ details.m1-acc[open] .acc-chev { transform: rotate(180deg); }
 .duel-btn.opt-ok  { background: var(--ok); border-color: var(--ok); color: #fff; }
 .duel-btn.opt-err { background: var(--radar); border-color: var(--radar); color: #fff; }
 
+/* ESTATUTO: RELOJES CLAVE Y GLOSARIO EN CRIOLLO */
+.clock-card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-top: 4px solid var(--c-accent, var(--m1));
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: 0 2px 8px rgba(28, 53, 74, 0.04);
+}
+.clock-num {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--c-accent, var(--m1));
+}
+.clock-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.clock-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.44;
+  color: var(--ink-soft);
+}
+.gloss-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+.gloss-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 3.5px solid var(--m1);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.42;
+}
+.gloss-item b {
+  color: var(--m1);
+  display: block;
+  margin-bottom: 2px;
+}
+.acc-subhead {
+  margin: 10px 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--m1);
+}
+.acc-subhead:first-child { margin-top: 0; }
+
 footer.page-foot {
   max-width: 1380px;
   margin: 0 auto;
@@ -1055,7 +1133,7 @@ footer.page-foot a:hover { text-decoration: underline; }
 }
 @media (max-width: 1160px) {
   .board-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .svg-split { grid-template-columns: 1fr; }
+  .svg-split { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 960px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1068,6 +1146,11 @@ footer.page-foot a:hover { text-decoration: underline; }
     grid-template-columns: 1fr;
   }
   .pyr-slot { width: 100% !important; }
+  .mobile-scroll-hint { display: block; }
+  #sub-estatuto-visual .canvas-shell { -webkit-overflow-scrolling: touch; }
+  #sub-estatuto-visual .canvas-shell svg { min-width: 600px; }
+  .mini-table-wrap { -webkit-overflow-scrolling: touch; }
+  #sub-estatuto-visual .mini-table { min-width: 560px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .drop-zone.zone-shake { animation: none; }

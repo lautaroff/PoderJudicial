@@ -3,6 +3,10 @@
 (function () {
   const PDF_M1 = 'biblioteca/2026/programa/Concurso-Ingreso-2026-SCJM-Modulo-1-Organizacion-del-Estado-Material-de-Estudio.pdf';
   const PDF_9423 = 'biblioteca/2026/referencias/Ley-9423.pdf';
+  const PDF_REG = 'biblioteca/2026/referencias/Reglamento-Poder-Judicial.pdf';
+  const PDF_AC15422 = 'biblioteca/2026/referencias/Acordada-15422.pdf';
+  const PDF_DL560 = 'biblioteca/2026/referencias/Decreto-Ley-560.pdf';
+  const HTML_LEY9665 = 'biblioteca/2026/referencias/Ley-9665-lectura.html';
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -208,11 +212,67 @@
       srcHref: PDF_M1 + '#page=37'
     },
     residencia100: {
-      title: 'Radio de 100 km (Acordada 15.422)',
-      body: 'Modificó el art. 3° inc. a) del Reglamento del Poder Judicial: los agentes deben residir en el lugar de trabajo o dentro de un radio que no exceda los 100 km.',
-      trap: 'NO es requisito al momento de rendir el concurso, sino una obligación al ser designado agente.',
-      srcLabel: 'PDF M1 pág. 39 ↗',
-      srcHref: PDF_M1 + '#page=39'
+      title: 'Radio de 100 km (Acordada 15.422 · 13/10/1998)',
+      body: 'El texto original de 1953 del art. 3° inc. a) fijaba un radio máximo de 25 km. La Acordada 15.422 lo reemplazó por un «radio de pronta comunicación que no exceda de 100 km» del lugar de tareas (garantizando la SCJ y las Delegaciones Administrativas los modos de contacto con los Magistrados) y dejó sin efecto resoluciones previas de Sala Tercera (autos 37.528 y 60.674).',
+      trap: 'Matiz de textos y momentos: Ac. 15.422 dice «que no exceda de 100 km»; la convocatoria 2026 para el ingreso al cargo dice «menos de 100 km»; y M1 pág. 39 aclara expresamente que NO es necesario cumplirlo al momento de rendir el examen.',
+      srcLabel: 'Acordada 15.422 (PDF pág. 1) ↗',
+      srcHref: PDF_AC15422 + '#page=1'
+    },
+    politica_contraste: {
+      title: 'Política: contraste mortal Reglamento PJ vs. DL 560',
+      body: 'El Reglamento del Poder Judicial (art. 3° inc. e) prohíbe a magistrados, funcionarios y empleados intervenir en política directa ni indirectamente, SALVO la emisión del voto. En cambio, el DL 560/73 general (art. 14 inc. e) prohíbe valerse del cargo para proselitismo, pero aclara que no impide ejercer derechos políticos con mesura y circunspección.',
+      trap: 'Para un empleado judicial rige la regla más estricta del Reglamento del Poder Judicial: prohibida toda intervención política directa o indirecta, salvo votar.',
+      srcLabel: 'Reglamento PJ pág. 2 (art. 3 inc. e) ↗',
+      srcHref: PDF_REG + '#page=2'
+    },
+    embargo60: {
+      title: 'Embargo sobre sueldos o concurso: plazo de 60 días',
+      body: 'Según el art. 3° inc. i) del Reglamento del Poder Judicial, si se traba un embargo sobre sus sueldos o se decreta concurso del agente, tiene obligación de levantarlo «en el plazo de 60 días contados desde la fecha de su notificación» (el texto literal no dice «corridos», a diferencia de la renuncia en el DL 560).',
+      trap: 'Excepción literal: excepcionalmente, y con mención explícita de la razón que lo determine, la Suprema Corte podrá ampliar este plazo o aún eximir al interesado de esta obligación.',
+      srcLabel: 'Reglamento PJ pág. 2 (art. 3 inc. i) ↗',
+      srcHref: PDF_REG + '#page=2'
+    },
+    renuncia30: {
+      title: 'Renuncia (30 días corridos) y Familia (30 días)',
+      body: 'El art. 13 del DL 560/73 trae dos plazos gemelos de 30 días: en caso de renuncia, permanecer en el cargo 30 días corridos si antes no fuera reemplazado, aceptada la dimisión o autorizado a cesar (inc. h); y comunicar todo cambio de estado civil o variante familiar dentro de los 30 días de producido con la documentación correspondiente, manteniendo actualizado el domicilio (inc. r).',
+      trap: 'No confundir estos 30 días (DL 560 art. 13 y pago de indemnización art. 38) con los 60 días contados desde la notificación para levantar un embargo sobre el sueldo (Reglamento PJ art. 3° inc. i).',
+      srcLabel: 'DL 560/73 pág. 5 (art. 13 incs. h y r) ↗',
+      srcHref: PDF_DL560 + '#page=5'
+    },
+    secreto_cese: {
+      title: 'El deber de secreto NO termina al dejar el cargo',
+      body: 'El art. 13 inc. f) del DL 560/73 impone guardar secreto de todo asunto del servicio que deba permanecer en reserva, aclarando expresamente que esa obligación «subsistirá aún después de cesar en sus funciones».',
+      trap: 'En paralelo, el Reglamento PJ art. 3° inc. b) exige «guardar absoluta reserva con los asuntos pendientes de resolución en los respectivos tribunales».',
+      srcLabel: 'DL 560/73 págs. 4–5 (art. 13 inc. f) ↗',
+      srcHref: PDF_DL560 + '#page=4'
+    },
+    credito_companeros: {
+      title: 'Operaciones de crédito entre compañeros y rifas',
+      body: 'El art. 14 del DL 560/73 prohíbe al personal «efectuar entre sí operaciones de crédito» (inc. i) y «hacer circular o promover suscripciones, rifas o donaciones de cualquier índole, en los lugares de trabajo sin autorización superior» (inc. m).',
+      trap: 'Detalle muy preguntable: rifas/donaciones están prohibidas si NO hay autorización superior; las operaciones de crédito entre el personal están prohibidas sin excepción.',
+      srcLabel: 'DL 560/73 pág. 6 (art. 14 incs. i y m) ↗',
+      srcHref: PDF_DL560 + '#page=6'
+    },
+    interinos9665: {
+      title: 'Personal interino sin estabilidad propia (Ley 9665 · art. 4° bis)',
+      body: 'La Ley 9665 (sancionada 30/09/2025, BO 06/10/2025) incorporó el art. 4° bis al DL 560/73: el personal interino (designado o ascendido a vacante permanente sin concurso) NO goza de estabilidad propia. En tramos inicial (ejecución) e intermedio (supervisión) está sujeto a condición resolutoria de cesar al cubrirse el cargo por concurso (art. 43 Const. Mza.); en las dos clases/categorías máximas del tramo superior puede ser dado de baja en cualquier momento con la debida indemnización.',
+      trap: 'La Ley 9665 NO sustituyó el Capítulo III (arts. 13 y 14 del DL 560), pero reformó alcance, interinos, gabinete, sanciones, reincorporación e indemnizaciones. No estudiar estabilidad ni indemnizaciones desde el PDF de 1997.',
+      srcLabel: 'Ley 9665 (texto oficial 2025) ↗',
+      srcHref: HTML_LEY9665
+    },
+    sanciones15: {
+      title: 'Sanciones inimpugnables hasta 15 días (Ley 9665 · art. 53)',
+      body: 'El nuevo art. 53 dispone que NO son admisibles las impugnaciones contra apercibimiento ni contra suspensión de hasta 15 días cuando se aplican con 3 recaudos: (1) resolución fundada de autoridad competente, (2) previa vista al agente para descargo y (3) dictamen legal previo y concordante del servicio jurídico permanente — salvo que en el escrito recursivo se invoque y la prueba demuestre evidente desviación o abuso de poder, trato discriminatorio y hostil o ejercicio arbitrario de la discrecionalidad.',
+      trap: 'En cambio, las sanciones más graves que exigen sumario disciplinario previo (art. 8° Ley 9103 o estatutos especiales) SÍ son impugnables y revisables por ilegitimidad (art. 2° inc. a Ley 3918).',
+      srcLabel: 'Ley 9665 (art. 53) ↗',
+      srcHref: HTML_LEY9665
+    },
+    salarios_caidos: {
+      title: 'Sin salarios caídos y tope 50% / 24 meses (Ley 9665 · arts. 50 y 52)',
+      body: 'Si una baja o cesantía es revocada en sede administrativa o anulada judicialmente, el agente efectivo o interino tiene derecho a ser restablecido en su cargo (con reserva presupuestaria de vacante hasta que la decisión quede firme), pero NO proceden salarios caídos ni pagos sin contrapartida en servicios efectivamente prestados (art. 50). Excepcionalmente se reconocen daños acreditados que cumplan incs. a) y c) del art. 7° Ley 8968, con tope del 50% de la remuneración mensual hasta 24 meses (art. 52).',
+      trap: 'El agente con estabilidad propia puede optar alternativamente por la indemnización (art. 54): 100% del último bono por año o fracción mayor a 3 meses (art. 25), pagadera en 30 días (art. 38; excluye facturas, art. 53 Ley 5126).',
+      srcLabel: 'Ley 9665 (arts. 50–55) ↗',
+      srcHref: HTML_LEY9665
     }
   };
 
@@ -225,6 +285,8 @@
   const popSrc = document.getElementById('popSrc');
   const popClose = document.getElementById('popClose');
   let activeInfoBtn = null;
+  let popOpenedAt = 0;
+  let popOpenScrollY = 0;
 
   function closePopover(restoreFocus) {
     if (!popEl || popEl.classList.contains('hide')) return;
@@ -285,6 +347,8 @@
       popEl.style.left = Math.round(left) + 'px';
       popEl.style.top = Math.round(top) + 'px';
     }
+    popOpenedAt = Date.now();
+    popOpenScrollY = window.scrollY;
     popEl.focus({ preventScroll: true });
   }
 
@@ -304,7 +368,9 @@
   window.addEventListener('resize', () => closePopover(false));
   window.addEventListener('scroll', () => {
     if (popEl && !popEl.classList.contains('hide') && !popEl.classList.contains('is-sheet')) {
-      closePopover(false);
+      if (Date.now() - popOpenedAt > 250 && Math.abs(window.scrollY - popOpenScrollY) > 20) {
+        closePopover(false);
+      }
     }
   }, { passive: true });
 
@@ -317,7 +383,8 @@
     estado: 'estado-visual',
     poderes: 'poderes-visual',
     scjm: 'scjm-visual',
-    acto: 'acto-visual'
+    acto: 'acto-visual',
+    estatuto: 'estatuto-visual'
   };
   const SUB_TO_SLUG = {
     'estado-visual': 'visual',
@@ -333,13 +400,16 @@
     'acto-game-car': 'caracteres',
     'acto-game-vic': 'vicios',
     'acto-game-fig': 'figuras',
-    'acto-estatuto': 'estatuto'
+    'estatuto-visual': 'visual',
+    'estatuto-game-normas': 'clasificador',
+    'estatuto-duel': 'casos'
   };
   const DEFAULT_SUB_BY_VIEW = {
     estado: 'estado-visual',
     poderes: 'poderes-visual',
     scjm: 'scjm-visual',
-    acto: 'acto-visual'
+    acto: 'acto-visual',
+    estatuto: 'estatuto-visual'
   };
   let isRestoringRoute = false;
 
@@ -1442,28 +1512,305 @@
     refreshMemory();
   }
 
+  const ESTATUTO_NORMS = {
+    reg: {
+      badge: 'Norma 1 · 21/09/1953 · Arts. 3° (13) y 13° (7)',
+      title: 'Reglamento del Poder Judicial de Mendoza',
+      fill: '#edf3fc',
+      lead: 'Es la regla específica de la casa judicial: exige conducta irreprochable y suma filtros más estrictos que el estatuto general.',
+      bullets: [
+        '<strong>Art. 3° (13 obligaciones, incs. a–m):</strong> residencia (<span class="k">100 km</span> por Ac. 15.422), reserva de asuntos pendientes, <span class="k">cero política salvo voto</span> ' + infoDot('politica_contraste', 'Política: Reglamento PJ vs DL 560') + ', no comercio (salvo acciones S.A. que no contratan con el Estado), no deporte profesional ni juegos por dinero.',
+        '<strong>Embargo o concurso (art. 3° inc. i):</strong> levantar en <span class="k">60 días</span> contados desde la notificación (SCJ puede ampliar o eximir) ' + infoDot('embargo60', 'Embargo 60 días') + '.',
+        '<strong>Art. 13° (7 deberes de empleados, incs. a–g):</strong> avisar inasistencia, no abandonar sin permiso, venia del jefe (<span class="k">salvo injusta denegación</span>), no recibir dinero para sellos, no cobrar copias (salvo arts. 27 y 28 CPC), recibo por movilidad y no usar teléfonos oficiales.'
+      ],
+      trap: 'En política rige el filtro más estricto del Reglamento PJ (art. 3° inc. e), no el permiso mesurado del DL 560. Además, el PDF de 1953 no incorpora modificaciones posteriores como la Ac. 15.422.',
+      links: [
+        { label: 'Art. 3° (PDF págs. 1–2) ↗', href: PDF_REG + '#page=1' },
+        { label: 'Art. 13° (PDF pág. 6) ↗', href: PDF_REG + '#page=6' }
+      ]
+    },
+    ac15422: {
+      badge: 'Norma 2 · 13/10/1998 · Modifica art. 3° inc. a)',
+      title: 'Acordada N° 15.422 (Residencia hasta 100 km)',
+      fill: '#fdf0f2',
+      lead: 'Actualizó el viejo radio de 1953 por las mejoras en transporte, rutas y comunicaciones (teléfonos móviles, correo electrónico e Internet) ' + infoDot('residencia100', 'Acordada 15.422') + '.',
+      bullets: [
+        '<strong>Cambio clave:</strong> pasó de <span class="k">25 km</span> originales a un radio de pronta comunicación que <span class="k">no exceda de 100 km</span> del lugar de tareas.',
+        '<strong>Contacto garantizado:</strong> la SCJ y las Delegaciones Administrativas aseguran los modos de contacto con los Magistrados; dejó sin efecto resoluciones de Sala Tercera (autos 37.528 y 60.674).',
+        '<strong>Momento exigible (M1 pág. 39):</strong> <span class="k">NO es necesario</span> cumplirlo al momento de rendir el examen (la convocatoria 2026 dice «menos de 100 km» al ingresar).'
+      ],
+      trap: 'Doble distinción obligatoria: Ac. 15.422 dice «que no exceda de 100 km»; la convocatoria 2026 dice «menos de 100 km» al ingresar; y NO se exige al rendir el examen.',
+      links: [
+        { label: 'Abrir Acordada 15.422 (PDF pág. 1) ↗', href: PDF_AC15422 + '#page=1' },
+        { label: 'PDF M1 pág. 39 ↗', href: PDF_M1 + '#page=39' }
+      ]
+    },
+    dl560: {
+      badge: 'Norma 3 · Cap. III · Art. 13 (23 incs.) y Art. 14 (17 incs.)',
+      title: 'Decreto-Ley 560/73 (Estatuto del Empleado Público)',
+      fill: '#eaf6f6',
+      lead: 'El Capítulo III reúne las reglas generales de conducta para el empleado público provincial y sigue plenamente vigente:',
+      bullets: [
+        '<strong>Art. 13 — 23 deberes (incs. a–u, incl. ll y ñ):</strong> secreto que <span class="k">subsiste aún después de cesar</span> ' + infoDot('secreto_cese', 'Secreto post-cese') + ', imputación pública delictuosa → accionar con <span class="k">patrocinio legal gratuito</span> (13.g), excusarse y declarar en sumarios.',
+        '<strong>Plazos gemelos de 30 días:</strong> permanecer <span class="k">30 días corridos</span> al renunciar (13.h) y avisar cambios de estado civil/familia en <span class="k">30 días</span> (13.r) ' + infoDot('renuncia30', 'Plazos 30 días DL 560') + '.',
+        '<strong>Art. 14 — 17 prohibiciones (incs. a–p, incl. ll):</strong> no efectuar <span class="k">operaciones de crédito entre sí</span> (14.i), no circular rifas o donaciones sin permiso superior (14.m) ' + infoDot('credito_companeros', 'Créditos y rifas art. 14') + ', ni contratistas/fiscalizados ni homenajes de sumisión u obsecuencia.'
+      ],
+      trap: 'El PDF oficial de consulta dice «texto actualizado al 24/06/1997»: sus arts. 13 y 14 (Cap. III) siguen vigentes, pero estabilidad, interinos, sanciones e indemnizaciones deben estudiarse desde la Ley 9665.',
+      links: [
+        { label: 'Deberes art. 13 (PDF págs. 4–5) ↗', href: PDF_DL560 + '#page=4' },
+        { label: 'Prohibiciones art. 14 (PDF págs. 5–6) ↗', href: PDF_DL560 + '#page=5' }
+      ]
+    },
+    ley9665: {
+      badge: 'Norma 4 · Sanc. 30/09/2025 · BO 06/10/2025 (vigente desde BO)',
+      title: 'Ley 9665 · Reforma del DL 560/73 y Ley 5126',
+      fill: '#f3effa',
+      lead: 'Modificó el Estatuto en 2025 con aplicación directa al <span class="k">Poder Judicial</span> (art. 1°), sin sustituir los arts. 13 y 14:',
+      bullets: [
+        '<strong>Interinos (art. 4° bis):</strong> <span class="k">sin estabilidad propia</span>; inicial/intermedio cesan al concursarse el cargo; 2 categorías máximas del tramo superior: baja en cualquier momento con indemnización ' + infoDot('interinos9665', 'Interinos art. 4 bis') + '.',
+        '<strong>Baja anulada (arts. 50 y 52):</strong> reincorporación <span class="k">sin salarios caídos</span>; daños excepcionales acreditados (incs. a y c art. 7° Ley 8968) tope <span class="k">50% / 24 meses</span> ' + infoDot('salarios_caidos', 'Sin salarios caídos') + '.',
+        '<strong>Sanciones e indemnización (arts. 53, 25 y 38):</strong> apercibimiento y suspensión <span class="k">≤ 15 días inimpugnables</span> (vista + dictamen concordante, salvo abuso/discriminación) ' + infoDot('sanciones15', 'Sanciones 15 días') + '; indemnización <span class="k">100%</span> (fracción &gt; 3 meses) en <span class="k">30 días</span>, sin computar facturas (art. 53 L5126).'
+      ],
+      trap: '¡Cuidado con el PDF de 1997! La vieja escala 100%/150%/200% del art. 25 y el cobro automático de salarios caídos (ex art. 51) fueron reemplazados por la Ley 9665.',
+      links: [
+        { label: 'Leer texto oficial Ley 9665 ↗', href: HTML_LEY9665 },
+        { label: 'PDF M1 pág. 39 ↗', href: PDF_M1 + '#page=39' }
+      ]
+    }
+  };
+
   function buildEstatutoView() {
-    const host = document.getElementById('sub-acto-estatuto');
+    const host = document.getElementById('sub-estatuto-visual');
     if (!host) return;
-    host.innerHTML = [
-      '<div class="stack-14">',
-      '  <div class="mnemo-strip"><strong>Agente Estatal (M1 págs. 38–39):</strong> Todo funcionario o empleado que ejecuta funciones específicas del Estado (M1 <strong>no distingue esencial ni ontológicamente</strong> —en su esencia— entre funcionario y empleado). Su régimen es <strong>propio y autónomo</strong> (distinto a la Ley de Contrato de Trabajo y contratos civiles).</div>',
-      '  <div class="grid-3">',
-      '    <article class="card"><div class="card-head"><h3>Reglamento del PJ</h3><span class="badge-chip">21/09/1953</span></div><p style="margin:0;font-size:13.5px;">Lectura obligatoria en M1 pág. 39: <span class="k">arts. 3° y 13°</span> (deberes y obligaciones específicas de los empleados del Poder Judicial de Mendoza).</p></article>',
-      '    <article class="card"><div class="card-head"><h3>Residencia 100 km ' + infoDot('residencia100', 'Acordada 15.422') + '</h3><span class="badge-chip red">Ac. 15.422</span></div><p style="margin:0;font-size:13.5px;">Modifica el art. 3° inc. a) del Reglamento PJ: residir en el lugar de trabajo o en un radio máximo de <span class="k">100 km</span>. <span class="k">NO se exige al rendir</span> el concurso.</p></article>',
-      '    <article class="card"><div class="card-head"><h3>Estatuto Empleado Público</h3><span class="badge-chip gold">DL 560/73 · Ley 9665</span></div><p style="margin:0;font-size:13.5px;"><span class="k">Decreto-Ley N° 560/73, Capítulo III</span> (modificado por <span class="k">Ley 9665</span>). Fines de la Unidad Organizativa SCJM: servicio de justicia <span class="k">abierto, oportuno y de calidad</span>.</p></article>',
-      '  </div>',
-      '  <div id="estatutoMiniDuel"></div>',
-      '</div>'
+    let sel = 'reg';
+
+    const svg = [
+      '<svg viewBox="0 0 780 356" aria-label="Mapa interactivo de las 4 Lecturas Obligatorias de M1 pág. 39">',
+      '  <rect x="16" y="10" width="748" height="54" rx="11" fill="#17304d"/>',
+      '  <text x="390" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff" class="svg-serif">LAS 4 LECTURAS OBLIGATORIAS · EMPLEO JUDICIAL (M1 PÁG. 39)</text>',
+      '  <text x="390" y="51" text-anchor="middle" font-size="11" fill="#cddff5">Régimen propio y autónomo (no LCT) · Fines SCJM: servicio abierto, oportuno y de calidad</text>',
+
+      '  <g class="svg-click" data-en="reg" role="button" tabindex="0" aria-label="Norma 1: Reglamento del Poder Judicial (1953)" aria-pressed="false">',
+      '    <rect class="svg-box" x="16" y="80" width="364" height="124" rx="12" fill="#fff" stroke="#285dab" stroke-width="2.2"/>',
+      '    ' + topRoundedPath(16, 80, 364, 30, 12, '#285dab'),
+      '    <text x="198" y="99" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">1. REGLAMENTO DEL PODER JUDICIAL (1953)</text>',
+      '    <text x="198" y="126" text-anchor="middle" font-size="11.5" font-weight="800" fill="#285dab">Arts. 3° (13 oblig.) y 13° (7 deberes empleados)</text>',
+      '    <text x="198" y="146" text-anchor="middle" font-size="11" fill="#355066">• Cero política (salvo voto) · No dinero p/ sellos</text>',
+      '    <text x="198" y="164" text-anchor="middle" font-size="11" fill="#355066">• No comercio (salvo acc. S.A.) · No deporte prof.</text>',
+      '    <rect x="108" y="175" width="180" height="20" rx="10" fill="#ffffff" stroke="#285dab" stroke-width="1.3"/>',
+      '    <text x="198" y="188.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#285dab">⏱ Embargo sueldo: 60 días</text>',
+      '  </g>',
+
+      '  <g class="svg-click" data-en="ac15422" role="button" tabindex="0" aria-label="Norma 2: Acordada 15.422 (100 km)" aria-pressed="false">',
+      '    <rect class="svg-box" x="400" y="80" width="364" height="124" rx="12" fill="#fff" stroke="#a63749" stroke-width="2.2"/>',
+      '    ' + topRoundedPath(400, 80, 364, 30, 12, '#a63749'),
+      '    <text x="582" y="99" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">2. ACORDADA N° 15.422 (13/10/1998)</text>',
+      '    <text x="582" y="126" text-anchor="middle" font-size="11.5" font-weight="800" fill="#a63749">Modifica art. 3° inc. a) del Reglamento PJ</text>',
+      '    <text x="582" y="146" text-anchor="middle" font-size="11" fill="#355066">• Amplía de 25 km a «que no exceda de 100 km»</text>',
+      '    <text x="582" y="164" text-anchor="middle" font-size="11" fill="#355066">• Convocatoria: «menos de 100 km» · NO al rendir</text>',
+      '    <rect x="492" y="175" width="180" height="20" rx="10" fill="#ffffff" stroke="#a63749" stroke-width="1.3"/>',
+      '    <text x="582" y="188.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#a63749">📍 Radio residencia: 100 km</text>',
+      '  </g>',
+
+      '  <g class="svg-click" data-en="dl560" role="button" tabindex="0" aria-label="Norma 3: Decreto-Ley 560/73 Capítulo III" aria-pressed="false">',
+      '    <rect class="svg-box" x="16" y="220" width="364" height="124" rx="12" fill="#fff" stroke="#0b7274" stroke-width="2.2"/>',
+      '    ' + topRoundedPath(16, 220, 364, 30, 12, '#0b7274'),
+      '    <text x="198" y="239" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">3. DECRETO-LEY 560/73 · CAPÍTULO III</text>',
+      '    <text x="198" y="266" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0b7274">Art. 13 (23 deberes) y Art. 14 (17 prohibic.)</text>',
+      '    <text x="198" y="286" text-anchor="middle" font-size="11" fill="#355066">• Secreto post-cese · Patrocinio gratuito (13.g)</text>',
+      '    <text x="198" y="304" text-anchor="middle" font-size="11" fill="#355066">• Sin créditos entre sí (14.i) ni rifas sin permiso</text>',
+      '    <rect x="92" y="315" width="212" height="20" rx="10" fill="#ffffff" stroke="#0b7274" stroke-width="1.3"/>',
+      '    <text x="198" y="328.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0b7274">⏱ Renuncia y familia: 30 días</text>',
+      '  </g>',
+
+      '  <g class="svg-click" data-en="ley9665" role="button" tabindex="0" aria-label="Norma 4: Ley 9665 (Reforma BO 06/10/2025)" aria-pressed="false">',
+      '    <rect class="svg-box" x="400" y="220" width="364" height="124" rx="12" fill="#fff" stroke="#7354a5" stroke-width="2.2"/>',
+      '    ' + topRoundedPath(400, 220, 364, 30, 12, '#7354a5'),
+      '    <text x="582" y="239" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">4. LEY 9665 · REFORMA BO 06/10/2025</text>',
+      '    <text x="582" y="266" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7354a5">Reforma DL 560 (NO toca arts. 13 y 14)</text>',
+      '    <text x="582" y="286" text-anchor="middle" font-size="11" fill="#355066">• Interinos sin estabilidad propia (art. 4° bis)</text>',
+      '    <text x="582" y="304" text-anchor="middle" font-size="11" fill="#355066">• Sin salarios caídos · Daños tope 50% / 24 m.</text>',
+      '    <rect x="466" y="315" width="232" height="20" rx="10" fill="#ffffff" stroke="#7354a5" stroke-width="1.3"/>',
+      '    <text x="582" y="328.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7354a5">⏱ Susp. ≤ 15 días · Pago 30 d.</text>',
+      '  </g>',
+      '</svg>'
     ].join('');
 
-    buildDuelGame('estatutoMiniDuel', 'Verificador Rápido · Estatuto del Agente (M1 págs. 38–39)', [
-      { q: 'Un aspirante vive a 150 km de la sede judicial donde se inscribe para rendir el concurso: ¿queda inhabilitado para rendir por la Acordada 15.422?', opts: ['No, los 100 km no se exigen al rendir', 'Sí, exige 100 km desde la inscripción', 'Sí, exige 25 km desde la inscripción'], ans: 0, exp: 'M1 pág. 39 aclara expresamente que el radio de 100 km de la Acordada 15.422 NO es requisito al momento de rendir el examen.' },
-      { q: 'Según el Módulo 1, ¿la relación de empleo público judicial se rige por la Ley de Contrato de Trabajo (LCT)?', opts: ['No, tiene régimen propio y autónomo', 'Sí, por la LCT con excepciones', 'Sí, como contrato civil de servicios'], ans: 0, exp: 'M1 pág. 39: el empleo público posee un régimen jurídico propio y autónomo, distinto de la LCT y de los contratos civiles.' },
-      { q: '¿Hace el Módulo 1 una distinción esencial u ontológica entre «funcionario público» y «empleado público»?', opts: ['No hace distinción esencial ni ontológica', 'Sí, solo el funcionario es agente estatal', 'Sí, el empleado se rige por derecho privado'], ans: 0, exp: 'M1 págs. 38–39: agente estatal es todo funcionario o empleado que ejecuta funciones del Estado; no distingue esencial ni ontológicamente.' },
-      { q: '¿Qué ley provincial modificó al Decreto-Ley 560/73 (Estatuto del Empleado Público, Capítulo III)?', opts: ['Ley 9665', 'Ley 9423', 'Ley 9003'], ans: 0, exp: 'M1 pág. 39: Decreto-Ley 560/73, Capítulo III, modificado por Ley 9665.' },
-      { q: '¿Cuáles son los 3 atributos del servicio de justicia que enuncia M1 pág. 39 para la Unidad Organizativa Suprema Corte?', opts: ['Abierto, oportuno y de calidad', 'Gratuito, secreto y rápido', 'Exclusivo, colegiado y escrito'], ans: 0, exp: 'M1 pág. 39: servicio de justicia abierto, oportuno y de calidad.' }
-    ]);
+    host.innerHTML = [
+      '<div class="mnemo-strip"><strong>Brújula M1 págs. 38–39 (4 Lecturas Obligatorias):</strong> El empleo estatal tiene régimen <span class="k">propio y autónomo</span> (distinto a la LCT; sin distinción esencial ni ontológica entre funcionario y empleado) · Radio residencia: <span class="k">100 km</span> (antes <span class="k">25 km</span>; NO exigible al rendir) · Levantar embargo sueldo: <span class="k">60 días</span> · Renuncia / aviso familia / pago indemnización: <span class="k">30 días</span> · Suspensión inimpugnable (Ley 9665): hasta <span class="k">15 días</span> · Baja anulada: <span class="k">sin salarios caídos</span> (daños tope <span class="k">50% / 24 meses</span>).</div>',
+
+      '<div class="svg-split">',
+      '  <div class="card"><div class="card-head"><h2>Mapa Interactivo de las 4 Normas Obligatorias</h2><span class="badge-chip">Clic en cada norma · M1 pág. 39</span></div><p class="mobile-scroll-hint">← Deslizá el mapa horizontalmente y tocá cualquier norma →</p><div class="canvas-shell">' + svg + '</div></div>',
+      '  <aside class="inspector-panel" id="estatutoInspector"></aside>',
+      '</div>',
+
+      '<div class="grid-4">',
+      '  <article class="clock-card" style="--c-accent:#a63749;">',
+      '    <div class="clock-num"><span class="k">100 km</span></div>',
+      '    <div class="clock-label">Residencia laboral ' + infoDot('residencia100', 'Acordada 15.422') + '</div>',
+      '    <p class="clock-desc">Ac. 15.422 (antes <span class="k">25 km</span>): «que no exceda de 100 km». Convocatoria 2026: «menos de 100 km» al ingresar; <span class="k">NO se exige al rendir</span>.</p>',
+      '  </article>',
+      '  <article class="clock-card" style="--c-accent:#285dab;">',
+      '    <div class="clock-num"><span class="k">60 días</span></div>',
+      '    <div class="clock-label">Embargo de sueldo ' + infoDot('embargo60', 'Embargo 60 días') + '</div>',
+      '    <p class="clock-desc">Regl. PJ art. 3° inc. i): levantar embargo sobre sueldos o concurso desde notificación (SCJ puede <span class="k">ampliar o eximir</span>).</p>',
+      '  </article>',
+      '  <article class="clock-card" style="--c-accent:#0b7274;">',
+      '    <div class="clock-num"><span class="k">30 días</span></div>',
+      '    <div class="clock-label">Triple reloj DL 560 ' + infoDot('renuncia30', 'Plazos DL 560') + '</div>',
+      '    <p class="clock-desc">Renuncia: <span class="k">30 días corridos</span> (13.h) · Aviso estado civil/familia: <span class="k">30 días</span> (13.r) · Pago indemnización: <span class="k">30 días</span> (art. 38).</p>',
+      '  </article>',
+      '  <article class="clock-card" style="--c-accent:#7354a5;">',
+      '    <div class="clock-num"><span class="k">≤ 15 días</span></div>',
+      '    <div class="clock-label">Reforma Ley 9665 ' + infoDot('sanciones15', 'Sanciones 15 días') + '</div>',
+      '    <p class="clock-desc">Apercibimiento y suspensión ≤ 15 días inimpugnables (salvo abuso/discriminación). Daños: <span class="k">50% / 24 m.</span> · Fracc. <span class="k">&gt; 3 meses</span>.</p>',
+      '  </article>',
+      '</div>',
+
+      '<div class="card">',
+      '  <div class="card-head"><h2>⚡ Tabla de Contrastes Mortales (Trampas que mezclan las 4 normas)</h2><span class="badge-chip red">Alta frecuencia de confusión</span></div>',
+      '  <p class="mobile-scroll-hint">← Deslizá la tabla horizontalmente para comparar columnas →</p>',
+      '  <div class="mini-table-wrap">',
+      '    <table class="mini-table">',
+      '      <thead><tr><th>Eje / Trampa</th><th>Reglamento PJ (1953) + Ac. 15.422</th><th>DL 560/73 (Cap. III) / Ley 9665 (2025)</th></tr></thead>',
+      '      <tbody>',
+      '        <tr><td><strong>Actividad política</strong> ' + infoDot('politica_contraste', 'Contraste política') + '</td><td><strong>Prohibición estricta (art. 3° inc. e):</strong> no intervenir directa ni indirectamente en política, <span class="k">salvo la emisión del voto</span>.</td><td><strong>Art. 14 inc. e):</strong> prohíbe usar facultades del cargo para proselitismo, pero aclara que no impide derechos políticos con mesura. <em>En PJ rige el filtro estricto.</em></td></tr>',
+      '        <tr><td><strong>Lugar de residencia</strong> ' + infoDot('residencia100', 'Residencia 100 km') + '</td><td>Art. 3° inc. a) 1953: <span class="k">25 km</span> → Ac. 15.422: radio que <span class="k">no exceda de 100 km</span> (convocatoria 2026: «menos de 100 km» al ingresar; <strong>NO</strong> al rendir).</td><td>DL 560 art. 13 inc. r): obligación general de mantener permanentemente actualizada la información del domicilio.</td></tr>',
+      '        <tr><td><strong>Los 4 relojes numéricos</strong> ' + infoDot('embargo60', 'Embargo 60 días') + '</td><td>Levantar embargo sobre sueldos o concurso: <span class="k">60 días</span> contados desde la notificación (art. 3° inc. i; SCJ puede ampliar o eximir).</td><td>Renuncia: <span class="k">30 días corridos</span> (13.h) · Familia: <span class="k">30 días</span> (13.r) · Pago indemnización: <span class="k">30 días</span> (art. 38) · Suspensión inimpugnable: <span class="k">≤ 15 días</span> (art. 53).</td></tr>',
+      '        <tr><td><strong>Reserva / Secreto</strong> ' + infoDot('secreto_cese', 'Secreto post-cese') + '</td><td>Art. 3° inc. b): absoluta reserva con los <span class="k">asuntos pendientes de resolución</span> en los respectivos tribunales.</td><td>Art. 13 inc. f): guardar secreto de asuntos reservados; <strong>subsiste <span class="k">aún después de cesar</span></strong> en sus funciones.</td></tr>',
+      '        <tr><td><strong>Estabilidad y Baja anulada</strong> ' + infoDot('salarios_caidos', 'Salarios caídos y daños') + '</td><td>Unidad Organizativa SCJM busca un servicio <span class="k">abierto, oportuno y de calidad</span> (M1 pág. 39).</td><td>Ley 9665: interino (art. 4° bis) <span class="k">sin estabilidad propia</span>; baja anulada = reincorporación <span class="k">sin salarios caídos</span> (art. 50); daños (incs. a y c art. 7° Ley 8968) tope <span class="k">50% / 24 meses</span> (art. 52).</td></tr>',
+      '      </tbody>',
+      '    </table>',
+      '  </div>',
+      '</div>',
+
+      '<div class="grid-2">',
+      '  <details class="m1-acc" open>',
+      '    <summary><span>📜 Reglamento PJ · Art. 3° completo (13 obligaciones, incs. a–m)</span><span class="acc-right"><span class="acc-pill">PDF págs. 1–2</span><span class="acc-chev">▼</span></span></summary>',
+      '    <div class="acc-body">',
+      '      <p class="acc-subhead">Domicilio, secreto e imparcialidad (incs. a–f)</p>',
+      '      <ul>',
+      '        <li><strong>a) Residencia:</strong> lugar de tareas o radio que <span class="k">no exceda de 100 km</span> (Ac. 15.422; en 1953 eran 25 km).</li>',
+      '        <li><strong>b) Reserva:</strong> absoluta reserva con asuntos pendientes de resolución en los respectivos tribunales.</li>',
+      '        <li><strong>c) No asesorar:</strong> no evacuar consultas ni dar asesoramiento en contiendas judiciales actuales o posibles.</li>',
+      '        <li><strong>d) Terceros:</strong> no gestionar asuntos de terceros ni interesarse por ellos, salvo <span class="k">representación necesaria</span>.</li>',
+      '        <li><strong>e) Política y decoro:</strong> no intervenir en política directa ni indirectamente, <span class="k">salvo la emisión del voto</span>; ni actos contra circunspección, imparcialidad, dignidad o buen nombre.</li>',
+      '        <li><strong>f) Dádivas:</strong> rehusar dádivas o beneficios.</li>',
+      '      </ul>',
+      '      <p class="acc-subhead">Juego, embargos e incompatibilidades (incs. g–m)</p>',
+      '      <ul>',
+      '        <li><strong>g–h) Juego:</strong> no practicar juegos por dinero dentro ni fuera del lugar de funciones; abstenerse absolutamente de frecuentar lugares destinados al juego.</li>',
+      '        <li><strong>i) Embargo / concurso ' + infoDot('embargo60', 'Embargo 60 días') + ':</strong> levantar en <span class="k">60 días</span> contados desde la notificación (SCJ puede ampliar o eximir excepcionalmente con mención explícita).</li>',
+      '        <li><strong>j) Profesiones / foro:</strong> no ejercer profesiones liberales ni cargos incompatibles (art. 95 Const. Prov.), ni prestar servicios simultáneamente bajo dependencia de abogados, procuradores o profesionales del foro.</li>',
+      '        <li><strong>k) Comercio:</strong> no ejercer el comercio, <span class="k">salvo poseer acciones de S.A. que no contratan con el Estado</span>.</li>',
+      '        <li><strong>l) Deporte:</strong> no practicar <span class="k">deportes como profesional</span>.</li>',
+      '        <li><strong>m) Foro:</strong> no participar en la organización o actividades de los profesionales que actúen en el foro.</li>',
+      '      </ul>',
+      '    </div>',
+      '  </details>',
+
+      '  <details class="m1-acc" open>',
+      '    <summary><span>🧑‍💼 Reglamento PJ · Art. 13° completo (7 deberes de empleados, incs. a–g)</span><span class="acc-right"><span class="acc-pill">PDF pág. 6</span><span class="acc-chev">▼</span></span></summary>',
+      '    <div class="acc-body">',
+      '      <p class="acc-subhead">Asistencia y vía jerárquica (incs. a–c)</p>',
+      '      <ul>',
+      '        <li><strong>a) Aviso de inasistencia:</strong> dar aviso a su jefe o sustituto cuando sea imposible concurrir por causa justificada.</li>',
+      '        <li><strong>b) Permanencia:</strong> no abandonar la labor <span class="k">sin permiso de su jefe</span>.</li>',
+      '        <li><strong>c) Vía jerárquica:</strong> abstenerse de peticionar a autoridades superiores sin venia del jefe inmediato, <span class="k">salvo el caso de injusta denegación</span>.</li>',
+      '      </ul>',
+      '      <p class="acc-subhead">Público, dinero, copias y teléfonos (incs. d–g)</p>',
+      '      <ul>',
+      '        <li><strong>d) Atención y sellos:</strong> atender con deferencia al público, dar informaciones pertinentes y <span class="k">abstenerse de recibir dinero para reposición de sellos</span>.</li>',
+      '        <li><strong>e) Copias:</strong> no cobrar emolumentos por expedición de copias ordenadas por el tribunal, <span class="k">salvo arts. 27 y 28 CPC</span>.</li>',
+      '        <li><strong>f) Movilidad:</strong> expedir <span class="k">recibo</span> de las sumas recibidas por medios de movilidad en diligencias fuera de radio, ciñéndose al gasto estrictamente necesario.</li>',
+      '        <li><strong>g) Teléfonos:</strong> no usar los <span class="k">teléfonos oficiales</span> para asuntos de carácter particular.</li>',
+      '      </ul>',
+      '      <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);"><em>Extra M1 págs. 38–39:</em> agente estatal es todo funcionario o empleado que ejecuta funciones del Estado; no existe distinción esencial ni ontológica entre ambos, y su régimen es propio y autónomo (distinto a la LCT).</p>',
+      '    </div>',
+      '  </details>',
+
+      '  <details class="m1-acc">',
+      '    <summary><span>📘 DL 560/73 · Cap. III: Art. 13 (23 deberes) y Art. 14 (17 prohibiciones)</span><span class="acc-right"><span class="acc-pill">PDF págs. 4–6</span><span class="acc-chev">▼</span></span></summary>',
+      '    <div class="acc-body">',
+      '      <p class="acc-subhead">Art. 13 — 23 Deberes exactos (incs. a–u, incluye «ll» y «ñ»)</p>',
+      '      <ul>',
+      '        <li><strong>Servicio y cuidado (a–c, m, ñ–o):</strong> prestación personal eficiente y diligente; conducta decorosa dentro y fuera del servicio; tacto y cortesía; cumplir horario íntegro; velar por bienes del Estado y terceros en custodia (inc. ñ); usar indumentaria provista.</li>',
+      '        <li><strong>Obediencia debida (d):</strong> obedecer orden de superior con atribuciones, con formalidades y compatible con las funciones del agente.</li>',
+      '        <li><strong>Probidad y secreto (e–f):</strong> rehusar dádivas, obsequios o recompensas; guardar secreto <span class="k">aún después de cesar</span> en funciones.</li>',
+      '        <li><strong>Imputación pública de delito (g):</strong> promover las acciones judiciales correspondientes, pudiendo pedir <span class="k">patrocinio legal gratuito</span> del servicio jurídico del organismo.</li>',
+      '        <li><strong>Plazos gemelos (h y r):</strong> permanecer <span class="k">30 días corridos</span> en caso de renuncia (salvo reemplazo, aceptación o autorización); comunicar en <span class="k">30 días</span> cambios de estado civil o familia con documentación y mantener actualizado el domicilio.</li>',
+      '        <li><strong>Transparencia y disciplina (i–ll, n, p–q, s–u):</strong> declarar actividades/ingresos (i); DDJJ patrimonial en cargos superiores (j); promover sumarios del personal a cargo (k); excusarse por parcialidad o incompatibilidad moral (l); encuadrarse en incompatibilidades (ll); responder por personal a cargo (n); denunciar perjuicios al Estado o delitos (p); cumplir obligaciones cívicas y militares acreditándolo (q); declarar en sumarios (s); someterse a jurisdicción disciplinaria (t) y a examen psicofísico (u).</li>',
+      '      </ul>',
+      '      <p class="acc-subhead">Art. 14 — 17 Prohibiciones exactas (incs. a–p, incluye «ll») ' + infoDot('credito_companeros', 'Créditos y rifas art. 14') + '</p>',
+      '      <ul>',
+      '        <li><strong>Conflicto de intereses (a–d):</strong> no patrocinar gestiones de terceros vinculadas a su función; no dirigir/asesorar/integrar sociedades concesionarias o proveedoras/contratistas (Nación, Prov. o Mun.); no recibir beneficios de contratos estatales; no vincularse con entes fiscalizados por su dependencia.</li>',
+      '        <li><strong>Política y homenajes (e, h, n):</strong> no valerse del cargo para proselitismo (no veda derechos políticos con mesura); no organizar homenajes políticos ni suscripciones/contribuciones a funcionarios en actividad; no aceptar ni promover homenajes de sumisión u obsecuencia.</li>',
+      '        <li><strong>Oficina, bienes y conducta (f–g, i–m, o–p):</strong> no actos contra moral/urbanidad (f); no gestionar derechos del Estatuto por personas extrañas a la vía jerárquica (g); <span class="k">no efectuar operaciones de crédito entre sí</span> (i); no usar transporte, útiles ni personal oficial con fines particulares (j); no usar conocimientos del cargo fuera del servicio (k); no arrogarse atribuciones (l); no retirar, copiar o usar indebidamente documentos públicos (ll); no circular <span class="k">rifas, suscripciones o donaciones sin autorización superior</span> (m); no descontar haberes sin ley (o); no entrar ni permanecer en lugares de juegos de azar, Ley 1421 (p).</li>',
+      '      </ul>',
+      '    </div>',
+      '  </details>',
+
+      '  <details class="m1-acc">',
+      '    <summary><span>⚖️ Ley 9665 (BO 06/10/2025) · Reforma del DL 560/73 y Ley 5126</span><span class="acc-right"><span class="acc-pill">Arts. 1–55 y 4° bis</span><span class="acc-chev">▼</span></span></summary>',
+      '    <div class="acc-body">',
+      '      <p class="acc-subhead">Ámbito, personal interino y gabinete (arts. 1°, 2°, 4°, 4° bis y 6°)</p>',
+      '      <ul>',
+      '        <li><strong>Alcance directo (art. 1°):</strong> PE, PL, <span class="k">Poder Judicial</span>, Fiscalía de Estado, Tribunal de Cuentas e Irrigación (supletorio/residual en estatutos especiales y municipios). <strong>Exceptuados (art. 2°):</strong> funcionarios constitucionales, gabinete, estatutos especiales, municipios, LCT/locaciones, policía/penitenciario, comisiones temporarias, clero oficial y empresas/fideicomisos. <em>No sustituye Cap. III (arts. 13–14).</em></li>',
+      '        <li><strong>Personal interino (art. 4° bis) ' + infoDot('interinos9665', 'Interinos art. 4 bis') + ':</strong> designado o ascendido sin concurso <strong>no goza de estabilidad propia</strong>. En tramos <span class="k">inicial (ejecución) e intermedio (supervisión)</span> queda sujeto a <strong>condición resolutoria</strong> de cesar al cubrirse el cargo por concurso (art. 43 CM); en las <span class="k">2 categorías máximas del tramo superior</span> puede ser dado de baja en cualquier momento con indemnización.</li>',
+      '        <li><strong>Personal de gabinete (art. 6°):</strong> funcionarios fuera de escalafón (incluye cargos de mayor jerarquía de superintendencia administrativa de SCJM, MPF y MPD).</li>',
+      '      </ul>',
+      '      <p class="acc-subhead">Baja anulada, sanciones e indemnizaciones (arts. 25, 38, 49–55 y art. 53 L5126)</p>',
+      '      <ul>',
+      '        <li><strong>Reincorporación sin salarios caídos (arts. 50–52 y 54) ' + infoDot('salarios_caidos', 'Sin salarios caídos') + ':</strong> reserva presupuestaria de vacante hasta firmeza; si se anula la baja, se restablece el cargo pero <span class="k">no proceden salarios caídos</span>. Daños excepcionales acreditados (<span class="k">incs. a y c art. 7° Ley 8968</span>) con tope <span class="k">50% mensual</span> hasta <span class="k">24 meses</span>. El efectivo puede optar por indemnización (art. 54).</li>',
+      '        <li><strong>Sanciones disciplinarias (art. 53) ' + infoDot('sanciones15', 'Sanciones 15 días') + ':</strong> <span class="k">inimpugnables</span> apercibimiento y suspensión <span class="k">≤ 15 días</span> (3 recaudos: resolución fundada + vista previa para descargo + dictamen legal previo y concordante), salvo invocar y probar evidente desviación/abuso de poder, trato discriminatorio y hostil o ejercicio arbitrario. Con sumario previo (<span class="k">art. 8° Ley 9103</span>) sí impugnables por ilegitimidad (art. 2° inc. a Ley 3918).</li>',
+      '        <li><strong>Indemnización y antigüedad (arts. 25, 38, 55 y art. 53 L5126):</strong> <span class="k">100%</span> de remuneraciones regulares/habituales del último bono por año o fracción <span class="k">&gt; 3 meses</span>; pago dentro de los <span class="k">30 días</span> (sin partida suficiente pasa a Fiscalía de Estado, art. 55). El art. 53 Ley 5126 excluye locaciones de obra/servicios pagadas contra <span class="k">facturas</span> del cómputo de antigüedad.</li>',
+      '      </ul>',
+      '    </div>',
+      '  </details>',
+      '</div>',
+
+      '<details class="m1-acc">',
+      '  <summary><span>🗣️ Traductor en criollo · 7 palabras jurídicas de estas normas que suelen trabar</span><span class="acc-right"><span class="acc-pill">Glosario rápido</span><span class="acc-chev">▼</span></span></summary>',
+      '  <div class="acc-body"><div class="gloss-grid">',
+      '    <div class="gloss-item"><b>Venia (Regl. PJ art. 13.c)</b>Permiso o visto bueno previo de tu jefe inmediato para elevar un pedido a autoridades superiores (salvo injusta denegación).</div>',
+      '    <div class="gloss-item"><b>Emolumentos (Regl. PJ art. 13.e)</b>Dinero, arancel o cobro extra por un trabajo (prohibido cobrar por copias ordenadas por el juzgado, salvo arts. 27 y 28 CPC).</div>',
+      '    <div class="gloss-item"><b>Dádivas (Regl. 3.f / DL 560 13.e)</b>Regalos, propinas, obsequios o ventajas ofrecidas con motivo del cargo. Deben rehusarse siempre.</div>',
+      '    <div class="gloss-item"><b>Circunspección (Regl. 3.e / DL 560 14.e)</b>Prudencia, mesura y reserva en el comportamiento público y privado para no dañar la imparcialidad ni la imagen del tribunal.</div>',
+      '    <div class="gloss-item"><b>Obsecuencia (DL 560 art. 14.n)</b>Adulación servil o sumisión exagerada hacia jefes o funcionarios en actividad (prohibido promover o aceptar homenajes de ese tipo).</div>',
+      '    <div class="gloss-item"><b>Salarios caídos (Ley 9665 art. 50)</b>Sueldos del tiempo en que el agente no trabajó tras una baja luego anulada. Desde la Ley 9665 ya NO se pagan automáticamente.</div>',
+      '    <div class="gloss-item"><b>Condición resolutoria (Ley 9665 art. 4° bis)</b>Cláusula legal por la cual un cargo interino (tramo inicial o intermedio) cesa automáticamente cuando ingresa quien ganó el concurso.</div>',
+      '  </div></div>',
+      '</details>'
+    ].join('');
+
+    const insEl = host.querySelector('#estatutoInspector');
+    function updateEstatuto() {
+      closePopover(false);
+      const N = ESTATUTO_NORMS[sel];
+      host.querySelectorAll('[data-en]').forEach(g => {
+        const key = g.dataset.en;
+        const isSel = key === sel;
+        g.classList.toggle('selected', isSel);
+        g.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+        g.querySelector('.svg-box').setAttribute('fill', isSel ? ESTATUTO_NORMS[key].fill : '#ffffff');
+      });
+      insEl.innerHTML =
+        '<span class="badge-chip">' + esc(N.badge) + '</span>' +
+        '<h3>' + esc(N.title) + '</h3>' +
+        '<p>' + N.lead + '</p>' +
+        '<ul class="ins-list">' + N.bullets.map(b => '<li>' + b + '</li>').join('') + '</ul>' +
+        '<div class="ins-trap"><b>⚡ Clave de examen</b>' + esc(N.trap) + '</div>' +
+        '<div class="pills-row" style="margin-top:10px;">' + N.links.map(l => '<a class="source-link" href="' + l.href + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>').join('') + '</div>';
+      refreshMemory();
+    }
+
+    host.querySelectorAll('[data-en]').forEach(el => {
+      const go = () => { sel = el.dataset.en; updateEstatuto(); };
+      el.addEventListener('click', go);
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+
+    updateEstatuto();
     refreshMemory();
   }
 
@@ -1632,6 +1979,56 @@
         { id: 'fg8', zone: 'f_hc', text: 'Acuerdo bilateral entre la Administración y un proveedor (dos voluntades)', caseText: 'El Poder Judicial suscribe un acuerdo bilateral de alquiler de edificio o compra de equipos con una empresa privada.', tag: 'M1 pág. 33', hint: 'Intervienen DOS voluntades, por lo que no es una declaración unilateral.', why: 'Contrato Administrativo (bilateral: dos voluntades).' }
       ]
     });
+
+    // Juego 5A: Clasificador de las 4 Lecturas Obligatorias (M1 pág. 39)
+    createBoardGame('sub-estatuto-game-normas', {
+      zones: [
+        { id: 'e_reg', title: 'Reglamento PJ + Ac. 15.422', sub: 'Arts. 3° y 13° · Reglas propias PJ', playSub: 'Reglas específicas judiciales', accent: '#285dab', tint: '#edf3fc', border: '#b7cef0', rule: 'Residencia que no exceda de 100 km (Ac. 15.422), cero política salvo voto, embargo 60 días, no comercio (salvo acciones S.A.), no deporte profesional, no recibir dinero para sellos, venia jefe.' },
+        { id: 'e_deb', title: 'DL 560 · Deberes', sub: 'Cap. III · Art. 13 (23 deberes)', playSub: 'Art. 13 · Obligaciones positivas', accent: '#0b7274', tint: '#eaf6f6', border: '#9fd4d4', rule: 'Secreto aún tras cesar, renuncia 30 días corridos, cambios familiares 30 días, patrocinio gratuito por imputación pública, excusarse, denunciar delitos, declarar en sumarios.' },
+        { id: 'e_pro', title: 'DL 560 · Prohibiciones', sub: 'Cap. III · Art. 14 (17 prohibiciones)', playSub: 'Art. 14 · Conductas vedadas', accent: '#a63749', tint: '#fdf0f2', border: '#e4aeb7', rule: 'Operaciones de crédito entre personal, rifas/donaciones sin permiso, gestionar por extraños, vincularse con contratistas o fiscalizados, homenajes de sumisión, retirar documentos.' },
+        { id: 'e_9665', title: 'Reforma Ley 9665 (2025)', sub: 'BO 06/10/2025 · Estabilidad y sanciones', playSub: 'Modificaciones vigentes desde 2025', accent: '#7354a5', tint: '#f3effa', border: '#cfc0e8', rule: 'Interinos sin estabilidad propia (art. 4° bis), baja anulada sin salarios caídos (art. 50), daños tope 50%/24 meses (art. 52), suspensión ≤ 15 días inimpugnable (art. 53), indemnización 100% y pago en 30 días.' }
+      ],
+      cards: [
+        { id: 'es1', zone: 'e_reg', text: 'Residir en el lugar de tareas o dentro de un radio que no exceda de 100 km (antes 25 km)', caseText: 'Un empleado designado en Capital fija su domicilio en un departamento ubicado a 85 km de la sede donde trabaja.', tag: 'Regl. PJ art. 3° inc. a + Ac. 15.422', hint: 'Es una exigencia geográfica propia del servicio judicial, ampliada en 1998 desde los 25 km originales.', why: 'Reglamento PJ art. 3° inc. a modificado por Acordada 15.422 (no se exige al rendir el concurso).', specialTrap: { zone: 'e_deb', msg: '¡Buena pausa! El DL 560 art. 13 inc. r exige mantener actualizado el domicilio, pero el radio geográfico de 100 km (antes 25 km) es regla del REGLAMENTO PJ + ACORDADA 15.422.' } },
+        { id: 'es2', zone: 'e_reg', text: 'Levantar en 60 días contados desde la notificación cualquier embargo sobre sueldos o concurso', caseText: 'Notifican a un agente un embargo sobre su sueldo: corre un plazo de 60 días desde la notificación para levantarlo (salvo ampliación o eximición excepcional).', tag: 'Regl. PJ art. 3° inc. i · PDF pág. 2', hint: 'El reloj de 60 días (no 30) es exclusivo del régimen interno de magistrados, funcionarios y empleados judiciales.', why: 'Reglamento PJ art. 3° inc. i: 60 días contados desde la notificación (la SCJ puede ampliar o eximir excepcionalmente con mención explícita).', specialTrap: { zone: 'e_deb', msg: '¡Buena pausa! Los plazos de 30 días (renuncia y familia) son del DL 560 art. 13, pero los 60 DÍAS para levantar un embargo sobre el sueldo son regla específica del REGLAMENTO PJ (art. 3° inc. i).' } },
+        { id: 'es3', zone: 'e_reg', text: 'No intervenir en política directa ni indirectamente (salvo el voto) ni practicar deporte profesional', caseText: 'Un agente de tribunales quiere participar en una campaña partidaria local o firmar contrato como deportista profesional los fines de semana.', tag: 'Regl. PJ art. 3° incs. e y l · PDF pág. 2', hint: 'Es el filtro más estricto en política (solo permite emitir el voto) y la curiosa veda al deporte profesional.', why: 'Reglamento PJ art. 3° incs. e y l (más estricto en política que el DL 560 art. 14 inc. e).', specialTrap: { zone: 'e_pro', msg: '¡Trampa clásica! El DL 560 art. 14 inc. e solo veda hacer proselitismo valiéndose del cargo; la prohibición de intervenir en política directa o indirectamente salvo votar (y el deporte profesional) es del REGLAMENTO PJ (art. 3°).' } },
+        { id: 'es4', zone: 'e_reg', text: 'No recibir dinero para reposición de sellos, no cobrar copias ordenadas (salvo arts. 27 y 28 CPC) ni usar teléfonos oficiales', caseText: 'Un profesional ofrece efectivo en mesa de entradas para que un agente reponga sellado, o un empleado usa el teléfono oficial para gestiones personales.', tag: 'Regl. PJ art. 13° incs. d, e y g · PDF pág. 6', hint: 'Se trata de deberes operativos concretos de mesa de entradas y oficina dentro del listado de 7 deberes judiciales.', why: 'Reglamento PJ art. 13° incs. d, e y g (además: dar recibo por movilidad fuera de radio y no peticionar a superiores sin venia salvo injusta denegación).', specialTrap: { zone: 'e_pro', msg: '¡Buena confusión! El DL 560 art. 14 inc. j veda usar transporte o útiles oficiales, pero la regla específica de NO recibir dinero para sellos, no cobrar copias ordenadas (salvo arts. 27 y 28 CPC) y no usar teléfonos oficiales está en el REGLAMENTO PJ (art. 13°).' } },
+        { id: 'es5', zone: 'e_deb', text: 'Guardar secreto de asuntos reservados — obligación que subsiste aún después de cesar', caseText: 'Un agente se jubila y consulta si, ya fuera del cargo, todavía está obligado a mantener en reserva los expedientes en los que intervino.', tag: 'DL 560/73 art. 13 inc. f · PDF págs. 4–5', hint: 'Pensá en una obligación positiva general que aclara expresamente que continúa incluso después de dejar el cargo.', why: 'Deber DL 560 art. 13 inc. f: la obligación de guardar secreto subsiste aún después de cesar en las funciones.', specialTrap: { zone: 'e_reg', msg: '¡Ojo al matiz! El Reglamento PJ art. 3° inc. b exige absoluta reserva sobre «asuntos pendientes de resolución», pero la cláusula expresa de que el secreto «subsistirá aún después de cesar» está en los DEBERES del DL 560 (art. 13 inc. f).' } },
+        { id: 'es6', zone: 'e_deb', text: 'En caso de renuncia, permanecer en el cargo 30 días corridos salvo reemplazo o aceptación previa', caseText: 'Un agente presenta su renuncia hoy y pretende dejar de asistir mañana mismo sin reemplazo, aceptación ni autorización para cesar.', tag: 'DL 560/73 art. 13 inc. h · PDF pág. 5', hint: 'Es una obligación de hacer (permanecer en el puesto 30 días corridos) dentro del régimen general de empleo público.', why: 'Deber DL 560 art. 13 inc. h: permanecer 30 días corridos si antes no fuera reemplazado, aceptada su dimisión o autorizado a cesar.' },
+        { id: 'es7', zone: 'e_deb', text: 'Comunicar dentro de los 30 días cambios de estado civil o familia y mantener domicilio actualizado', caseText: 'Un empleado contrae matrimonio o nace un hijo a cargo y debe informarlo con documentación respaldatoria dentro de los 30 días de producido.', tag: 'DL 560/73 art. 13 inc. r · PDF pág. 5', hint: 'Es el segundo reloj de 30 días dentro de las obligaciones positivas generales del personal.', why: 'Deber DL 560 art. 13 inc. r: declarar familiares a cargo, comunicar cambios en 30 días con documentación y mantener actualizado el domicilio.' },
+        { id: 'es8', zone: 'e_deb', text: 'Promover acciones judiciales ante imputación delictuosa pública (con patrocinio gratuito) y declarar en sumarios', caseText: 'Un agente es acusado públicamente de un delito y debe accionar judicialmente, pudiendo pedir patrocinio legal gratuito al servicio jurídico del organismo.', tag: 'DL 560/73 art. 13 incs. g y s · PDF pág. 5', hint: 'Son dos conductas activas exigidas al personal (accionar ante imputación pública y declarar en sumarios).', why: 'Deber DL 560 art. 13 incs. g y s (junto con llevar a conocimiento de la superioridad perjuicios al Estado o delitos, inc. p).' },
+        { id: 'es9', zone: 'e_pro', text: 'Efectuar operaciones de crédito entre compañeros / personal del organismo', caseText: 'Dos agentes de la misma oficina realizan préstamos u operaciones de crédito entre sí dentro del ámbito laboral.', tag: 'DL 560/73 art. 14 inc. i · PDF pág. 6', hint: 'Es una conducta expresamente vedada al personal en sus relaciones internas (no figura en el Reglamento de 1953).', why: 'Prohibición DL 560 art. 14 inc. i: queda prohibido al personal efectuar entre sí operaciones de crédito.', specialTrap: { zone: 'e_reg', msg: '¡Buena trampa! El Reglamento PJ prohíbe juegos por dinero y embargos sin levantar en 60 días, pero la prohibición de «efectuar entre sí operaciones de crédito» es del DL 560 (art. 14 inc. i).' } },
+        { id: 'es10', zone: 'e_pro', text: 'Hacer circular rifas, suscripciones o donaciones en el trabajo sin autorización superior', caseText: 'Un empleado organiza una rifa solidaria y pasa planillas de adhesión por los escritorios sin haber pedido autorización al superior.', tag: 'DL 560/73 art. 14 inc. m · PDF pág. 6', hint: 'Es una conducta prohibida en los lugares de trabajo si falta autorización del superior.', why: 'Prohibición DL 560 art. 14 inc. m (tampoco puede organizar homenajes políticos ni actos de sumisión u obsecuencia, incs. h y n).' },
+        { id: 'es11', zone: 'e_pro', text: 'Gestionar derechos laborales por personas extrañas a la vía jerárquica o retirar/copiar documentos públicos', caseText: 'Un agente pide a un conocido ajeno a la estructura que interceda por un ascenso, o retira y copia indebidamente documentos públicos.', tag: 'DL 560/73 art. 14 incs. g y ll · PDF pág. 6', hint: 'Son dos conductas vedadas dentro del capítulo general de prohibiciones del personal estatal.', why: 'Prohibición DL 560 art. 14 incs. g y ll (también prohibido arrogarse atribuciones y usar transporte o útiles oficiales para fines particulares).', specialTrap: { zone: 'e_reg', msg: '¡Buena distinción! El Reglamento PJ (art. 13° inc. c) veda peticionar a superiores sin venia del jefe; aquí se trata de gestionar por personas EXTRAÑAS a la vía jerárquica y retirar/copiar documentos públicos, que son PROHIBICIONES del DL 560 (art. 14 incs. g y ll).' } },
+        { id: 'es12', zone: 'e_pro', text: 'Integrar sociedades contratistas/proveedoras del Estado o vincularse con entes fiscalizados por su oficina', caseText: 'Un empleado dirige o asesora a una empresa proveedora del Estado provincial o recibe beneficios de una concesión municipal.', tag: 'DL 560/73 art. 14 incs. b, c y d · PDF pág. 6', hint: 'Apunta a conflictos de interés prohibidos en el orden Nacional, Provincial o Municipal.', why: 'Prohibición DL 560 art. 14 incs. b, c y d (abarca concesiones, contratos, adjudicaciones y entidades directamente fiscalizadas).', specialTrap: { zone: 'e_reg', msg: '¡Ojo al contraste! El Reglamento PJ (art. 3° inc. k) veda ejercer el comercio en general (salvo acciones de S.A. que no contratan con el Estado); la veda a dirigir/asesorar proveedoras, recibir beneficios de concesiones (Nación/Prov./Mun.) o vincularse con entes fiscalizados es del DL 560 (art. 14 incs. b–d).' } },
+        { id: 'es13', zone: 'e_9665', text: 'El personal interino designado sin concurso NO goza de estabilidad propia', caseText: 'Un agente designado interinamente en una vacante de tramo inicial sin concurso reclama permanencia definitiva cuando gana un concursante.', tag: 'Ley 9665 · art. 4° bis DL 560', hint: 'Regla reciente sobre la condición resolutoria del interinato frente al acceso por concurso.', why: 'Reforma Ley 9665 (art. 4° bis): el personal interino no tiene estabilidad propia; en tramos inicial e intermedio cesa al cubrirse el cargo por concurso, y en las 2 categorías máximas del tramo superior puede ser dado de baja en cualquier momento con indemnización.' },
+        { id: 'es14', zone: 'e_9665', text: 'Baja o cesantía anulada: reincorporación SIN salarios caídos (daños tope 50% / 24 meses)', caseText: 'La Justicia anula la cesantía de un agente efectivo y ordena reincorporarlo: exige cobrar todos los sueldos del tiempo no trabajado.', tag: 'Ley 9665 · arts. 50 y 52 DL 560', hint: 'Es uno de los cambios más resonantes sobre los efectos económicos de la nulidad de una cesantía.', why: 'Reforma Ley 9665: art. 50 excluye salarios caídos por servicios no prestados; art. 52 limita daños acreditados (incs. a y c art. 7° Ley 8968) al 50% mensual hasta 24 meses.' },
+        { id: 'es15', zone: 'e_9665', text: 'Apercibimiento y suspensión de hasta 15 días con vista y dictamen concordante son inimpugnables (salvo abuso o discriminación)', caseText: 'Un agente recibe 10 días de suspensión por resolución fundada, con vista previa y dictamen jurídico concordante, sin invocar abuso ni discriminación.', tag: 'Ley 9665 · art. 53 DL 560', hint: 'Regla reciente sobre el umbral de 15 días para la revisión de sanciones disciplinarias menores.', why: 'Reforma Ley 9665 (art. 53): apercibimiento y suspensión ≤ 15 días con esos 3 recaudos no son impugnables salvo invocar y probar desviación/abuso de poder, trato discriminatorio y hostil o ejercicio arbitrario.' },
+        { id: 'es16', zone: 'e_9665', text: 'Indemnización del 100% por año o fracción > 3 meses, pagadera en 30 días (sin computar facturas en antigüedad)', caseText: 'Se liquida una indemnización por despido sin causa: se toma 100% del último bono por año (o fracción > 3 meses) y se excluyen viejos contratos de locación con factura.', tag: 'Ley 9665 · arts. 25, 38 y art. 53 L5126', hint: 'Modificó la vieja escala de indemnización de 1973 y excluyó las prestaciones autónomas pagadas con factura del cómputo de antigüedad.', why: 'Reforma Ley 9665: 100% por año o fracción mayor a 3 meses (art. 25), pago en 30 días (art. 38), y excluye prestaciones autónomas con factura del cómputo de antigüedad (art. 4° Ley 9665 / art. 53 Ley 5126).', specialTrap: { zone: 'e_deb', msg: '¡Ojo el cruce de los 30 días! En el Cap. III (art. 13) están los 30 días de renuncia y familia, pero el cálculo del 100% (fracción > 3 meses), pago en 30 días (art. 38) y exclusión de facturas pertenecen a la REFORMA LEY 9665.' } }
+      ]
+    });
+
+    // Juego 5B: Duelo de 18 Casos Reales de Oficina y Cifras (M1 pág. 39 + 4 Normas Obligatorias)
+    buildDuelGame('sub-estatuto-duel', 'Casos de Oficina y Cifras · Las 4 Lecturas Obligatorias (M1 pág. 39)', [
+      { q: 'Un aspirante vive en San Rafael (a 230 km de Ciudad de Mendoza) y se inscribe para rendir en la 1ª Circunscripción: ¿lo excluye la Acordada 15.422?', opts: ['No: el requisito de residencia de 100 km NO se exige al rendir', 'Sí: exige vivir a menos de 100 km desde la inscripción al concurso', 'Sí: el Reglamento de 1953 exige vivir a menos de 25 km al rendir'], ans: 0, exp: 'M1 pág. 39 aclara expresamente que NO es necesario cumplir el radio de 100 km al momento de rendir el examen (Ac. 15.422 fija un radio «que no exceda de 100 km» para el ejercicio de tareas; la convocatoria 2026 dice «menos de 100 km» para el ingreso al cargo).' },
+      { q: '¿Qué distancia establecía originalmente el art. 3° inc. a) del Reglamento PJ (1953) y a cuánto la llevó la Acordada 15.422 (1998)?', opts: ['De 25 km originales a un radio que no exceda de 100 km', 'De 50 km originales a un radio que no exceda de 150 km', 'De 10 km originales a un radio que no exceda de 60 km'], ans: 0, exp: 'Acordada 15.422 (13/10/1998, PDF pág. 1): modificó el art. 3° inc. a) ampliando el radio de pronta comunicación de 25 km a un radio que no exceda de 100 km del lugar de tareas.' },
+      { q: 'Traban un embargo judicial sobre el sueldo de un empleado del Poder Judicial. Según el Reglamento PJ art. 3° inc. i), ¿qué plazo tiene para levantarlo?', opts: ['60 días desde la notificación (SCJ puede ampliar o eximir)', '30 días corridos improrrogables desde la traba del embargo', '15 días hábiles desde la notificación (SCJ puede ampliar)'], ans: 0, exp: 'Reglamento PJ art. 3° inc. i) (PDF pág. 2): plazo de 60 días contados desde la fecha de su notificación; excepcionalmente y con mención explícita de la razón, la SCJ puede ampliar el plazo o aún eximir al interesado.' },
+      { q: 'Un empleado del Poder Judicial quiere participar en un acto partidario fuera de su horario laboral invocando el art. 14 inc. e) del DL 560. ¿Puede hacerlo?', opts: ['No: el Reglamento PJ veda intervenir en política, salvo el voto', 'Sí: fuera de horario puede militar con mesura y circunspección', 'Sí: puede hacerlo siempre que pida venia previa a su jefe'], ans: 0, exp: 'Contraste mortal: el Reglamento del PJ (art. 3° inc. e, PDF pág. 2) prohíbe a magistrados, funcionarios y empleados intervenir en política directa ni indirectamente, salvo la emisión del voto.' },
+      { q: 'Un empleado judicial posee acciones de una Sociedad Anónima que NO contrata con el Estado. ¿Viola la prohibición de ejercer el comercio del Reglamento PJ?', opts: ['No: el art. 3° inc. k) exceptúa acciones de S.A. que no contratan con el Estado', 'Sí: está prohibido poseer acciones de cualquier sociedad comercial o empresa', 'Solo viola la regla si la sociedad anónima tiene sede dentro de Mendoza'], ans: 0, exp: 'Reglamento PJ art. 3° inc. k) (PDF pág. 2): prohíbe ejercer el comercio, «salvo poseer acciones de sociedades anónimas que no contratan con el Estado».' },
+      { q: '¿Puede un empleado judicial firmar contrato para practicar un deporte como profesional los fines de semana?', opts: ['No: el art. 3° inc. l) prohíbe practicar deportes como profesional', 'Sí: puede hacerlo mientras no se superponga con su horario judicial', 'Sí: solo están prohibidas las profesiones liberales y el comercio'], ans: 0, exp: 'Reglamento PJ art. 3° inc. l) (PDF pág. 2): obliga expresamente a «no practicar deportes como profesional».' },
+      { q: 'Un agente necesita elevar un pedido a autoridades superiores, pero su jefe inmediato le niega injustamente el permiso para elevarlo. ¿Qué dispone el Reglamento PJ art. 13° inc. c)?', opts: ['Puede peticionar sin venia por la excepción de injusta denegación', 'Debe desistir porque la venia del jefe inmediato no admite excepciones', 'Debe tramitarlo por intermedio de un tercero ajeno al tribunal'], ans: 0, exp: 'Reglamento PJ art. 13° inc. c) (PDF pág. 6): abstenerse de peticionar a las autoridades superiores sin la venia de su jefe inmediato, «salvo el caso de injusta denegación».' },
+      { q: 'Un profesional deja efectivo en mesa de entradas para que el empleado reponga sellos de un escrito. Según el Reglamento PJ art. 13° inc. d), ¿qué corresponde?', opts: ['Abstenerse de recibir dinero para reposición de sellos', 'Recibir el efectivo y entregar un recibo simple por el monto', 'Recibirlo solo si deja constancia en el libro de mesa de entradas'], ans: 0, exp: 'Reglamento PJ art. 13° inc. d) (PDF pág. 6): atender con deferencia al público, darle las informaciones pertinentes y abstenerse de recibir dinero para reposición de sellos.' },
+      { q: 'Un empleado realiza una diligencia fuera de radio y recibe sumas por medios de movilidad. ¿Qué le exige el Reglamento PJ art. 13° inc. f)?', opts: ['Expedir recibo y ceñirse al gasto estrictamente necesario', 'No hace falta recibo si la diligencia fue ordenada por el juez', 'Abstenerse siempre de recibir dinero por medios de movilidad'], ans: 0, exp: 'Reglamento PJ art. 13° inc. f) (PDF pág. 6): expedir recibo de las sumas recibidas por concepto de medios de movilidad en diligencias fuera de radio, ciñéndose al gasto estrictamente necesario.' },
+      { q: 'Un empleado presenta su renuncia al cargo. Según el DL 560/73 art. 13 inc. h), ¿cuánto tiempo debe permanecer en el puesto si aún no fue aceptada, reemplazado ni autorizado a cesar?', opts: ['30 días corridos', '15 días hábiles', '60 días corridos'], ans: 0, exp: 'DL 560/73 art. 13 inc. h) (PDF pág. 5): permanecer en el cargo por el término de 30 días corridos si antes no fuera reemplazado, aceptada su dimisión o autorizado a cesar en sus funciones.' },
+      { q: 'Un agente contrae matrimonio o suma un familiar a cargo. Según el DL 560/73 art. 13 inc. r), ¿en qué plazo debe comunicar el cambio acompañando la documentación?', opts: ['Dentro de los 30 días de producido', 'Dentro de los 10 días hábiles de producido', 'Dentro de los 60 días de producido'], ans: 0, exp: 'DL 560/73 art. 13 inc. r) (PDF pág. 5): declarar nómina de familiares a cargo y comunicar dentro del plazo de 30 días de producido el cambio de estado civil o variantes familiares con documentación.' },
+      { q: 'Un ex agente que renunció hace 6 meses divulga datos reservados de un expediente que tramitó mientras trabajaba. ¿Incumplió el DL 560/73?', opts: ['Sí: el deber de secreto subsiste aún después de cesar en funciones', 'No: los deberes del Estatuto concluyen al aceptarse la renuncia', 'Solo incumple si había firmado un convenio de confidencialidad aparte'], ans: 0, exp: 'DL 560/73 art. 13 inc. f) (PDF págs. 4–5): la obligación de guardar secreto «subsistirá aún después de cesar en sus funciones».' },
+      { q: 'Un agente es objeto públicamente de una imputación delictuosa en un medio periodístico. Según el DL 560/73 art. 13 inc. g), ¿qué debe hacer y con qué apoyo cuenta?', opts: ['Promover acciones judiciales, con patrocinio legal gratuito del organismo', 'Guardar silencio y esperar que el superior ordene un sumario interno', 'Promover querella judicial únicamente costeando un abogado particular'], ans: 0, exp: 'DL 560/73 art. 13 inc. g) (PDF pág. 5): deber de promover las acciones judiciales que correspondan, pudiendo requerir el patrocinio legal gratuito del servicio jurídico del organismo respectivo.' },
+      { q: 'Dos compañeros de oficina celebran un préstamo de dinero entre sí, y otro hace circular una rifa en la oficina sin autorización superior. Según el DL 560/73 art. 14:', opts: ['Ambas conductas están prohibidas (art. 14 incs. i y m)', 'Solo la rifa está prohibida; el préstamo entre compañeros es privado', 'Solo el préstamo está prohibido; las rifas solidarias son siempre libres'], ans: 0, exp: 'DL 560/73 art. 14 (PDF pág. 6): prohíbe efectuar entre sí operaciones de crédito (inc. i) y hacer circular o promover suscripciones, rifas o donaciones en los lugares de trabajo sin autorización superior (inc. m).' },
+      { q: 'Según el art. 4° bis del DL 560 (incorporado por Ley 9665), un agente designado interinamente sin concurso en una vacante de tramo inicial o intermedio:', opts: ['No tiene estabilidad propia y cesa al cubrirse el cargo por concurso', 'Adquiere estabilidad propia automática tras 6 meses de servicio efectivo', 'Solo puede ser removido mediante sumario disciplinario o juicio político'], ans: 0, exp: 'Ley 9665 art. 3° (incorpora art. 4° bis DL 560): el personal interino no goza de estabilidad propia; en tramos inicial (ejecución) e intermedio (supervisión) queda sujeto a condición resolutoria de cesar al cubrirse el cargo por concurso (art. 43 Const. Mza.); en las 2 categorías máximas del tramo superior puede ser dado de baja en cualquier momento con indemnización.' },
+      { q: 'La Justicia anula la cesantía de un agente efectivo y ordena su reincorporación. Según los arts. 50 y 52 reformados por Ley 9665, ¿qué corresponde sobre sueldos no trabajados y daños?', opts: ['Sin salarios caídos; daños acreditados tope 50% mensual hasta 24 meses', 'Corresponde el 100% de los salarios caídos devengados más intereses', 'Solo procede indemnización: la reforma eliminó el derecho a reincorporarse'], ans: 0, exp: 'Ley 9665 art. 1°: art. 50 excluye salarios caídos por servicios no prestados (aunque se conserva/reserva la vacante); art. 52 admite excepcionalmente daños acreditados (incs. a y c art. 7° Ley 8968) con tope 50% mensual hasta 24 meses; art. 54 habilita al agente con estabilidad propia a optar por indemnización.' },
+      { q: 'Un agente recibe una suspensión de 12 días por resolución fundada, con vista previa para descargo y dictamen legal previo y concordante. Según el art. 53 (Ley 9665):', opts: ['Es inimpugnable (≤ 15 días), salvo probar abuso, discriminación o arbitrariedad', 'Siempre es impugnable por vía administrativa y judicial ante la SCJM', 'Es nula de pleno derecho: toda suspensión mayor a 10 días exige sumario'], ans: 0, exp: 'Ley 9665 art. 1° (art. 53 DL 560): apercibimiento y suspensión de hasta 15 días con esos 3 recaudos no son impugnables, salvo que en el escrito recursivo se invoque y pruebe evidente desviación/abuso de poder, trato discriminatorio y hostil o ejercicio arbitrario. Las sanciones que exigen sumario previo (art. 8° Ley 9103) sí son impugnables por ilegitimidad (art. 2° inc. a Ley 3918).' },
+      { q: 'Según la Ley 9665 (arts. 25 y 38 DL 560 y art. 53 Ley 5126), ¿cómo se calcula y cuándo se paga la indemnización, y se computan contratos con factura para antigüedad?', opts: ['100% por año o fracc. > 3 meses; pago en 30 días; NO computan facturas', '100% hasta 10 años y 150% después; pago en 60 días; SÍ computan facturas', '50% por año o fracc. ≥ 6 meses; pago en 30 días; NO computan facturas'], ans: 0, exp: 'Ley 9665: art. 25 fija 100% de remuneraciones regulares, habituales o permanentes del último bono por año o fracción mayor a 3 meses; art. 38 dispone pago dentro de 30 días; art. 4° (art. 53 Ley 5126) excluye del cómputo de antigüedad las locaciones de obra/servicios u otras prestaciones autónomas pagadas contra factura.' }
+    ]);
   }
 
   // ==================== 9. CONTROL GLOBAL (TABS, SUB-TABS, MEMORIA, TECLADO, HASH) ====================
@@ -1772,9 +2169,17 @@
     try {
       const segs = parsed.segments || [];
       const p = parsed.params || new URLSearchParams();
-      const rawView = (segs[0] || '').toLowerCase();
+      let rawView = (segs[0] || '').toLowerCase();
+      let rawSub = (segs[1] || p.get('sub') || '').toLowerCase();
+
+      // Alias retrocompatible: #acto/estatuto -> #estatuto
+      if (rawView === 'acto' && (rawSub === 'estatuto' || rawSub === 'acto-estatuto')) {
+        rawView = 'estatuto';
+        rawSub = '';
+      }
+
       const validView = DEFAULT_SUB_BY_VIEW[rawView] ? rawView : 'estado';
-      const subId = resolveSubForView(validView, segs[1] || p.get('sub') || '');
+      const subId = resolveSubForView(validView, rawSub);
 
       const wantMem = p.get('mem') === '1';
       if (wantMem !== memoryMode) setMemoryMode(wantMem, { sync: false });
@@ -1792,7 +2197,7 @@
     syncM1Url({ push: false });
   }
 
-  // Deep link por hash (#estado, #poderes/niveles?modo=jugar, #scjm/ley9423, #acto/vicios)
+  // Deep link por hash (#estado, #poderes/niveles?modo=jugar, #scjm/ley9423, #acto/vicios, #estatuto/clasificador)
   if (window.PJMRoute) {
     const initial = window.PJMRoute.current();
     if (initial.raw) applyRoute(initial);

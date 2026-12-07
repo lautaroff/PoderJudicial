@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#17304d">
   <title>Laboratorio Visual · Módulo 1 (Estado, Poderes, SCJM y Acto Adm.) · PJM 2026</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23285dab'/%3E%3Cpath d='M20 7L8 14h24L20 7zm-9 9v10h4V16h-4zm7 0v10h4V16h-4zm7 0v10h4V16h-4zM7 28v3h26v-3H7z' fill='white'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="modulo1.css?v=20261206b">
+  <link rel="stylesheet" href="modulo1.css?v=20261207d">
 </head>
 <body>
 
@@ -29,14 +29,14 @@
 <section class="hero">
   <div class="hero-inner">
     <div>
-      <p class="hero-eyebrow">Laboratorio interactivo · Módulo 1 + Ley 9423 oficiales 2026</p>
-      <h1>Organización del Estado, SCJM y Acto Administrativo</h1>
-      <p class="hero-lead">Cuatro espacios visuales sin paredes de texto: tocá cualquier estación o botón <strong>ⓘ</strong> para aclaraciones en criollo con link a la página exacta del PDF, abrí desplegables para profundizar y practicá con juegos de mazo y casos reales.</p>
+      <p class="hero-eyebrow">Laboratorio interactivo · Módulo 1 + Ley 9423 + 4 Lecturas Obligatorias 2026</p>
+      <h1>Organización del Estado, SCJM, Acto Adm. y Estatuto</h1>
+      <p class="hero-lead">Cinco espacios visuales sin paredes de texto: tocá cualquier estación o botón <strong>ⓘ</strong> para aclaraciones en criollo con link a la página exacta del PDF, abrí desplegables para profundizar y practicá con juegos de mazo y casos reales — incluyendo las <strong>4 lecturas obligatorias de M1 pág. 39</strong>.</p>
     </div>
     <div class="hero-meta">
       <div class="meta-chip"><strong>39 págs.</strong>Módulo 1 oficial 2026</div>
       <div class="meta-chip"><strong>Ley 9423</strong>7 Ministros · 3 modos</div>
-      <div class="meta-chip"><strong>Ley 9003 · DL 560</strong>Acto, Vicios y Estatuto</div>
+      <div class="meta-chip"><strong>M1 pág. 39</strong>Regl. PJ · Ac. 15.422 · DL 560 · Ley 9665</div>
     </div>
   </div>
 </section>
@@ -47,7 +47,8 @@
       <button class="view-tab active" data-view="estado" role="tab" aria-selected="true" type="button">1. Estado y Pirámide</button>
       <button class="view-tab" data-view="poderes" role="tab" aria-selected="false" type="button">2. Poderes: Nación vs. Mendoza</button>
       <button class="view-tab" data-view="scjm" role="tab" aria-selected="false" type="button">3. SCJM y Ley 9423</button>
-      <button class="view-tab" data-view="acto" role="tab" aria-selected="false" type="button">4. Acto Adm. y Estatuto</button>
+      <button class="view-tab" data-view="acto" role="tab" aria-selected="false" type="button">4. Acto Adm. (Ley 9003)</button>
+      <button class="view-tab" data-view="estatuto" role="tab" aria-selected="false" type="button">5. Estatuto y Obligatorias (1.6)</button>
     </div>
     <span id="memCounter" class="mem-counter hide">Destapadas 0 / 0</span>
   </div>
@@ -116,7 +117,7 @@
   </section>
 
   <!-- ========================================================= -->
-  <!-- PESTAÑA 4: ACTO ADMINISTRATIVO, VICIOS Y ESTATUTO         -->
+  <!-- PESTAÑA 4: ACTO ADMINISTRATIVO, VICIOS Y FIGURAS          -->
   <!-- ========================================================= -->
   <section id="view-acto" class="view-panel hide">
     <div class="subtoolbar">
@@ -126,16 +127,38 @@
         <button class="pill pill-game" data-sub="acto-game-car" type="button">🎮 5 Caracteres</button>
         <button class="pill pill-game" data-sub="acto-game-vic" type="button">🌡️ Vicios</button>
         <button class="pill pill-game" data-sub="acto-game-fig" type="button">🧩 Figuras</button>
-        <button class="pill" data-sub="acto-estatuto" type="button">🪪 Estatuto</button>
       </div>
-      <a class="source-link" href="biblioteca/2026/programa/Concurso-Ingreso-2026-SCJM-Modulo-1-Organizacion-del-Estado-Material-de-Estudio.pdf#page=30" target="_blank" rel="noopener">PDF M1 págs. 30–39 ↗</a>
+      <a class="source-link" href="biblioteca/2026/programa/Concurso-Ingreso-2026-SCJM-Modulo-1-Organizacion-del-Estado-Material-de-Estudio.pdf#page=30" target="_blank" rel="noopener">PDF M1 págs. 30–38 ↗</a>
     </div>
 
     <div id="sub-acto-visual" class="sub-panel is-visual stack-14"></div>
     <div id="sub-acto-game-car" class="sub-panel hide"></div>
     <div id="sub-acto-game-vic" class="sub-panel hide"></div>
     <div id="sub-acto-game-fig" class="sub-panel hide"></div>
-    <div id="sub-acto-estatuto" class="sub-panel hide"></div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PESTAÑA 5: ESTATUTO Y 4 LECTURAS OBLIGATORIAS (M1 PÁG. 39)-->
+  <!-- ========================================================= -->
+  <section id="view-estatuto" class="view-panel hide">
+    <div class="subtoolbar">
+      <div class="pills-row">
+        <span class="pills-label">Modo:</span>
+        <button class="pill active" data-sub="estatuto-visual" type="button">🗺️ Las 4 Normas y Contrastes</button>
+        <button class="pill pill-game" data-sub="estatuto-game-normas" type="button">🎮 Juego: ¿Qué Norma y Regla es?</button>
+        <button class="pill pill-game" data-sub="estatuto-duel" type="button">⚡ Casos de Oficina y Cifras (18)</button>
+      </div>
+      <div class="pills-row">
+        <a class="source-link" href="biblioteca/2026/referencias/Reglamento-Poder-Judicial.pdf#page=1" target="_blank" rel="noopener">Regl. PJ ↗</a>
+        <a class="source-link" href="biblioteca/2026/referencias/Acordada-15422.pdf" target="_blank" rel="noopener">Ac. 15.422 ↗</a>
+        <a class="source-link" href="biblioteca/2026/referencias/Decreto-Ley-560.pdf#page=4" target="_blank" rel="noopener">DL 560 ↗</a>
+        <a class="source-link" href="biblioteca/2026/referencias/Ley-9665-lectura.html" target="_blank" rel="noopener">Ley 9665 ↗</a>
+      </div>
+    </div>
+
+    <div id="sub-estatuto-visual" class="sub-panel is-visual stack-14"></div>
+    <div id="sub-estatuto-game-normas" class="sub-panel hide"></div>
+    <div id="sub-estatuto-duel" class="sub-panel hide"></div>
   </section>
 
 </main>
@@ -153,11 +176,11 @@
 </aside>
 
 <footer class="page-foot">
-  <span>Laboratorio Visual Módulo 1 · 100% offline · Auditado sobre Módulo 1 oficial SCJM 2026 y Ley 9423.</span>
+  <span>Laboratorio Visual Módulo 1 · 100% offline · Auditado sobre Módulo 1 oficial SCJM 2026, Ley 9423 y 4 Lecturas Obligatorias (M1 pág. 39).</span>
   <span><a href="index.html">Cuaderno</a> · <a href="hoja-de-oro.html">Hoja de Oro</a> · <a href="estructura.html">Estructura PJM (M2)</a> · <a href="memoria.html">Mapas y tarjetas</a></span>
 </footer>
 
 <script src="rutas.js?v=20261207a"></script>
-<script src="modulo1.js?v=20261207a"></script>
+<script src="modulo1.js?v=20261207d"></script>
 </body>
 </html>
