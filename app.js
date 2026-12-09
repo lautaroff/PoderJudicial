@@ -224,6 +224,96 @@ function updateOmrAndProgress(){
   }
   persistActiveQuiz();
 }
+function initReadingHighlighter(){
+  const el=$('readingText'),bar=$('hlToolbar');
+  if(!el||typeof window==='undefined'||!window.getSelection||typeof document.createTreeWalker!=='function')return;
+  let activeColor='yellow',seq=0,justHighlighted=false;
+  const stack=[];
+  const unwrapMark=mark=>{
+    const parent=mark.parentNode;
+    if(!parent)return;
+    while(mark.firstChild)parent.insertBefore(mark.firstChild,mark);
+    parent.removeChild(mark);
+  };
+  bar?.querySelectorAll('[data-hl-color]').forEach(btn=>btn.addEventListener('click',()=>{
+    activeColor=btn.dataset.hlColor||'yellow';
+    bar.querySelectorAll('[data-hl-color]').forEach(b=>{
+      const on=b===btn;
+      b.classList.toggle('active',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+  }));
+  const undoBtn=$('hlUndo');
+  if(undoBtn)undoBtn.addEventListener('click',()=>{
+    while(stack.length){
+      const id=stack.pop();
+      const marks=[...el.querySelectorAll('mark.hl[data-hl-id="'+id+'"]')];
+      if(marks.length){
+        marks.forEach(unwrapMark);
+        el.normalize();
+        break;
+      }
+    }
+  });
+  const clearBtn=$('hlClear');
+  if(clearBtn)clearBtn.addEventListener('click',()=>{
+    el.querySelectorAll('mark.hl').forEach(unwrapMark);
+    stack.length=0;
+    el.normalize();
+  });
+  const applyHighlight=()=>{
+    if(activeColor==='off')return;
+    const sel=window.getSelection();
+    if(!sel||sel.rangeCount===0||sel.isCollapsed)return;
+    const range=sel.getRangeAt(0);
+    if(!el.contains(range.commonAncestorContainer)||!range.toString().trim())return;
+    const nodes=[];
+    const walker=document.createTreeWalker(el,typeof NodeFilter!=='undefined'?NodeFilter.SHOW_TEXT:4);
+    let node;
+    while((node=walker.nextNode())){
+      if(!node.nodeValue)continue;
+      if(typeof range.intersectsNode==='function'&&!range.intersectsNode(node))continue;
+      nodes.push(node);
+    }
+    const id=seq+1;
+    let wrapped=0;
+    for(const textNode of nodes){
+      const start=textNode===range.startContainer?range.startOffset:0;
+      const end=textNode===range.endContainer?range.endOffset:textNode.nodeValue.length;
+      if(start>=end)continue;
+      let target=textNode;
+      if(end<target.nodeValue.length)target.splitText(end);
+      if(start>0)target=target.splitText(start);
+      if(!target.nodeValue)continue;
+      const mark=document.createElement('mark');
+      mark.className='hl hl-'+activeColor;
+      mark.dataset.hlId=String(id);
+      mark.title='Clic para quitar marca';
+      target.parentNode.insertBefore(mark,target);
+      mark.appendChild(target);
+      wrapped++;
+    }
+    if(wrapped){
+      seq=id;
+      stack.push(id);
+      justHighlighted=true;
+      setTimeout(()=>{justHighlighted=false;},0);
+      sel.removeAllRanges();
+    }
+  };
+  el.addEventListener('mouseup',applyHighlight);
+  el.addEventListener('touchend',()=>setTimeout(applyHighlight,10));
+  el.addEventListener('click',e=>{
+    if(justHighlighted){justHighlighted=false;return;}
+    const sel=window.getSelection();
+    if(sel&&!sel.isCollapsed)return;
+    const mark=e.target.closest?.('mark.hl');
+    if(mark&&el.contains(mark)){
+      unwrapMark(mark);
+      el.normalize();
+    }
+  });
+}
 function bindExamEvents(mode){
   const n=current.length;
   current.forEach((q,i)=>{
@@ -262,12 +352,14 @@ function bindExamEvents(mode){
     target?.scrollIntoView({behavior:'smooth',block:'start'});
   }));
   if($('finish'))$('finish').onclick=async()=>{if(Object.keys(answers).length<n&&!(await ask('Hay preguntas sin responder. ¿Terminar igualmente?')))return;finish(mode)};
+  if(mode==='lectura')initReadingHighlighter();
 }
 function renderActiveExam(selectionNote){
   const n=current.length,mode=activeMode;
   const questionsHtml=current.map((q,i)=>'<fieldset class="question" id="q-card-'+i+'"><legend>'+(i+1)+'. '+safe(q.pregunta)+'</legend><p class="question-meta"><span>'+safe(q.modulo?'Módulo '+q.modulo+' · '+q.subtema+' · '+q.tema:q.tema)+'</span><button type="button" class="flag-btn'+(flagged[i]?' flagged':'')+'" data-flag-q="'+i+'">'+(flagged[i]?'⚑ Marcada para revisar':'⚑ Marcar duda')+'</button></p>'+renderOptionMarkup(q,i)+(q.trap&&mode==='estudio'?'<div class="trap-box"><strong>Cuidado con la trampa:</strong> '+safe(q.trap)+'</div>':'')+(mode==='estudio'||mode==='numeros'?'<details><summary>Profundizar en la fuente</summary>'+questionSources(q)+'</details>':'')+'</fieldset>').join('');
+  const readingToolbar='<div class="hl-toolbar" id="hlToolbar" role="toolbar" aria-label="Resaltador de lectura"><button type="button" class="hl-btn active" data-hl-color="yellow" aria-pressed="true"><span class="hl-swatch hl-yellow"></span>Ideas / datos</button><button type="button" class="hl-btn" data-hl-color="blue" aria-pressed="false"><span class="hl-swatch hl-blue"></span>Roles / def.</button><button type="button" class="hl-btn" data-hl-color="pink" aria-pressed="false"><span class="hl-swatch hl-pink"></span>Giros / excep.</button><button type="button" class="hl-btn" data-hl-color="off" aria-pressed="false">Sin marcar</button><button type="button" class="hl-btn" id="hlUndo">Deshacer</button><button type="button" class="hl-btn" id="hlClear">Limpiar</button><span class="hl-hint">Seleccioná texto para remarcar · clic en una marca para quitarla</span></div>';
   const bodyHtml=mode==='lectura'
-    ?'<div class="reading-split"><article class="card reading-pane"><h3>'+(current[0].oficial?'Texto de examen oficial / antecedentes reales':'Texto de práctica original')+'</h3><div class="text" id="readingText">'+safe(current[0].texto)+'</div></article><div class="reading-questions">'+questionsHtml+'</div></div>'
+    ?'<div class="reading-split"><article class="card reading-pane"><h3>'+(current[0].oficial?'Texto de examen oficial / antecedentes reales':'Texto de práctica original')+'</h3>'+readingToolbar+'<div class="text" id="readingText">'+safe(current[0].texto)+'</div></article><div class="reading-questions">'+questionsHtml+'</div></div>'
     :questionsHtml;
   $('exam').innerHTML='<p class="notice" role="status">'+safe(selectionNote)+'</p><div class="exam-bar"><strong id="answered">'+Object.keys(answers).length+' de '+n+' respondidas</strong><span id="paceInfo" class="pace-chip'+(deadline?'':' hide')+'"></span><span id="clock" class="timer"></span></div><progress id="progress" max="'+n+'" value="'+Object.keys(answers).length+'"></progress>'+renderOmrSheet(n,mode)+bodyHtml+'<button id="finish" class="primary">Terminar y corregir</button>';
   bindExamEvents(mode);
@@ -346,6 +438,7 @@ function tick(mode){
 function finish(mode){
   if(finished)return;
   finished=true;clearInterval(timer);
+  const markedReadingHtml=mode==='lectura'&&$('readingText')?.innerHTML?.includes('<mark class="hl')?$('readingText').innerHTML:null;
   try{localStorage.removeItem('pjm-active-quiz-2026')}catch{}
   const score=current.filter((q,i)=>answers[i]===q.correcta).length,missing=current.filter((q,i)=>answers[i]===undefined).length;
   const errors=new Set(read('pjm-errors',[]));
@@ -366,7 +459,7 @@ function finish(mode){
   rows.unshift({version:2026,fecha:new Date().toISOString(),tipo:mode,minutos:activeMinutes,aciertos:score,total:current.length,sinResponder:missing,items:current.map((q,i)=>({id:q.id,modulo:q.modulo,subtema:q.subtema,correcta:answers[i]===q.correcta}))});
   save('pjm-history',rows);
   const threshold={especificos:35,institucional:15,lectura:7}[mode];
-  $('exam').innerHTML='<article class="card"><p class="eyebrow">Corrección de práctica</p><div class="result">'+score+' / '+current.length+'</div><p>'+(score/current.length*10).toFixed(1)+' / 10 en esta práctica · '+missing+' sin responder.</p><p>'+(threshold?(score>=threshold?'Alcanzaste':'No alcanzaste')+' el mínimo de referencia ('+threshold+').':'Repaso completado; priorizá entender cada error.')+'</p><p class="muted">No acredita aprobación oficial. Abrí la página de origen y explicá la regla con tus palabras.</p><button onclick="window.print()">Imprimir corrección</button></article>'+(mode==='lectura'?'<article class="card" id="readingText"><h3>'+(current[0].oficial?'Texto de examen oficial / antecedentes reales':'Texto de práctica original')+'</h3><div class="text">'+safe(current[0].texto)+'</div></article>':'')+current.map((q,i)=>{
+  $('exam').innerHTML='<article class="card"><p class="eyebrow">Corrección de práctica</p><div class="result">'+score+' / '+current.length+'</div><p>'+(score/current.length*10).toFixed(1)+' / 10 en esta práctica · '+missing+' sin responder.</p><p>'+(threshold?(score>=threshold?'Alcanzaste':'No alcanzaste')+' el mínimo de referencia ('+threshold+').':'Repaso completado; priorizá entender cada error.')+'</p><p class="muted">No acredita aprobación oficial. Abrí la página de origen y explicá la regla con tus palabras.</p><button onclick="window.print()">Imprimir corrección</button></article>'+(mode==='lectura'?'<article class="card" id="readingText"><h3>'+(current[0].oficial?'Texto de examen oficial / antecedentes reales':'Texto de práctica original')+'</h3><div class="text">'+(markedReadingHtml||safe(current[0].texto))+'</div></article>':'')+current.map((q,i)=>{
     const isOk=answers[i]===q.correcta;
     const userAns=q.isCloze?(typedAnswers[i]?.trim()?safe(typedAnswers[i]):'Sin responder'):(answers[i]===undefined?'Sin responder':safe(q.opciones[answers[i]]));
     const rightAns=q.isCloze?safe(q.answer+(q.unit?' '+q.unit:'')):safe(q.opciones[q.correcta]);
