@@ -119,7 +119,7 @@ function complete(n){run(`current.forEach((q,i)=>{if(i<${n})answers[i]=q.correct
     await start('lectura');const text=run('current[0].texto');
     check(()=>assert(!readTexts.has(text)));readTexts.add(text);run('finished=true');
   }
-  await start('lectura');check(()=>assert(run('current.length')>=7&&run('current.length')<=10));run('finished=true');
+  await start('lectura');check(()=>assert(run('current.length')>=6&&run('current.length')<=10));run('finished=true');
   for(const tid of ['L7','L8','L9','L10']){
     element('readingTextFilter').value=tid;
     await start('lectura');
@@ -134,6 +134,27 @@ function complete(n){run(`current.forEach((q,i)=>{if(i<${n})answers[i]=q.correct
     check(()=>assert(run('current.length')>=7&&run('current.length')<=9));
     check(()=>assert(run(`current.every(q=>q.textoId==='${tid}'&&q.oficial===true)`)));
     run('finished=true');
+  }
+  for(const [tid,expectedLen,expectedOpts,expectedOficial] of [
+    ['L28',8,4,true],
+    ['L29',10,4,true],
+    ['L30',7,4,true],
+    ['L31',6,4,true],
+    ['L32',8,4,true],
+    ['L33',10,3,false],
+    ['L34',10,3,false],
+  ]){
+    element('readingTextFilter').value=tid;
+    await start('lectura');
+    check(()=>assert.equal(run('current.length'),expectedLen));
+    check(()=>assert(run(`current.every(q=>q.textoId==='${tid}'&&q.opciones.length===${expectedOpts}&&Boolean(q.oficial)===${expectedOficial})`)));
+    run('finished=true');
+  }
+  const indexHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  const selectMatch=indexHtml.match(/<select id="readingTextFilter">([\s\S]*?)<\/select>/);
+  check(()=>assert(Boolean(selectMatch)));
+  for(let n=1;n<=34;n++){
+    check(()=>assert(selectMatch[1].includes(`value="L${n}"`),`Falta option L${n} en #readingTextFilter`));
   }
   element('readingTextFilter').value='';
   storage.set('pjm-seen-2026','{}');
