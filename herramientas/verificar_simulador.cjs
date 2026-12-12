@@ -145,6 +145,7 @@ function complete(n){run(`current.forEach((q,i)=>{if(i<${n})answers[i]=q.correct
     ['L34',10,3,false],
     ['L35',10,3,false],
     ['L36',10,3,false],
+    ['L37',10,3,false],
   ]){
     element('readingTextFilter').value=tid;
     await start('lectura');
@@ -155,7 +156,7 @@ function complete(n){run(`current.forEach((q,i)=>{if(i<${n})answers[i]=q.correct
   const indexHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
   const selectMatch=indexHtml.match(/<select id="readingTextFilter">([\s\S]*?)<\/select>/);
   check(()=>assert(Boolean(selectMatch)));
-  for(let n=1;n<=36;n++){
+  for(let n=1;n<=37;n++){
     check(()=>assert(selectMatch[1].includes(`value="L${n}"`),`Falta option L${n} en #readingTextFilter`));
   }
   element('readingTextFilter').value='';
